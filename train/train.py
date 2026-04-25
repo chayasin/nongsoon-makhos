@@ -16,9 +16,10 @@ from models.net import MakhosNet
 from train.selfplay import generate_self_play_game
 
 # Use Metal Performance Shaders for Apple Silicon
-DEVICE = torch.device('mps' if torch.backends.mps.is_available() else 'cpu')
+DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu')
 BUFFER_FILE = 'models/replay_buffer.pkl'
 BUFFER_CAPACITY = 50000
+print('DEVICE:', DEVICE)
 
 class MakhosDataset(Dataset):
     def __init__(self, data_list):

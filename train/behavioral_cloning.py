@@ -10,7 +10,8 @@ from env.makhos_env import MakhosEnv
 from models.net import MakhosNet
 from train.pgn_parser import parse_database, playok_to_coord, get_1024_action
 
-DEVICE = torch.device('mps' if torch.backends.mps.is_available() else 'cpu')
+DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu')
+print('DEVICE:', DEVICE)
 
 def train_behavioral_clone(target_player=None, epochs=10):
     print(f"Extracting PGN Datasets for '{target_player if target_player else 'All Masters Generic'}'...")
