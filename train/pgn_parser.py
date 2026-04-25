@@ -105,7 +105,7 @@ def parse_database(target_player=None):
 
 def get_random_seeded_env(master_games, max_opening_moves=10):
     import random
-    from env.makhos_env import MakhosEnv
+    from rl_env.makhos_env import MakhosEnv
     
     if not master_games:
         return MakhosEnv()

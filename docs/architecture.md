@@ -8,7 +8,7 @@
 - **Threefold Repetition**: Utilizes `state_history` hashing to instantly draw aimless King-shuffling.
 - **Move Generation**: Implements strict Makhos forced-capture logic natively without Neural Network bias.
 
-### `env/makhos_env.py`
+### `rl_env/makhos_env.py`
 - **Observation Space `(32,)`**: 1D Box vector flattened from valid dark squares.
 - **Perspective Flip**: `_get_perspective_board()` computationally flips the board geometry for P2 so the `MakhosNet` always predicts `(action, value)` strictly moving "bottom to top" (Red's perspective).
 - **Action Space `(1024,)`**: Discrete mapping encoded as `source_idx * 32 + target_idx`.

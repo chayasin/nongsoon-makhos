@@ -3,7 +3,7 @@ import sys
 import os
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from engine.makhos import MakhosState, P1, P2, P1_MAN, P1_KING, P2_MAN, P2_KING, EMPTY
+from engine.makhos import MakhosState, P1, P1_MAN, P1_KING, P2_MAN, EMPTY
 
 class TestMakhosRules(unittest.TestCase):
     def test_initial_board(self):

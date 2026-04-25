@@ -5,7 +5,7 @@ import numpy as np
 from tqdm import tqdm
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from env.makhos_env import MakhosEnv
+from rl_env.makhos_env import MakhosEnv
 from models.net import MakhosNet
 from train.mcts import MCTS
 

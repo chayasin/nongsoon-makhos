@@ -1,6 +1,7 @@
 import sys
 import os
-from train.pgn_parser import get_1024_action, playok_to_coord
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+from train.pgn_parser import playok_to_coord
 from engine.makhos import MakhosState
 
 state = MakhosState()

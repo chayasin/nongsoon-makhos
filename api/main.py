@@ -12,7 +12,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from engine.makhos import MakhosState
-from env.makhos_env import MakhosEnv
+from rl_env.makhos_env import MakhosEnv
 from train.mcts import MCTS
 from models.net import MakhosNet
 
@@ -50,11 +50,12 @@ def reset_game():
 @app.get("/state")
 def get_state():
     legal_moves = [[list(c) for c in m] for m in game_state.get_legal_moves()]
+    is_over, winner = game_state.is_game_over()
     return {
         "board": game_state.board,
         "current_player": game_state.current_player,
-        "is_game_over": game_state.is_game_over()[0],
-        "winner": game_state.is_game_over()[1],
+        "is_game_over": is_over,
+        "winner": winner,
         "legal_moves": legal_moves
     }
 
@@ -69,7 +70,10 @@ def get_models():
     
     # Sort them by iteration number logically
     import re
-    basenames.sort(key=lambda x: int(re.findall(r'\d+', x)[0]) if re.findall(r'\d+', x) else -1)
+    def _sort_key(name):
+        m = re.search(r'iter_(\d+)|cloned_(\d+)', name)
+        return int(m.group(1) or m.group(2)) if m else -1
+    basenames.sort(key=_sort_key)
     
     return ["Random"] + basenames
 
@@ -110,9 +114,7 @@ def make_ai_move(req: AIMoveRequest):
             model.eval()
             loaded_models[req.model_name] = model
         except Exception as e:
-            print(f"Failed to load model {req.model_name}: {e}")
-            game_state.make_move(random.choice(legal_moves))
-            return get_state()
+            raise HTTPException(status_code=500, detail=f"Failed to load model '{req.model_name}': {e}")
             
     model = loaded_models[req.model_name]
     

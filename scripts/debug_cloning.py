@@ -1,8 +1,9 @@
 import sys
 import os
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 import re
 from train.pgn_parser import parse_database, playok_to_coord, get_1024_action
-from env.makhos_env import MakhosEnv
+from rl_env.makhos_env import MakhosEnv
 
 master_games = parse_database()
 game = master_games[0]

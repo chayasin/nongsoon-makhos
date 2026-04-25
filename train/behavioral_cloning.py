@@ -6,7 +6,7 @@ import torch.optim as optim
 import re
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from env.makhos_env import MakhosEnv
+from rl_env.makhos_env import MakhosEnv
 from models.net import MakhosNet
 from train.pgn_parser import parse_database, playok_to_coord, get_1024_action
 

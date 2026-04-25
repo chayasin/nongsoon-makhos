@@ -2,7 +2,6 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import Dataset, DataLoader
-import numpy as np
 import sys
 import os
 import glob
@@ -73,8 +72,11 @@ def run_training_pipeline(iterations=3, games_per_iteration=5, seed_probability=
     start_iter = 0
     saved_models = glob.glob("models/makhos_iter_*.pt")
     if saved_models:
-        latest_model = max(saved_models, key=lambda x: int(re.findall(r'\d+', x.split('_')[-1])[0]) if re.findall(r'\d+', x.split('_')[-1]) else -1)
-        start_iter = int(re.findall(r'\d+', latest_model.split('_')[-1])[0]) + 1
+        def _iter_num(path):
+            m = re.search(r'iter_(\d+)\.pt$', path)
+            return int(m.group(1)) if m else -1
+        latest_model = max(saved_models, key=_iter_num)
+        start_iter = _iter_num(latest_model) + 1
         print(f"RESUMING TRAINING: Loading previous brain from {latest_model}...")
         model.load_state_dict(torch.load(latest_model, map_location=DEVICE))
         

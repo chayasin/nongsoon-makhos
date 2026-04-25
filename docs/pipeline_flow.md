@@ -23,7 +23,7 @@ flowchart TD
     end
 
     subgraph Core Engine & Search
-        E(engine/makhos.py) --> EV(env/makhos_env.py)
+        E(engine/makhos.py) --> EV(rl_env/makhos_env.py)
         EV --> M(train/mcts.py)
         M --> F[api/main.py]
         A --> M
