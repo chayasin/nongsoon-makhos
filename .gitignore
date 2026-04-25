@@ -48,3 +48,4 @@ Thumbs.db
 # Project specific
 data/
 training_1000.log
+*.pkl
