@@ -19,7 +19,7 @@ TT_BITS = 20
 REDUCE_AFTER = 2  # moves searched to full depth before later ones are reduced
 # Current best evaluation. Replace it only with one that wins a match (train/tune_eval.py).
 BEST_WEIGHTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'eval_v1.npy')
-BEST_NET = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'net_v4.npz')  # from train/nnue.py
+BEST_NET = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'net_v5.npz')  # from train/nnue.py
 _rng = np.random.default_rng(12345)
 ZOBRIST = _rng.integers(1, 2 ** 63 - 1, size=(32, 5), dtype=np.int64)
 

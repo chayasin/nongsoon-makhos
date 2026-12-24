@@ -32,3 +32,7 @@
 - **Round 6 adopted as `engine/net_v4.npz`.** 1,750,519 new positions from 111,245 games that started from the backward and mid-late boards.
   Against net_v3, 1,200 games each: 52.4% +/- 2.1% (equal nodes) and 55.2% +/- 2.0% (equal time) at 5,000 nodes; second match with new positions at
   10,000 nodes: 53.0% +/- 2.0% and 54.1% +/- 1.9%.
+- **Round 7 adopted as `engine/net_v5.npz`, with 192 instead of 128 hidden values.** 1,689,027 new positions from 48,572 games. At equal time it scored
+  53.9% +/- 1.6% against `net_v4`, and 55.3% +/- 1.7% in a second match with new openings. A 128-wide network from the same data also won both
+  (54.4% and 53.0%). Against each other the wider one scored 51.2% +/- 1.7% at equal time, too close to call; it was chosen for its better results at
+  equal nodes (56.4% against 53.5%). It searches about 7 to 10% fewer positions per second.

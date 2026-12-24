@@ -1,0 +1,27 @@
+sound sacrifices found (ทิ้งร่ม, shot, big): [1834, 6937, 1787]
+133,839 different boards 2 to 6 half-moves earlier; by kind [36706, 75027, 22106]
+133839 backward + 133839 mid-late
+408,134 games, 6,281,128 positions
+48,572 games, 1,689,027 positions
+14,609,431 positions (728,050 held out) on cuda
+before: outcome loss 0.4694, error against search 0.1784
+epoch 5: outcome loss 0.4020, error against search 0.1332 (10s)
+epoch 10: outcome loss 0.3998, error against search 0.1301 (20s)
+epoch 15: outcome loss 0.3990, error against search 0.1287 (31s)
+epoch 20: outcome loss 0.3972, error against search 0.1278 (41s)
+epoch 25: outcome loss 0.3965, error against search 0.1267 (51s)
+epoch 30: outcome loss 0.3965, error against search 0.1263 (61s)
+equal nodes: new network 10000 nodes, opponent 10000: +708 =532 -560 | score 54.1% ± 1.7%
+equal time: new network 10036 nodes, opponent 10000: +715 =529 -556 | score 54.4% ± 1.6%
+speed: opponent 655,055 nodes/s, new network 657,433 nodes/s
+14,609,431 positions (728,050 held out) on cuda
+before: outcome loss 0.4694, error against search 0.1784
+epoch 5: outcome loss 0.4017, error against search 0.1320 (12s)
+epoch 10: outcome loss 0.3983, error against search 0.1278 (25s)
+epoch 15: outcome loss 0.3966, error against search 0.1264 (37s)
+epoch 20: outcome loss 0.3957, error against search 0.1242 (49s)
+epoch 25: outcome loss 0.3949, error against search 0.1232 (61s)
+epoch 30: outcome loss 0.3946, error against search 0.1227 (74s)
+equal nodes: new network 10000 nodes, opponent 10000: +726 =581 -493 | score 56.5% ± 1.6%
+equal time: new network 9036 nodes, opponent 10000: +678 =585 -537 | score 53.9% ± 1.6%
+speed: opponent 662,252 nodes/s, new network 598,446 nodes/s
