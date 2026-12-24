@@ -29,3 +29,7 @@ This document archives past debugging efforts to provide AI context and prevent 
 ## 3. PlayOK String Parsing
 **Issue:** `train/pgn_parser.py` occasionally fails on highly specific multi-jump capture strings from PlayOK.
 **Workaround:** `scripts/debug_cloning.py` was created to linearly iterate through the `data/playok/*.txt` database and isolate exactly which strings desync from the `engine/makhos.py` move generator logic. This script should be used whenever new datasets are added to `data/playok/`.
+
+## 8. Long King Slides Counted as Captures
+**Issue:** `make_move()` in `engine/makhos.py` treated any king slide of two or more rows as a capture, which reset the draw counter and the repetition history. King endgames could go on far past the draw rules.
+**Fix:** A move now counts as a capture only if it jumps over a piece. Covered by `test_long_king_slide_is_not_a_capture`. Checkpoints up to `iter_172` were trained under the old behaviour.

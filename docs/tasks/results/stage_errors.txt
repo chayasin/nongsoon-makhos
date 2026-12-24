@@ -1,0 +1,5 @@
+3436 positions from live games, stages balanced
+5-7 pieces: 178 checked | win chance lost per move 0.72% +/- 0.34% | score off by 4.3% | serious slips (over 10%) 1.7%
+8-10 pieces: 173 checked | win chance lost per move 1.94% +/- 1.00% | score off by 5.5% | serious slips (over 10%) 7.5%
+11-13 pieces: 135 checked | win chance lost per move 1.66% +/- 0.92% | score off by 7.3% | serious slips (over 10%) 6.7%
+14-16 pieces: 159 checked | win chance lost per move 2.00% +/- 1.03% | score off by 4.6% | serious slips (over 10%) 5.7%

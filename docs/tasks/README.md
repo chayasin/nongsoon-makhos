@@ -1,0 +1,45 @@
+# Project plan: a strong Makhos AI with fun play styles
+
+**Goal:** people enjoy playing against it. It must be strong first; styles and player mimicry are built on top.
+One strong base model, several personalities. Styles choose among moves the base model considers sound.
+
+## Status
+
+| # | Task | File | Owner | Status | Depends on |
+|---|---|---|---|---|---|
+| 0 | Exact endgames + middle-game book, 10 training iterations | [00](00-focused-training.md) | main | done | - |
+| 1 | Fast batched self-play on the GPU, about 75x faster | [01](01-fast-selfplay.md) | agent A | done | - |
+| 2 | Board-aware network, taught by the deep-search engine | [02](02-network.md) | agent B | done | - |
+| 3 | Play styles in the API and web app | [03](03-styles.md) | agent C | first version done; styles need to differ more | - |
+| 4 | Join 1 + 2, gate new models, train the new base | [04](04-integration.md) | main | waiting | 1, 2 |
+| 6 | Deep-search engine as the new base | [06](06-deep-search.md) | main | done | - |
+| 8 | Network evaluation inside the deep search | [08](08-network-evaluation.md) | main | done: `net_v2` is the default | - |
+| 10 | More fun, same strength | [10](10-fun-styles.md) | agent E | in progress | 3, 9 |
+| 11 | v0.2 documents, web app for several people | [11](11-release-and-web.md) | agent F | done | 3 |
+| 12 | ทิ้งร่ม for Trickster | [12](12-umbrella-sacrifice.md) | main | in progress | 10 |
+| 13 | Mid-late game | [13](13-mid-late-game.md) | main | in progress | 4, 8 |
+| 14 | Sacrifice chains, for fun | [14](14-sacrifice-chains.md) | main | in progress | 13 |
+| 15 | Tempting to beat | [15](15-tempting-to-beat.md) | main | in progress | 10 |
+| 5 | Mimic real players | [05](05-player-mimicry.md) | - | blocked: PlayOK files missing | 4, data |
+
+## Rules for everyone working here
+
+- Edit only the files your task owns. If you need a change elsewhere, write it under "Requests" in your task file.
+- Keep your task file current: decisions, measured results with the command used, problems, what is left.
+  Record failures and unmeasured things as such. Task notes belong here, not in temporary folders.
+- Never overwrite or delete existing files in `models/` or `data/`. Do not commit or push to git.
+- `engine/makhos.py` is the reference for the rules. Check any faster code against it.
+- Run Python as `venv/Scripts/python.exe` from the project root with `PYTHONUTF8=1`.
+- The PC is shared (12 CPU threads, 8 GB GPU): use at most 3 worker processes/threads and 2 GB of GPU memory.
+- Keep each check to about a minute, and run independent checks at the same time.
+- Do not use recursive numba functions with `cache=True`: they crash when loaded from the cache.
+- Do not connect to HosBase or any other game site. HosBase has no public API or bot permission.
+
+## Shared interfaces
+
+- Board: 32-vector int8 from the side to move, as in `MakhosEnv._get_perspective_board()`.
+- Action: `source * 32 + target` in that same view, 0..1023.
+- Network: `(B, 32)` in, `(policy logits (B, 1024), value (B, 1))` out; value is for the side to move.
+- Loading any checkpoint: `models/loader.py: load_model(path, device='cpu')` (task 2 creates it).
+- Search result: visit counts `(B, 1024)` and mean values `(B, 1024)` for the side to move at the root.
+- Rules in numba, on 32-vectors: `engine/tablebase.py` (`generate`, `probe`, `load`).

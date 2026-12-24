@@ -1,0 +1,7 @@
+trickster, 90 pairs, 50000 nodes, Master 5000, engine.alphabeta_next, seed 1001, real starts, changes to new: {} {}
+old: +117 =47 -16 | score 78.1% +/- 4.6% | before the result is proven, per game: 0.99 sacrifices, 0.18 +/- 0.07 big ones (win chance 10-90%: 0.11), games with a big one 16%, 0.21 +/- 0.06 shots, 0.08 +/- 0.04 roms of 0.16 turns with one (with proven results too: 0.08 of 0.16), any of these 0.43 +/- 0.11 (games with one 30%) | steering moves 0.00 | score given up 15
+    style  time per free move: CPU mean 0.155 s, 95% 0.312, most 0.578 | wall mean 0.156, 95% 0.314, most 0.577
+    Master time per free move: CPU mean 0.017 s, 95% 0.031, most 0.062 | wall mean 0.018, 95% 0.036, most 0.053
+new: +111 =58 -11 | score 77.8% +/- 4.3% | before the result is proven, per game: 1.31 sacrifices, 0.43 +/- 0.09 big ones (win chance 10-90%: 0.24), games with a big one 36%, 0.32 +/- 0.08 shots, 0.04 +/- 0.03 roms of 0.15 turns with one (with proven results too: 0.05 of 0.17), any of these 0.77 +/- 0.14 (games with one 51%) | steering moves 1.61 | score given up 60
+    style  time per free move: CPU mean 0.353 s, 95% 1.062, most 1.969 | wall mean 0.354, 95% 1.078, most 1.965
+    Master time per free move: CPU mean 0.018 s, 95% 0.031, most 0.062 | wall mean 0.018, 95% 0.036, most 0.063

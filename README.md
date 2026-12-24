@@ -1,42 +1,56 @@
-# Makhos (Thai Checkers) AlphaZero Engine
+# น้องศูนย์ (nongsoon-makhos): a Thai checkers AI
 
-## 🎯 System Overview
-A complete AlphaZero-based Reinforcement Learning system engineered for Thai Checkers (Makhos). Features custom PyTorch C-compiled environments, Monte Carlo Tree Search, and API-driven Behavioral Cloning.
+An AI for Makhos (Thai checkers) that is strong, but also fun to play. One strong engine, several play styles,
+and a web page to play against it. What changed lately is in the [changelog](CHANGELOG.md).
 
-- **Frontend**: Vite-based static web architecture.
-- **Backend API**: FastAPI serving dynamic tensor checkpoints.
-- **Engine**: 1D Tensor mapped `(1024,)` discrete action space for forced jumping rules.
+## Play
 
-> [!TIP]
-> **Developers & AI Agents:** Before editing code or running pipelines, strictly refer to the [`docs/workflow.md`](docs/workflow.md) for local execution environments and the [`docs/debug_history.md`](docs/debug_history.md) for past pitfalls.
+In the project folder, on Windows:
 
----
+```bash
+python -m venv venv
+venv/Scripts/pip install -r requirements.txt
+venv/Scripts/python -m engine.tablebase
+venv/Scripts/python -m uvicorn api.main:app --port 8000
+```
 
-## 🚀 Quick Execution Directives
+On Linux or a Mac use `venv/bin/` instead of `venv/Scripts/`. The third command makes the endgame table
+(`data/tablebase_5.npy`, 216 MB, about 10 minutes) and is needed only once. The last one takes about 20 seconds to start.
+Then open <http://127.0.0.1:8000>. The page and the API share this address, and every visitor gets their own game.
 
-Ensure you are operating within the `venv/` virtual environment, not the `rl_env/` Reinforcement Learning directory!
+| Style | How it plays |
+|---|---|
+| Master | The strongest move it can find |
+| Explorer | Sound moves that few would expect |
+| Annoying | Gives pieces away whenever it can get away with it |
+| Trickster | Normally, until a ทิ้งร่ม, a shot or a big sacrifice works. Prefers winning with a trick, even if it takes longer |
+| Risky | Gambles on tricks even when they may lose the game, and plays strange moves in between |
+| Rival | Adapts to how well you play, so that you always have a chance to beat it |
 
-- **Backend API Server**: 
-  ```bash
-  uvicorn api.main:app --reload
-  ```
-- **Frontend App Server**: 
-  ```bash
-  cd webapp/ && python3 -m http.server 1010
-  ```
-- **AlphaZero Infinite Self-Play Loop**: 
-  ```bash
-  python3 scripts/run_1000_games.py
-  ```
+Difficulty is separate from style: it is the number of positions the engine may look at (300 to 500,000).
+The levels are guesses that have not been tested on people.
 
----
+## How strong is it?
 
-## 📚 Documentation Topology
+- The deep-search engine is far stronger than the project's neural networks. `iter_171` (40 simulations, 83 ms per move)
+  scored 1.2% +/- 2.4% from openings and 10.0% +/- 7.5% from middle games against it (50,000 nodes, 63 ms per move).
+- With ten times the nodes it scores 74.1% +/- 6.4% against itself.
+- Against equal-strength Master, Trickster scored 50.0% and Annoying 38.3% +/- 7.3% (60 games each, 10,000 nodes).
+- There is no reliable rating against people yet. Only a few games have been played.
 
-| Directory | Scope |
-| :--- | :--- |
-| [`docs/workflow.md`](docs/workflow.md) | Start here. Contains AI pipelines, server execution, and tests. |
-| [`docs/debug_history.md`](docs/debug_history.md) | Known issues, parsing bugs, and hardware fixes. |
-| [`docs/architecture.md`](docs/architecture.md) | Granular tensor shapes, arrays, and core module logic. |
-| [`docs/pipeline_flow.md`](docs/pipeline_flow.md) | Visual Mermaid diagrams for data ingestion and MCTS trees. |
-| `phases/` | Historical milestones and the origin timeline of the codebase. |
+Commands and full results are in [`docs/tasks/`](docs/tasks/README.md).
+
+## Documents
+
+| File | Contents |
+|---|---|
+| [docs/workflow.md](docs/workflow.md) | Setup, tests, training, measuring, and putting the web app online |
+| [docs/architecture.md](docs/architecture.md) | How the parts work and fit together |
+| [docs/debug_history.md](docs/debug_history.md) | Past problems and their fixes |
+| [docs/tasks/](docs/tasks/README.md) | Work in progress, decisions and measurements |
+| [docs/pipeline_flow.md](docs/pipeline_flow.md) | Diagrams of the first version (v0.1) |
+| `phases/` | How the project began |
+
+## License
+
+[MIT](LICENSE)

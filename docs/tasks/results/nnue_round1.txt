@@ -1,0 +1,12 @@
+41,757 games, 1,530,511 positions
+1,539,736 positions (77,544 held out) on cuda
+before: outcome loss 0.5645, error against search 0.1601
+epoch 5: outcome loss 0.4957, error against search 0.1345 (1s)
+epoch 10: outcome loss 0.4924, error against search 0.1271 (2s)
+epoch 15: outcome loss 0.4934, error against search 0.1250 (3s)
+epoch 20: outcome loss 0.4919, error against search 0.1244 (4s)
+epoch 25: outcome loss 0.4917, error against search 0.1236 (5s)
+epoch 30: outcome loss 0.4917, error against search 0.1233 (6s)
+equal nodes: network 2000 nodes, table 2000: +494 =112 -206 | score 67.7% ± 2.8%
+equal time: network 1582 nodes, table 2000: +474 =86 -252 | score 63.7% ± 3.1%
+speed: table 807,484 nodes/s, network 639,121 nodes/s

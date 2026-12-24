@@ -23,13 +23,12 @@
 }
 
 body {
-    font-family: 'Outfit', sans-serif;
+    font-family: system-ui, 'Segoe UI', 'Noto Sans Thai', 'Leelawadee UI', sans-serif;
     background-color: var(--bg-dark);
     color: var(--text);
     min-height: 100vh;
     display: flex;
     justify-content: center;
-    align-items: center;
 }
 
 .container {
@@ -40,7 +39,7 @@ body {
 
 header {
     text-align: center;
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
 }
 
 h1 {
@@ -54,10 +53,6 @@ h1 span {
 
 header p {
     color: var(--text-muted);
-}
-
-.controls {
-    margin-top: 1rem;
 }
 
 .btn {
@@ -78,6 +73,8 @@ header p {
 .btn.primary {
     background-color: var(--primary);
     color: white;
+    width: 100%;
+    font-size: 1rem;
 }
 
 main {
@@ -94,9 +91,11 @@ main {
 }
 
 .board {
+    touch-action: manipulation; /* no zoom on a double tap */
+    user-select: none;
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    grid-template-rows: repeat(8, 1fr);
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-rows: repeat(8, minmax(0, 1fr));
     aspect-ratio: 1 / 1;
     border: 4px solid var(--bg-panel);
     border-radius: 8px;
@@ -122,6 +121,10 @@ main {
     background-color: var(--board-dark);
 }
 
+.square.last-move {
+    background-color: #57606f;
+}
+
 .square.selected {
     background-color: var(--board-highlight);
 }
@@ -144,6 +147,10 @@ main {
     transform: scale(1.1);
 }
 
+.piece.interactive {
+    outline: 2px solid rgba(255, 255, 255, 0.75);
+}
+
 .piece.p1 {
     background: radial-gradient(circle at 30% 30%, #ff6b81, var(--piece-p1));
 }
@@ -158,7 +165,7 @@ main {
     justify-content: center;
     align-items: center;
     height: 100%;
-    font-size: 1.5rem;
+    font-size: clamp(1rem, 4.5vw, 2rem);
     color: var(--piece-king);
     text-shadow: 0 2px 4px rgba(0,0,0,0.5);
 }
@@ -170,28 +177,89 @@ main {
     gap: 1rem;
 }
 
-.status-panel {
+.panel {
     background-color: var(--bg-panel);
-    padding: 1.5rem;
+    padding: 1rem;
     border-radius: 12px;
-    text-align: center;
     box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.panel label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+}
+
+.panel select, .panel input {
+    width: 100%;
+    margin-bottom: 0.8rem;
+    padding: 0.6rem;
+    border: 1px solid #57606f;
+    border-radius: 6px;
+    background: var(--bg-dark);
+    color: var(--text);
+    font: inherit; /* below 16px, iPhones zoom in on focus */
+}
+
+.panel summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+details.panel p {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
 }
 
 .hidden {
     display: none;
 }
 
+.status {
+    min-height: 3.6rem;
+    text-align: center;
+}
+
 #turn-indicator {
     font-size: 1.2rem;
     font-weight: 600;
-    margin-top: 1rem;
     color: var(--secondary);
 }
 
+#turn-indicator.game-over {
+    font-size: 1.5rem;
+    color: var(--piece-king);
+}
+
+#style-description {
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
 @media (max-width: 768px) {
+    .container {
+        padding: 0.75rem;
+    }
+
+    h1 {
+        font-size: 1.7rem;
+    }
+
+    header {
+        margin-bottom: 0.75rem;
+        font-size: 0.9rem;
+    }
+
     main {
         flex-direction: column;
         align-items: center;
+        gap: 1rem;
+    }
+
+    .game-area, .sidebar {
+        width: 100%;
+        max-width: 600px;
     }
 }

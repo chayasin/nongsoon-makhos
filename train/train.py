@@ -13,11 +13,14 @@ import concurrent.futures
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from models.net import MakhosNet
 from train.selfplay import generate_self_play_game
+from train import curriculum
+from engine import tablebase
 
 # Use Metal Performance Shaders for Apple Silicon
 DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu')
 BUFFER_FILE = 'models/replay_buffer.pkl'
 BUFFER_CAPACITY = 50000
+SELFPLAY_WORKERS = 8
 print('DEVICE:', DEVICE)
 
 class MakhosDataset(Dataset):
@@ -60,7 +63,14 @@ def train_iteration(model, optimizer, scheduler, dataloader, epochs=5):
             
         print(f"  Epoch {epoch+1}/{epochs} | Loss: {total_loss/len(dataloader):.4f} (V: {v_loss_total/len(dataloader):.4f}, P: {p_loss_total/len(dataloader):.4f}) | LR: {scheduler.get_last_lr()[0]:.6f}")
 
-def run_training_pipeline(iterations=3, games_per_iteration=5, seed_probability=0.5):
+def run_training_pipeline(iterations=3, games_per_iteration=5, seed_probability=0.5,
+                          midgame_probability=0.0, endgame_positions=0, warmup_games=0):
+    """
+    Args:
+        midgame_probability (float): Share of games started from frequent middle-game boards.
+        endgame_positions (int): Exact tablebase positions mixed into every iteration (0 disables).
+        warmup_games (int): Extra games in the first iteration when there is no replay buffer yet.
+    """
     print(f"Training on device: {DEVICE}")
     model = MakhosNet().to(DEVICE)
     optimizer = optim.Adam(model.parameters(), lr=0.001)
@@ -102,6 +112,13 @@ def run_training_pipeline(iterations=3, games_per_iteration=5, seed_probability=
             replay_buffer = pickle.load(f)
         print(f"Loaded existing Replay Buffer with {len(replay_buffer)} historical positions.")
 
+    book, table = None, None
+    if midgame_probability > 0:
+        book = curriculum.load_midgame_book() if os.path.exists(curriculum.BOOK_PATH) else curriculum.build_midgame_book(model)
+    if endgame_positions > 0:
+        table = tablebase.load() if os.path.exists(tablebase.TABLE_PATH) else tablebase.build()
+        print(f"Endgame accuracy before training: {curriculum.endgame_accuracy(model, table)}")
+
     # 🌟 NEW: CPU state dict for multiprocessing safe-transfer
     model_cpu = MakhosNet()
     
@@ -112,17 +129,21 @@ def run_training_pipeline(iterations=3, games_per_iteration=5, seed_probability=
         state_dict_cpu = model_cpu.state_dict()
         
         # 🌟 NEW: Multiprocessing Self-Play Generation
-        print(f"Generating {games_per_iteration} games simultaneously via multiprocessing...")
+        games = games_per_iteration + (warmup_games if not replay_buffer else 0)
+        print(f"Generating {games} games simultaneously via multiprocessing...")
         
-        with concurrent.futures.ProcessPoolExecutor(max_workers=4) as executor:
+        with concurrent.futures.ProcessPoolExecutor(max_workers=SELFPLAY_WORKERS) as executor:
             import random
             futures = []
-            for _ in range(games_per_iteration):
-                if random.random() < seed_probability and master_games:
+            for _ in range(games):
+                if book and random.random() < midgame_probability:
+                    env = curriculum.sample_midgame_envs(book, 1)[0]
+                    futures.append(executor.submit(generate_self_play_game, state_dict_cpu, 40, 60, env, table is not None))
+                elif random.random() < seed_probability and master_games:
                     seeded_env = get_random_seeded_env(master_games, max_opening_moves=8)
-                    futures.append(executor.submit(generate_self_play_game, state_dict_cpu, 40, 60, seeded_env))
+                    futures.append(executor.submit(generate_self_play_game, state_dict_cpu, 40, 60, seeded_env, table is not None))
                 else:
-                    futures.append(executor.submit(generate_self_play_game, state_dict_cpu, 40, 60, None))
+                    futures.append(executor.submit(generate_self_play_game, state_dict_cpu, 40, 60, None, table is not None))
             
             for g, future in enumerate(concurrent.futures.as_completed(futures)):
                 s, p, v = future.result()
@@ -136,12 +157,18 @@ def run_training_pipeline(iterations=3, games_per_iteration=5, seed_probability=
             pickle.dump(replay_buffer, f)
             
         # Draw a batch from the memory pool (mix of new games and old games)
-        dataset = MakhosDataset(list(replay_buffer))
+        samples = list(replay_buffer)
+        if table is not None:
+            # Fresh exact endgames every iteration, kept out of the replay buffer
+            samples.extend(zip(*curriculum.sample_endgames(table, endgame_positions)[:3]))
+        dataset = MakhosDataset(samples)
         dataloader = DataLoader(dataset, batch_size=128, shuffle=True) # Increased batch size for buffered massive data
         
         print(f"Training Neural Network on randomly sampled {len(dataset)} historical positions...")
         train_iteration(model, optimizer, scheduler, dataloader, epochs=10)
         scheduler.step()
+        if table is not None:
+            print(f"  Held-out endgame accuracy: {curriculum.endgame_accuracy(model, table)}")
         
         # Enforce minimum learning rate
         for param_group in optimizer.param_groups:

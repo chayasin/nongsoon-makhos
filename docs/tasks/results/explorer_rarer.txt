@@ -1,0 +1,3 @@
+explorer: +43 =31 -46 | score 48.8% ± 5.1%
+    explorer  per game: 0.99 sacrifices, 0.21 big ones (0.53 and 0.07 before the game is decided), 8.97 unusual moves, score 7 given up | games with a sacrifice 58%, with a big one 18% | 15.8 free moves, depth 12.2
+    master    per game: 1.06 sacrifices, 0.21 big ones (0.49 and 0.08 before the game is decided), 0.00 unusual moves, score 1 given up | games with a sacrifice 62%, with a big one 19% | 15.8 free moves, depth 12.3

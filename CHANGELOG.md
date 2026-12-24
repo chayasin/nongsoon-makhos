@@ -1,0 +1,52 @@
+# Changelog
+
+Numbers are measured; the commands and conditions are in `docs/tasks/`. "Score" counts a draw as half a win.
+
+## v0.2 (not released yet)
+
+### Stronger
+- **New engine:** a deep alpha-beta search (`engine/alphabeta.py`) replaces the neural network as the main player. With 50,000 nodes
+  (63 ms per move), `iter_171` (40 simulations, 83 ms) scored only 1.2% from openings and 10.0% from middle games against it.
+- **Exact endgames:** a table with the result of all 145 million positions with 2 to 5 pieces (`engine/tablebase.py`).
+- **Learned evaluation:** piece values per square (83.1% +/- 2.9% against the hand-written values at 2,000 nodes), then a small network on top.
+  At equal time that network scored 63.7% +/- 3.1% against the values alone, and its second version 55.2% +/- 2.9% against the first.
+
+### More fun
+- **Six play styles:** Master, Trickster, Explorer, Annoying, Risky and Rival (adapts to how well you play), with a separate difficulty setting.
+- Openings vary, so a lost game cannot simply be replayed.
+- The web page says when the AI makes a sacrifice or an unusual move.
+
+### Web app
+- **Several people can play at once.** Before, all visitors shared one board.
+- The page and the API are served from one address. The separate web server on port 1010 is no longer needed.
+- The page fits a phone, marks the last move and says that the opponent is an AI, in English and Thai.
+- It recovers by itself when the server is briefly away. Games are lost if the server restarts.
+- Searches run in their own process, one at a time in order of arrival, so they no longer hold up other visitors.
+- Limits on games, idle time, request size, waiting searches and nodes. Only the files of the web page can be fetched.
+- The page loads nothing from other sites (the Google font is gone).
+
+### Training
+- Batched self-play on the GPU, about 75 times faster in games per minute.
+- A board-aware network (`models/resnet.py`). Taught by the deep search, it scored 72.0% +/- 8.4% from openings against the
+  old network trained on the same samples (40 simulations). It is still far weaker than the deep search.
+- Tools to compare networks, engines and styles.
+
+### Fixed
+- A long king slide counted as a capture, which reset the draw counters. Networks up to `iter_172` were trained with this fault.
+- "New Game" while the AI was thinking could make the AI move for the player.
+- Moves were still accepted after a draw.
+
+### Changed for users of the API
+- **A game now belongs to a cookie.** Call `/state` or `/reset` first and send the cookie back; without it `/move` and `/ai-move` answer 404.
+- Other web sites can no longer call the API from a browser (no CORS headers). `/docs` and `/openapi.json` are off.
+- `nodes` is limited to 500,000 and `num_simulations` to 400. `model_name` must be a name from `/models`.
+- `/state`, `/move` and `/ai-move` answers have a new field `last_move`. `legal_moves` is empty when the game is over.
+
+### Known limits
+- No reliable rating against people, and the difficulty levels are untested on people.
+- The search does not know the 50-move draw rule and treats the first repetition as a draw.
+- Imitating real players is not started: the game files are missing.
+
+## v0.1 (2026-04-25)
+
+First public version: game rules, AlphaZero-style training, imitation of human players and a web page for one player.

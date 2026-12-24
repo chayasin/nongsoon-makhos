@@ -231,7 +231,12 @@ class MakhosState:
         end_r, end_c = move[-1]
         
         piece = self.board[start_r][start_c]
-        is_capture = len(move) > 1 and abs(start_r - move[1][0]) >= 2
+        # A king can slide several squares, so a long step is a capture only if it jumps over a piece
+        first_r, first_c = move[1]
+        step_r = 1 if first_r > start_r else -1
+        step_c = 1 if first_c > start_c else -1
+        is_capture = any(self.board[start_r + i * step_r][start_c + i * step_c] != EMPTY
+                         for i in range(1, abs(first_r - start_r)))
         
         if is_capture:
             # Reconstruct capture logic to remove pieces

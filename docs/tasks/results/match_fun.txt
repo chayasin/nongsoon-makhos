@@ -1,0 +1,5 @@
+player  3000 nodes vs master   : 60 games | player wins 3%, draws 20% (score 13% +/- 6%) | game still open in 47% of moves | 1.7 sacrifices
+player  3000 nodes vs explorer : 60 games | player wins 10%, draws 17% (score 18% +/- 8%) | game still open in 44% of moves | 1.9 sacrifices
+player  3000 nodes vs trickster: 60 games | player wins 7%, draws 28% (score 21% +/- 8%) | game still open in 49% of moves | 2.6 sacrifices
+player  3000 nodes vs risky    : 60 games | player wins 12%, draws 55% (score 39% +/- 8%) | game still open in 66% of moves | 2.1 sacrifices
+player  3000 nodes vs rival    : 60 games | player wins 17%, draws 53% (score 43% +/- 8%) | game still open in 68% of moves | 1.7 sacrifices

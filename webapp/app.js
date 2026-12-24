@@ -1,39 +1,52 @@
-const API_URL = 'http://127.0.0.1:8000'; // Will update if port changes
-
 // Game State
 let board = [];
 let currentPlayer = 1;
 let legalMoves = [];
 let isGameOver = false;
+let lastMove = [];
 
 // UI State
 let selectedSquare = null;
 let currentPath = []; // For multi-jumps
+let aiTimer = null;
+let turn = 0; // Goes up with every new state, so an answer to an older question can be recognised
+
+const RETRY_MS = 1500;
 
 document.addEventListener('DOMContentLoaded', () => {
     initGame();
     document.getElementById('reset-btn').addEventListener('click', resetGame);
+    document.getElementById('play-style').addEventListener('change', showStyle);
 });
 
+class RequestError extends Error {
+    constructor(status, message) {
+        super(message);
+        this.status = status; // 0 if the server could not be reached
+    }
+}
+
 async function request(endpoint, method = 'GET', body = null) {
-    const url = `http://localhost:8000${endpoint}`;
-    const options = {
-        method,
-        headers: { 'Content-Type': 'application/json' },
-    };
+    const options = { method };
     if (body) {
+        options.headers = { 'Content-Type': 'application/json' };
         options.body = JSON.stringify(body);
     }
-    
+    let res, data;
     try {
-        const res = await fetch(url, options);
-        if (!res.ok) throw new Error("API Error");
-        return await res.json();
+        res = await fetch(endpoint, options);
+        data = await res.json();
     } catch (e) {
-        console.error(e);
-        alert("Failed to connect to backend. Make sure the FastAPI server is running on port 8000.");
-        return null;
+        throw new RequestError(0, 'Cannot reach the server.');
     }
+    if (!res.ok) throw new RequestError(res.status, data.detail || 'Something went wrong.');
+    return data;
+}
+
+function showMessage(text) {
+    const el = document.getElementById('turn-indicator');
+    el.className = '';
+    el.textContent = text;
 }
 
 function renderBoard() {
@@ -65,6 +78,10 @@ function renderBoard() {
                     }
                 }
                 square.appendChild(piece);
+            }
+            
+            if (lastMove.some(p => p[0] === r && p[1] === c)) {
+                square.classList.add('last-move');
             }
             
             // Highlight logic
@@ -122,82 +139,161 @@ async function handleSquareClick(r, c) {
     // Check if this path completes a move
     const completedMove = legalMoves.find(m => m.length === currentPath.length && m.every((coord, i) => coord[0] === currentPath[i][0] && coord[1] === currentPath[i][1]));
     
-    if (completedMove) {
-        // Complete move, send to server
-        const state = await request('/move', 'POST', { move: currentPath });
-        selectedSquare = null;
-        currentPath = [];
-        updateState(state);
-    } else {
+    if (!completedMove) {
         // Move is partial (e.g. multi-jump), wait for next clicks
         renderBoard();
+        return;
+    }
+    const move = currentPath;
+    selectedSquare = null;
+    currentPath = [];
+    legalMoves = []; // no second move while this one is on its way
+    renderBoard();
+    const asked = turn;
+    try {
+        const state = await request('move', 'POST', { move });
+        if (asked === turn) updateState(state);
+    } catch (e) {
+        if (asked === turn) recover(e);
     }
 }
 
-
 function updateState(state) {
-    if (!state) return;
+    clearTimeout(aiTimer);
+    turn++;
     board = state.board;
     currentPlayer = state.current_player;
     legalMoves = state.legal_moves;
     isGameOver = state.is_game_over;
-    
-    const turnEl = document.getElementById('turn-indicator');
-    const winnerEl = document.getElementById('winner-text');
+    lastMove = state.last_move || [];
+    selectedSquare = null;
+    currentPath = [];
     
     if (isGameOver) {
-        turnEl.classList.add('hidden');
-        winnerEl.classList.remove('hidden');
-        if (state.winner === 1) winnerEl.textContent = "You Win!";
-        else if (state.winner === -1) winnerEl.textContent = "AI Wins!";
-        else winnerEl.textContent = "It's a Draw!";
+        showMessage(state.winner === 1 ? 'You win!' : state.winner === -1 ? 'The AI wins!' : "It's a draw!");
+        document.getElementById('turn-indicator').className = 'game-over';
+    } else if (currentPlayer === 1) {
+        showMessage('Your turn (red)');
     } else {
-        winnerEl.classList.add('hidden');
-        turnEl.classList.remove('hidden');
-        turnEl.textContent = currentPlayer === 1 ? "Your Turn (Red)" : "AI thinking (Blue)...";
-        
-        if (currentPlayer === -1) {
-            // Fake AI for now (random move) Phase 1
-            setTimeout(mockAIMove, 1000);
-        }
+        showMessage('The AI is thinking...');
+        aiTimer = setTimeout(askAI, 500);
     }
-    
     renderBoard();
 }
 
-async function mockAIMove() {
-    if (legalMoves.length === 0) return;
-    
-    const ai_style = document.getElementById('ai-style').value;
-    const mcts_sims = parseInt(document.getElementById('mcts-sims').value) || 200;
-    const mcts_temp = parseFloat(document.getElementById('mcts-temp').value) || 0.0;
-    const mcts_cpuct = parseFloat(document.getElementById('mcts-cpuct').value) || 1.5;
-    
-    const turnEl = document.getElementById('turn-indicator');
-    
-    // UI Feedback that the AI is mathematically thinking
-    turnEl.textContent = `AI calculating via ${ai_style.replace('.pt', '')}...`;
-    
-    const state = await request('/ai-move', 'POST', { 
-        model_name: ai_style,
-        num_simulations: mcts_sims,
-        temperature: mcts_temp,
-        c_puct: mcts_cpuct
+// Something failed: say so, then continue from what the server knows
+function recover(error, message = error.message) {
+    showMessage(message);
+    clearTimeout(aiTimer);
+    aiTimer = setTimeout(loadState, RETRY_MS);
+}
+
+async function loadState() {
+    const asked = turn;
+    try {
+        const state = await request('state');
+        if (asked !== turn) return;
+        if (lastMove.length && !state.last_move) {
+            // Idle for too long, or the server restarted
+            document.getElementById('ai-comment').textContent = 'Your earlier game has ended, so this is a new one.';
+        }
+        updateState(state);
+    } catch (e) {
+        if (asked === turn) recover(e, `${e.message} Trying again...`);
+    }
+}
+
+function numberFrom(id, fallback) {
+    const el = document.getElementById(id);
+    const value = parseFloat(el.value);
+    return Number.isNaN(value) ? fallback : Math.min(Math.max(value, Number(el.min)), Number(el.max));
+}
+
+async function askAI() {
+    const asked = turn;
+    const playStyle = document.getElementById('play-style').value;
+    const body = {
+        player: -1,
+        model_name: document.getElementById('ai-style').value || 'Random',
+        num_simulations: Math.round(numberFrom('mcts-sims', 200)),
+        temperature: numberFrom('mcts-temp', 0),
+        c_puct: numberFrom('mcts-cpuct', 1.5)
+    };
+    if (playStyle) {
+        body.style = playStyle;
+        body.nodes = parseInt(document.getElementById('difficulty').value);
+    }
+    try {
+        const state = await request('ai-move', 'POST', body);
+        if (asked !== turn) return;
+        document.getElementById('ai-comment').textContent = describeMove(state.ai);
+        updateState(state);
+    } catch (e) {
+        if (asked === turn) recover(e);
+    }
+}
+
+const plural = (n, word) => `${n} ${n === 1 ? word : word === 'man' ? 'men' : word + 's'}`;
+
+// One line about what the AI just did, or nothing for an ordinary move
+function describeMove(ai) {
+    if (!ai) return '';
+    const special = {
+        umbrella: 'ทิ้งร่ม! ☂️ The AI lets you have a king, and then takes it.',
+        shot: 'A shot! The AI gives one to take more.',
+        sen: 'เซ่น! The AI gives a piece and takes nothing back.',
+        steering: 'The AI is preparing something...',
+        trap: 'The AI sets a trap. Careful!',
+        tempting: 'The AI gives you a chance.',
+    }[ai.reason];
+    if (special) return special;
+    const list = (men, kings) => [men && plural(men, 'man'), kings && plural(kings, 'king')].filter(Boolean).join(' and ');
+    if (ai.sacrifice) {
+        const { men_given, kings_given, men_won, kings_won, wins } = ai.sacrifice;
+        const won = list(men_won, kings_won);
+        const text = `Sacrifice! The AI offers ${list(men_given, kings_given)}`;
+        if (wins) return `${text} to win the game.`;
+        return won ? `${text} for ${won}.` : `${text}.`;
+    }
+    if (ai.reason === 'unusual') return 'The AI tries something unusual.';
+    return '';
+}
+
+async function fetchStyles() {
+    const styles = await request('styles');
+    const select = document.getElementById('play-style');
+    select.innerHTML = '';
+    styles.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.name;
+        opt.textContent = s.name[0].toUpperCase() + s.name.slice(1);
+        opt.dataset.description = s.description;
+        select.appendChild(opt);
     });
-    updateState(state);
+    const network = document.createElement('option');
+    network.value = '';
+    network.textContent = 'Neural network only';
+    network.dataset.description = 'The trained network with its own search. Weaker than the styles.';
+    select.appendChild(network);
+    showStyle();
+}
+
+function showStyle() {
+    const select = document.getElementById('play-style');
+    const opt = select.selectedOptions[0];
+    document.getElementById('style-description').textContent = opt ? opt.dataset.description : '';
+    document.getElementById('style-controls').classList.toggle('hidden', !select.value);
+    document.getElementById('network-controls').classList.toggle('hidden', !!select.value);
 }
 
 async function fetchModels() {
-    const models = await request('/models');
-    if (!models) return;
-    
+    const models = await request('models');
     const select = document.getElementById('ai-style');
     select.innerHTML = ''; 
     models.forEach(m => {
         const opt = document.createElement('option');
         opt.value = m;
-        if (m === "Random") opt.textContent = "👶 Dummy Random AI";
-        else opt.textContent = "🤖 Master Brain: " + m.replace('.pt', '');
+        opt.textContent = m === 'Random' ? 'Random moves' : m.replace('.pt', '');
         select.appendChild(opt);
     });
     
@@ -208,14 +304,25 @@ async function fetchModels() {
 }
 
 async function initGame() {
-    await fetchModels();
-    const state = await request('/state');
-    updateState(state);
+    try {
+        await fetchModels();
+        await fetchStyles();
+    } catch (e) {
+        showMessage(`${e.message} Trying again...`);
+        setTimeout(initGame, RETRY_MS);
+        return;
+    }
+    await loadState();
 }
 
 async function resetGame() {
-    const state = await request('/reset');
-    selectedSquare = null;
-    currentPath = [];
-    updateState(state);
+    clearTimeout(aiTimer);
+    const asked = ++turn; // forget any answer still on its way
+    document.getElementById('ai-comment').textContent = '';
+    try {
+        const state = await request('reset', 'POST');
+        if (asked === turn) updateState(state);
+    } catch (e) {
+        if (asked === turn) recover(e);
+    }
 }

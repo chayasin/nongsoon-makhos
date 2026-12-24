@@ -1,0 +1,41 @@
+{"label": false, "nodes": 5000, "minutes": 14, "workers": 3, "endgames": 2000000, "samples": 30000000, "batch": 2048, "lr": 0.002, "channels": 64, "blocks": 6, "seed": 0, "out": "models\\makhos_res_1.pt", "control_out": "models\\makhos_res_1_control.pt", "compare": null, "search_match": null, "pairs": 40, "sims": 40, "device": "cuda", "torch": "2.14.1+cu126"}
+3 label files: 452,269 boards to train on, 9,308 held out
+3,384,961 positions after a move, 2,000,000 exact endgames
+Training mlp {}
+    3.0M samples | policy 3.2945 value 0.1965 | 5s
+    6.0M samples | policy 1.7971 value 0.1082 | 10s
+    9.0M samples | policy 1.6621 value 0.0920 | 15s
+   12.0M samples | policy 1.6039 value 0.0846 | 20s
+   15.0M samples | policy 1.5638 value 0.0799 | 24s
+   18.0M samples | policy 1.5343 value 0.0767 | 29s
+   21.0M samples | policy 1.5090 value 0.0740 | 34s
+   24.0M samples | policy 1.4882 value 0.0719 | 39s
+   27.0M samples | policy 1.4739 value 0.0705 | 44s
+   30.0M samples | policy 1.4680 value 0.0702 | 49s
+Saved models\makhos_res_1_control.pt
+Training resnet {'channels': 64, 'blocks': 6}
+    3.0M samples | policy 1.8365 value 0.1417 | 56s
+    6.0M samples | policy 1.4592 value 0.0650 | 112s
+    9.0M samples | policy 1.3887 value 0.0517 | 168s
+   12.0M samples | policy 1.3491 value 0.0451 | 224s
+   15.0M samples | policy 1.3161 value 0.0413 | 274s
+   18.0M samples | policy 1.2862 value 0.0385 | 330s
+   21.0M samples | policy 1.2552 value 0.0364 | 385s
+   24.0M samples | policy 1.2278 value 0.0344 | 441s
+   27.0M samples | policy 1.2081 value 0.0334 | 496s
+   30.0M samples | policy 1.1993 value 0.0330 | 552s
+Saved models\makhos_res_1.pt
+new: endgame {'result_accuracy': 0.9282, 'move_accuracy': 0.9617}
+new: agreement with alpha-beta {'best_move': 0.6311, 'regret': 44.4482, 'value_error': 0.0967, 'value_correlation': 0.9667}
+new: speed {'gpu_boards_per_s': 117757, 'gpu_boards_per_s_fp16': 204746, 'cpu_ms_per_board': 0.946}
+control: endgame {'result_accuracy': 0.846, 'move_accuracy': 0.9234}
+control: agreement with alpha-beta {'best_move': 0.5704, 'regret': 60.0028, 'value_error': 0.1339, 'value_correlation': 0.9441}
+control: speed {'gpu_boards_per_s': 5465035, 'gpu_boards_per_s_fp16': 15012572, 'cpu_ms_per_board': 0.053}
+makhos_iter_172.pt: endgame {'result_accuracy': 0.6938, 'move_accuracy': 0.8369}
+makhos_iter_172.pt: agreement with alpha-beta {'best_move': 0.3731, 'regret': 117.2475, 'value_error': 0.3788, 'value_correlation': 0.7087}
+makhos_iter_172.pt: speed {'gpu_boards_per_s': 6094005, 'gpu_boards_per_s_fp16': 15119077, 'cpu_ms_per_board': 0.052}
+Match starts: 2,000
+match vs control, policy only: {'score': 0.6435, 'margin': 0.0118, 'win': 2277, 'draw': 594, 'loss': 1129, 'unfinished': 261}
+match vs control, one-move lookahead: {'score': 0.6757, 'margin': 0.0107, 'win': 2181, 'draw': 1044, 'loss': 775, 'unfinished': 931}
+match vs makhos_iter_172.pt, policy only: {'score': 0.8955, 'margin': 0.0082, 'win': 3436, 'draw': 292, 'loss': 272, 'unfinished': 192}
+match vs makhos_iter_172.pt, one-move lookahead: {'score': 0.902, 'margin': 0.0079, 'win': 3460, 'draw': 296, 'loss': 244, 'unfinished': 237}

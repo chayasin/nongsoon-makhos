@@ -1,0 +1,10 @@
+trickster, 8 pairs, 50000 nodes, Master 5000, engine.alphabeta_next, seed 812, real starts, changes to new: {} {}
+old: +122 =54 -16 | score 77.6% +/- 4.3% | before the result is proven, per game: 0.92 sacrifices, 0.21 +/- 0.07 big ones (win chance 10-90%: 0.10), games with a big one 18%, 0.22 +/- 0.07 umbrellas of 0.27 turns with one, big or umbrella 0.42 +/- 0.10 (games with one 32%) | steering moves 0.00 | score given up 18
+    style  time per free move: CPU mean 0.136 s, 95% 0.266, most 0.422 | wall mean 0.136, 95% 0.260, most 0.434
+    Master time per free move: CPU mean 0.016 s, 95% 0.031, most 0.062 | wall mean 0.016, 95% 0.029, most 0.053
+none: +120 =52 -20 | score 76.0% +/- 4.8% | before the result is proven, per game: 0.92 sacrifices, 0.20 +/- 0.07 big ones (win chance 10-90%: 0.09), games with a big one 18%, 0.19 +/- 0.06 umbrellas of 0.21 turns with one, big or umbrella 0.39 +/- 0.09 (games with one 31%) | steering moves 0.00 | score given up 17
+    style  time per free move: CPU mean 0.123 s, 95% 0.219, most 0.344 | wall mean 0.124, 95% 0.212, most 0.350
+    Master time per free move: CPU mean 0.016 s, 95% 0.031, most 0.078 | wall mean 0.016, 95% 0.029, most 0.078
+new: +113 =59 -20 | score 74.2% +/- 4.2% | before the result is proven, per game: 1.43 sacrifices, 0.41 +/- 0.08 big ones (win chance 10-90%: 0.21), games with a big one 35%, 0.39 +/- 0.08 umbrellas of 0.47 turns with one, big or umbrella 0.77 +/- 0.12 (games with one 54%) | steering moves 1.61 | score given up 58
+    style  time per free move: CPU mean 0.274 s, 95% 0.781, most 1.625 | wall mean 0.276, 95% 0.776, most 1.628
+    Master time per free move: CPU mean 0.016 s, 95% 0.031, most 0.062 | wall mean 0.016, 95% 0.029, most 0.063

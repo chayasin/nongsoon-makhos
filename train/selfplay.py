@@ -1,5 +1,6 @@
 import copy
 import numpy as np
+import torch
 import sys
 import os
 
@@ -7,8 +8,9 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')
 from rl_env.makhos_env import MakhosEnv
 from models.net import MakhosNet
 from train.mcts import MCTS
+from engine import tablebase as tb
 
-def generate_self_play_game(model_state_dict, num_simulations=50, max_turns=100, starting_env=None):
+def generate_self_play_game(model_state_dict, num_simulations=50, max_turns=100, starting_env=None, use_tablebase=False):
     """
     Executes a single, isolated self-referential training match where the CPU plays against itself.
     Stores the visual state geometries alongside the MCTS theoretical action probabilities to build
@@ -18,10 +20,12 @@ def generate_self_play_game(model_state_dict, num_simulations=50, max_turns=100,
         model_state_dict (Dict): The serialized weights of the neural engine.
         num_simulations (int): Depth of the MCTS tree search during synthetic game generation.
         max_turns (int): Hard limit on turn count to safeguard against infinite cyclic tracking bugs.
+        use_tablebase (bool): Stop once the endgame tablebase covers the position and use its exact result.
         
     Returns:
         tuple (states, policies, values): A vectorized target matrix used directly by PyTorch CrossEntropy/MSE layers.
     """
+    torch.set_num_threads(1) # Parallelism comes from running many games at once
     model = MakhosNet()
     model.load_state_dict(model_state_dict)
     model.eval()
@@ -30,7 +34,8 @@ def generate_self_play_game(model_state_dict, num_simulations=50, max_turns=100,
         env = copy.deepcopy(starting_env)
     else:
         env = MakhosEnv()
-    mcts = MCTS(env, model, num_simulations=num_simulations, temperature=1.0)
+    table = tb.load() if use_tablebase else None
+    mcts = MCTS(env, model, num_simulations=num_simulations, temperature=1.0, tablebase=table)
     
     states = []
     policies = []
@@ -38,6 +43,7 @@ def generate_self_play_game(model_state_dict, num_simulations=50, max_turns=100,
     
     turns = 0
     done = False
+    exact = None
     
     while not done and turns < max_turns:
         # Fuzzy Adaptive Temperature
@@ -67,9 +73,14 @@ def generate_self_play_game(model_state_dict, num_simulations=50, max_turns=100,
         _, reward, terminated, truncated, _ = env.step(action)
         done = terminated or truncated
         turns += 1
+        if table is not None and not done:
+            exact = tb.probe(table, env._get_perspective_board())
+            done = exact is not None
         
     # Game over, assign values
     is_over, winner = env.state.is_game_over()
+    if exact is not None:
+        winner = exact * env.state.current_player
     
     values = []
     for p in current_players:

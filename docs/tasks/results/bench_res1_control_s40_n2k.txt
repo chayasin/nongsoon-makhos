@@ -1,0 +1,4 @@
+makhos_res_1_control.pt @40 sims vs alpha-beta @2000 nodes (mean depth 4.4)
+  opening: network +3 =2 -75 | score 5.0% ± 4.4%
+  middle game: network +15 =7 -58 | score 23.1% ± 7.5%
+  time per move: network 51 ms, alpha-beta 2 ms

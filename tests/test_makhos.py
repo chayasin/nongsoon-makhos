@@ -87,5 +87,15 @@ class TestMakhosRules(unittest.TestCase):
         self.assertEqual(len(moves[0]), 3)
         self.assertEqual(moves[0][1], (3, 4))
 
+    def test_long_king_slide_is_not_a_capture(self):
+        state = MakhosState()
+        state.board = [[EMPTY]*8 for _ in range(8)]
+        state.board[7][0] = P1_KING
+        state.board[0][1] = P2_MAN
+        state.moves_without_capture = 10
+        state.make_move([(7, 0), (4, 3)])
+        self.assertEqual(state.moves_without_capture, 11)
+        self.assertGreater(len(state.state_history), 1)
+
 if __name__ == "__main__":
     unittest.main()

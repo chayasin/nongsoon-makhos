@@ -1,0 +1,2 @@
+makhos_res_1.pt vs makhos_res_1_control.pt, 40 simulations, opening: +69 =6 -25 | score 72.0% ± 8.4% | 130s
+makhos_res_1.pt vs makhos_res_1_control.pt, 40 simulations, middle game: +60 =6 -34 | score 63.0% ± 7.2% | 58s

@@ -1,0 +1,20 @@
+## --styles explorer --set unusual=0.10 max_drop=0.10 max_margin=22
+explorer: +25 =23 -32 | score 45.6% ± 4.3%
+    explorer  per game: 1.04 sacrifices, 0.17 big ones (0.55 and 0.07 before the game is decided), 6.40 unusual moves, score 8 given up | games with a sacrifice 60%, with a big one 18% | 15.6 free moves, depth 12.5
+    master    per game: 0.96 sacrifices, 0.15 big ones (0.38 and 0.04 before the game is decided), 0.00 unusual moves, score 1 given up | games with a sacrifice 60%, with a big one 14% | 15.4 free moves, depth 12.2
+## --styles explorer --set unusual=0.05 max_drop=0.15 max_margin=35
+explorer: +27 =19 -34 | score 45.6% ± 5.2%
+    explorer  per game: 1.05 sacrifices, 0.12 big ones (0.57 and 0.04 before the game is decided), 4.81 unusual moves, score 9 given up | games with a sacrifice 59%, with a big one 12% | 15.1 free moves, depth 12.1
+    master    per game: 1.00 sacrifices, 0.14 big ones (0.38 and 0.04 before the game is decided), 0.00 unusual moves, score 1 given up | games with a sacrifice 60%, with a big one 14% | 14.9 free moves, depth 12.3
+## --styles risky --set steer=0.30 steer_margin=50
+risky: +13 =24 -43 | score 31.2% ± 5.8%
+    risky     per game: 1.54 sacrifices, 0.36 big ones (0.96 and 0.25 before the game is decided), 4.01 unusual moves, score 50 given up | games with a sacrifice 76%, with a big one 29% | 16.8 free moves, depth 12.4
+    master    per game: 0.99 sacrifices, 0.16 big ones (0.45 and 0.01 before the game is decided), 0.00 unusual moves, score 1 given up | games with a sacrifice 59%, with a big one 16% | 16.3 free moves, depth 12.2
+## --styles risky --set steer=0.35 steer_margin=60 level_drop=0.35 min_chance=0.15
+risky: +11 =22 -47 | score 27.5% ± 6.3%
+    risky     per game: 1.61 sacrifices, 0.31 big ones (0.99 and 0.20 before the game is decided), 2.86 unusual moves, score 52 given up | games with a sacrifice 79%, with a big one 25% | 15.6 free moves, depth 12.5
+    master    per game: 0.89 sacrifices, 0.20 big ones (0.34 and 0.01 before the game is decided), 0.00 unusual moves, score 1 given up | games with a sacrifice 56%, with a big one 19% | 15.1 free moves, depth 12.0
+## --styles trickster --set steer=0.05 steer_margin=8
+trickster: +32 =15 -33 | score 49.4% ± 4.5%
+    trickster per game: 1.23 sacrifices, 0.31 big ones (0.72 and 0.17 before the game is decided), 0.00 unusual moves, score 17 given up | games with a sacrifice 75%, with a big one 28% | 14.6 free moves, depth 11.8
+    master    per game: 0.99 sacrifices, 0.26 big ones (0.45 and 0.09 before the game is decided), 0.00 unusual moves, score 1 given up | games with a sacrifice 62%, with a big one 24% | 14.5 free moves, depth 11.9

@@ -1,0 +1,11 @@
+trickster, 30 pairs, 10000 nodes, Master 10000, seed 11, new limits {}
+old: +22 =18 -20 | score 51.7% +/- 6.6% | before the result is proven, per game: 0.98 sacrifices, 0.30 +/- 0.13 big ones (win chance 10-90%: 0.08), games with a big one 27% | steering moves 0.00 | score given up 19
+    style  time per free move: CPU mean 0.042 s, 95% 0.094, most 0.109 | wall mean 0.044, 95% 0.096, most 0.127
+    Master time per free move: CPU mean 0.031 s, 95% 0.062, most 0.125 | wall mean 0.032, 95% 0.071, most 0.115
+new: +25 =14 -21 | score 53.3% +/- 9.0% | before the result is proven, per game: 0.98 sacrifices, 0.30 +/- 0.13 big ones (win chance 10-90%: 0.07), games with a big one 28% | steering moves 0.25 | score given up 26
+    style  time per free move: CPU mean 0.064 s, 95% 0.141, most 0.422 | wall mean 0.067, 95% 0.146, most 0.433
+    Master time per free move: CPU mean 0.031 s, 95% 0.078, most 0.109 | wall mean 0.033, 95% 0.072, most 0.097
+trickster, 30 pairs, 10000 nodes, Master 10000, seed 11, new limits {'steer': 0}
+new: +23 =15 -22 | score 50.8% +/- 8.9% | before the result is proven, per game: 0.97 sacrifices, 0.23 +/- 0.11 big ones (win chance 10-90%: 0.05), games with a big one 23% | steering moves 0.00 | score given up 12
+    style  time per free move: CPU mean 0.040 s, 95% 0.078, most 0.125 | wall mean 0.042, 95% 0.072, most 0.124
+    Master time per free move: CPU mean 0.031 s, 95% 0.078, most 0.094 | wall mean 0.032, 95% 0.071, most 0.100

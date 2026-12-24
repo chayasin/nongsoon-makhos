@@ -1,0 +1,3 @@
+equal nodes: new network 5000 nodes, opponent 5000: +433 =342 -425 | score 50.3% ± 2.1%
+equal time: new network 4940 nodes, opponent 5000: +454 =288 -458 | score 49.8% ± 2.1%
+speed: opponent 614,369 nodes/s, new network 607,033 nodes/s

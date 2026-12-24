@@ -1,0 +1,9 @@
+explorer: +22 =16 -22 | score 50.0% ± 8.5%
+    explorer  per game: 1.25 sacrifices, 0.23 big ones (0.77 and 0.07 before the game is decided), 9.88 unusual moves, score 7 given up | games with a sacrifice 70%, with a big one 23% | 17.5 free moves, depth 6.0
+    master    per game: 1.10 sacrifices, 0.20 big ones (0.65 and 0.08 before the game is decided), 0.00 unusual moves, score 0 given up | games with a sacrifice 60%, with a big one 20% | 17.7 free moves, depth 6.1
+annoying: +26 =8 -26 | score 50.0% ± 0.0%
+    annoying  per game: 1.43 sacrifices, 0.27 big ones (0.93 and 0.12 before the game is decided), 0.00 unusual moves, score 33 given up | games with a sacrifice 78%, with a big one 25% | 17.2 free moves, depth 5.9
+    master    per game: 1.22 sacrifices, 0.27 big ones (0.55 and 0.07 before the game is decided), 0.00 unusual moves, score 0 given up | games with a sacrifice 70%, with a big one 25% | 16.9 free moves, depth 5.9
+trickster: +26 =8 -26 | score 50.0% ± 0.0%
+    trickster per game: 1.27 sacrifices, 0.33 big ones (0.68 and 0.15 before the game is decided), 0.00 unusual moves, score 16 given up | games with a sacrifice 73%, with a big one 28% | 17.1 free moves, depth 5.8
+    master    per game: 1.20 sacrifices, 0.27 big ones (0.58 and 0.07 before the game is decided), 0.00 unusual moves, score 0 given up | games with a sacrifice 68%, with a big one 23% | 17.1 free moves, depth 5.8

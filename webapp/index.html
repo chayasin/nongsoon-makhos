@@ -3,47 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Play Thai checkers (Makhos) against an AI.">
     <title>Thai Checkers AI</title>
+    <link rel="icon" href="icon.svg">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="container">
         <header>
             <h1>Thai Checkers <span>AI</span></h1>
-            <p>Play against the Artificial Intelligence</p>
-            <div class="controls">
-                <button id="reset-btn" class="btn primary">Restart Game</button>
-            </div>
+            <p>Your opponent is a computer program (AI), not a person.</p>
+            <p lang="th">คู่แข่งของคุณคือ AI ไม่ใช่คนจริง</p>
         </header>
 
         <main>
             <div class="game-area">
+                <div class="status" aria-live="polite">
+                    <p id="turn-indicator">Loading...</p>
+                    <p id="ai-comment"></p>
+                </div>
                 <div id="board" class="board"></div>
             </div>
             <div class="sidebar">
-                <div class="status-panel">
-                    <h2>Game Status</h2>
-                    <p id="turn-indicator">Your Turn (Red)</p>
-                    <p id="winner-text" class="hidden"></p>
-                    <div class="ai-controls" style="margin-top: 25px;">
-                        <label for="ai-style" style="display: block; font-weight: bold; margin-bottom: 8px; color: #555;">AI Difficulty / Brain:</label>
-                        <select id="ai-style" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc; font-size: 14px; background: #fff; margin-bottom: 15px;">
-                            <option value="Random">Dummy Random AI</option>
+                <button id="reset-btn" class="btn primary">New Game</button>
+                <div class="panel">
+                    <label for="play-style">Play style</label>
+                    <select id="play-style"></select>
+                    <p id="style-description"></p>
+                    <div id="style-controls">
+                        <label for="difficulty">Difficulty</label>
+                        <select id="difficulty">
+                            <option value="300">Easy</option>
+                            <option value="3000">Medium</option>
+                            <option value="50000" selected>Hard</option>
+                            <option value="500000">Expert</option>
                         </select>
-                        <label for="mcts-sims" style="display: block; font-weight: bold; margin-bottom: 8px; color: #555;">MCTS Simulations (Depth):</label>
-                        <input type="number" id="mcts-sims" value="200" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc; font-size: 14px; background: #fff; margin-bottom: 15px; box-sizing: border-box;">
-                        
-                        <label for="mcts-temp" style="display: block; font-weight: bold; margin-bottom: 8px; color: #555;">Temperature (Creativity):</label>
-                        <input type="text" id="mcts-temp" value="0.0" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc; font-size: 14px; background: #fff; box-sizing: border-box; margin-bottom: 15px;">
-
-                        <label for="mcts-cpuct" style="display: block; font-weight: bold; margin-bottom: 8px; color: #555;">Exploration (C_PUCT):</label>
-                        <input type="text" id="mcts-cpuct" value="1.5" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc; font-size: 14px; background: #fff; box-sizing: border-box;">
+                    </div>
+                    <div id="network-controls" class="hidden">
+                        <label for="ai-style">Network</label>
+                        <select id="ai-style"></select>
+                        <label for="mcts-sims">Simulations per move (0 to 400)</label>
+                        <input type="number" id="mcts-sims" value="200" min="0" max="400">
+                        <label for="mcts-temp">Temperature (0 to 5)</label>
+                        <input type="number" id="mcts-temp" value="0" min="0" max="5" step="0.1">
+                        <label for="mcts-cpuct">Exploration, c_puct (0 to 20)</label>
+                        <input type="number" id="mcts-cpuct" value="1.5" min="0" max="20" step="0.1">
                     </div>
                 </div>
+                <details class="panel">
+                    <summary>How to play</summary>
+                    <p>You are red and move up. Tap a piece, then the square to move to. For several captures in a row, tap each landing square.</p>
+                    <p>If you can capture, you must. A piece that reaches the far side becomes a king and can slide any distance.</p>
+                </details>
             </div>
         </main>
     </div>
-    <script src="app.js?v=2"></script>
+    <script src="app.js"></script>
 </body>
 </html>

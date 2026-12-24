@@ -3,6 +3,8 @@ import torch
 import math
 import copy
 
+from engine.tablebase import probe
+
 class MCTSNode:
     def __init__(self, state, current_player, parent=None, prior_p=1.0):
         self.state = state
@@ -20,12 +22,13 @@ class MCTS:
     Injects computationally generated lookahead traversals combined with PyTorch Network probabilities 
     to empirically resolve Value Head paths before execution.
     """
-    def __init__(self, env, model, num_simulations=50, c_puct=1.5, temperature=1.0):
+    def __init__(self, env, model, num_simulations=50, c_puct=1.5, temperature=1.0, tablebase=None):
         self.env = env # Just used to instantiate specific states, not mutated directly
         self.model = model
         self.num_simulations = num_simulations
         self.c_puct = c_puct
         self.temperature = temperature
+        self.tablebase = tablebase # Exact endgame values replace the network when given
         self.model.eval()
 
     def get_action_prob(self, env_clone):
@@ -72,6 +75,8 @@ class MCTS:
                     value = 0.0
                 else:
                     value = -1.0
+            elif node is not root and self.tablebase is not None and (exact := probe(self.tablebase, obs)) is not None:
+                value = float(exact)
             else:
                 # Ask neural net
                 obs_tensor = torch.tensor(obs, dtype=torch.float32).unsqueeze(0) # (1, 32)
