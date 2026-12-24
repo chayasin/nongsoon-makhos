@@ -13,6 +13,8 @@ Numbers are measured; the commands and conditions are in `docs/tasks/`. "Score" 
 
 ### More fun
 - **Six play styles:** Master, Trickster, Explorer, Annoying, Risky and Rival (adapts to how well you play), with a separate difficulty setting.
+- Trickster and Risky look for forced series of sacrifices and start the longest one that wins.
+- **หมากกล:** a page with 32 sacrifice puzzles, with hints and solutions.
 - Openings vary, so a lost game cannot simply be replayed.
 - The web page says when the AI makes a sacrifice or an unusual move.
 

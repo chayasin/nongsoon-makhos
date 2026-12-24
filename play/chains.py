@@ -10,6 +10,7 @@ import glob
 import json
 import os
 import time
+from dataclasses import dataclass
 
 import numba as nb
 import numpy as np
@@ -96,6 +97,33 @@ def solve(table, board, offers=MAX_OFFERS, limit=LIMIT):
     info = np.array([limit])
     r = _solve(table, np.ascontiguousarray(board, np.int8), True, offers, 0, info)
     return -1 if info[0] < 0 else int(r)
+
+
+@dataclass(frozen=True)
+class Chain:
+    given: int  # pieces given at least, one offer after another, on the way to a proven win
+
+    @property
+    def size(self):
+        """For comparing with ทิ้งร่ม and shots: a chain of three beats a capture of three, a long one beats everything."""
+        return self.given + 1.5
+
+
+def find_chains(table, board, least=2, offers=6, limit=LIMIT):
+    """{index in moves(board): Chain} for quiet moves that start a forced chain giving `least` pieces or more."""
+    outs = np.empty((tb.MAX_MOVES, 32), np.int8)
+    n = tb.generate(np.ascontiguousarray(board, np.int8), outs, np.empty(tb.MAX_MOVES, np.int64))
+    if n < 2 or np.count_nonzero(outs[0]) < np.count_nonzero(board):
+        return {}
+    found = {}
+    for i in range(n):
+        child = -outs[i][::-1]
+        if _can_capture(child):
+            info = np.array([limit // 4])
+            given = int(_solve(table, np.ascontiguousarray(child), False, offers - 1, 0, info))
+            if given >= least and info[0] >= 0:
+                found[i] = Chain(given)
+    return found
 
 
 def line(table, board, offers=MAX_OFFERS):

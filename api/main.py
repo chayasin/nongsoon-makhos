@@ -30,7 +30,7 @@ COOKIE = 'makhos_game'
 COOKIE_SECONDS = 24 * 60 * 60
 MAX_NODES = 500_000  # the web page's Expert level
 MAX_SIMULATIONS = 400
-WEB_TYPES = ('.html', '.js', '.css', '.svg', '.png', '.ico')
+WEB_TYPES = ('.html', '.js', '.json', '.css', '.svg', '.png', '.ico')
 
 log = logging.getLogger('uvicorn.error')
 games = Games()

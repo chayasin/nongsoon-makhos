@@ -29,6 +29,7 @@ from engine.alphabeta import DECIDED, WIN, hash_board
 from play import skill
 from play.board import moves, play, previous_hashes, to_vector
 from play.sacrifice import Sacrifice, analyse
+from play.chains import Chain, find_chains
 from play.sen import is_sen
 from play.umbrella import find as find_shots
 from play.umbrella import find_grand, find_rom
@@ -37,6 +38,7 @@ DEFAULT_NODES = 50000  # difficulty
 MAX_WIN_PLIES = 48  # a sacrifice may slow a proven win down to this: the capture restarts the count to the 50-ply draw
 OPENING_PIECES = 14  # moves are varied while at least this many pieces are left
 MAX_CHECKS = 3  # moves given a full-depth check per turn
+LONG_CHAIN = 3  # sacrifices in a forced win that count as much as a ทิ้งร่ม
 
 # Win chance is 1 / (1 + exp(-score / SCORE_SCALE)); measured with `python -m play.match --calibrate`
 SCORE_SCALE = 40
@@ -156,6 +158,10 @@ def choose(state, style, engine, nodes=DEFAULT_NODES, usual=None, rng=None, past
     best, best_score, depth = _strongest(engine, board, acts, nodes, previous)
     sacrifices = analyse(board)
     roms, shots = (find_rom(board), {**find_shots(board), **find_grand(board)}) if style.name in TRICKY else ({}, {})
+    if style.name in TRICKY and getattr(engine, 'table', None) is not None:
+        for i, chain in find_chains(engine.table, board).items():
+            if i not in shots or shots[i].size < chain.size:
+                shots[i] = chain
 
     def decide(i, new, reason, score):
         move, new = play(state, outs[i]) if new is None else new
@@ -188,7 +194,7 @@ def choose(state, style, engine, nodes=DEFAULT_NODES, usual=None, rng=None, past
         scores, _ = _score_all(engine, board, nodes, previous)
         # this look is less deep, so it only sorts out the moves worth a proper check
         top = int(scores.max())
-        liked = [i for i in liked if i == best or _allowed(int(scores[i]), top, style)]
+        liked = [i for i in liked if i == best or _proven(shots.get(i)) or _allowed(int(scores[i]), top, style)]
         if style.name != 'explorer':
             liked.sort(key=lambda i: (_size(sacrifices.get(i), roms.get(i), shots.get(i)), scores[i]), reverse=True)
 
@@ -209,6 +215,8 @@ def choose(state, style, engine, nodes=DEFAULT_NODES, usual=None, rng=None, past
         else:
             new = play(state, outs[i])
             score = _check(engine, new[1], nodes, depth)
+            if _proven(shots.get(i)):  # the search may not see the end of a long chain
+                score = max(WIN - MAX_WIN_PLIES, score or 0)
             if score is None or not _allowed(score, best_score, style):
                 continue
         sen = style.name in TRICKY and i not in roms and i not in shots and sacrifices[i].kind == 'sacrifice'
@@ -541,11 +549,17 @@ def _big(sacrifices, roms, shots):
 
 def _size(sac, rom=None, shot=None):
     """
-    How spectacular a move is, for sorting: any ทิ้งร่ม comes first. Of the rest, two men given count 2, a king 3,
+    How spectacular a move is, for sorting: any ทิ้งร่ม and any winning chain of three or more come first. Of the rest, two men given count 2, a king 3,
     and a shot 2.5 for one man given and two taken, more for three taken or a new king.
     """
     size = sac.line.king_down * 2 + sac.line.deepest if sac else 0
-    return rom.size if rom else 0, max(size, shot.size if shot else 0)
+    long = shot.size if _proven(shot) and shot.given >= LONG_CHAIN else 0
+    return max(rom.size if rom else 0, long), max(size, shot.size if shot else 0)
+
+
+def _proven(shot):
+    """A chain of sacrifices ends in a win of the endgame table against every defence."""
+    return isinstance(shot, Chain)
 
 
 def policy_of(model):

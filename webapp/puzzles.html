@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="หมากกล: Thai checkers puzzles about sacrifices.">
+    <title>หมากกล - Thai Checkers AI</title>
+    <link rel="icon" href="icon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 lang="th">หมาก<span>กล</span></h1>
+            <p>Sacrifice until you win. Every offer must be taken.</p>
+            <p><a href="/">Play against the AI</a></p>
+        </header>
+        <main>
+            <div class="game-area">
+                <div class="status" aria-live="polite">
+                    <p id="turn-indicator">Loading...</p>
+                    <p id="ai-comment"></p>
+                </div>
+                <div id="board" class="board"></div>
+            </div>
+            <div class="sidebar">
+                <div class="panel">
+                    <label for="puzzle">Puzzle</label>
+                    <select id="puzzle"></select>
+                    <p id="about"></p>
+                </div>
+                <button id="next" class="btn primary">Next puzzle</button>
+                <button id="again" class="btn">Start again</button>
+                <button id="hint" class="btn">Hint</button>
+                <button id="solution" class="btn">Show the solution</button>
+                <details class="panel">
+                    <summary>How to play</summary>
+                    <p>You are red and move up. Tap a piece, then the square to move to. For several captures in a row, tap each landing square.</p>
+                    <p>If you can capture, you must, and so must your opponent. Give pieces away so that the captures lead your opponent where you want.</p>
+                </details>
+            </div>
+        </main>
+    </div>
+    <script src="puzzles.js"></script>
+</body>
+</html>

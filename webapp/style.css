@@ -55,6 +55,10 @@ header p {
     color: var(--text-muted);
 }
 
+header a {
+    color: var(--secondary);
+}
+
 .btn {
     padding: 0.8rem 1.5rem;
     border: none;

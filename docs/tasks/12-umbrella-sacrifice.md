@@ -35,3 +35,14 @@ A spectator and the user saw a missed capture of five in a live game: two forced
 found it only as a "combination" of two pieces and preferred a smaller shot. `find_grand()` looks at up to four offers in a row, takes the opponent's best
 defence, and counts the largest single capture (at least three pieces). It exists in 0.45% of self-play positions and takes 2 ms on average. Trickster and
 Risky prefer the largest one, and steer towards them.
+
+Against Master (50,000 nodes) Trickster with grand finales scored 47.5% +/- 3.8%; it was 49.4% +/- 4.5% before, so no clear change.
+
+## Longest winning chain first
+`find_chains()` in `play/chains.py` finds quiet moves that start a forced series of sacrifices ending in a proven win of the endgame table. Trickster and
+Risky always play the one that gives the most pieces, even when the search does not see its end. Chains of two or more exist in 5% of self-play positions
+with more than five pieces, chains of three or more in 2.6%. Trickster took the longest one in all 253 positions tested.
+
+## Puzzles
+`webapp/puzzles.html` has 32 puzzles made from the chains by `scripts/make_puzzles.py`. Each has one winning first move, and the file holds the solution.
+`tests/test_puzzles.py` replays every solution.
