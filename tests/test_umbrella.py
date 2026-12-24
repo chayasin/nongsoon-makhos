@@ -82,3 +82,27 @@ def test_a_shot_without_a_new_king_is_not_a_rom():
     from play.umbrella import find_rom
     b = board("...x.... ..x...x. .x.....x o...o... ...o...x ..o.x... ........ ....o.o.")
     assert find(b) and not find_rom(b)
+
+
+# From a live game: two sacrifices in a row, both forced, and then four pieces in one move. A spectator pointed it out.
+GRAND_FINALE = "...O.... ........ .x...... x.x.x.x. .......x o.o.o... .......o ........"
+
+
+def test_grand_finale_is_found_and_preferred():
+    from engine import tablebase as tb
+    from play.umbrella import find_grand
+    ch, rows = {'.': 0, 'o': 1, 'O': 2, 'x': -1, 'X': -2}, GRAND_FINALE.split()
+    board = np.array([ch[rows[i // 4][(i % 4) * 2 + (i // 4 % 2 == 0)]] for i in range(32)], np.int8)
+    _, acts = moves(board)
+    grand = {int(acts[i]): u for i, u in find_grand(board).items()}
+    move = (5 * 4 + 2) * 32 + 4 * 4 + 1  # (5,4) to (4,3)
+    assert grand[move].taken == 4 and grand[move].given == 2
+    if os.path.exists(tb.TABLE_PATH):
+        from engine.alphabeta import AlphaBeta
+        from engine.makhos import P1, MakhosState
+        from play.styles import choose
+        full = [[0] * 8 for _ in range(8)]
+        for i, v in enumerate(board):
+            full[i // 4][(i % 4) * 2 + (i // 4 % 2 == 0)] = int(v)
+        d = choose(MakhosState(full, P1), 'trickster', AlphaBeta(), 100000)
+        assert d.action == move and d.reason == 'shot'

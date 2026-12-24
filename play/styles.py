@@ -31,7 +31,7 @@ from play.board import moves, play, previous_hashes, to_vector
 from play.sacrifice import Sacrifice, analyse
 from play.sen import is_sen
 from play.umbrella import find as find_shots
-from play.umbrella import find_rom
+from play.umbrella import find_grand, find_rom
 
 DEFAULT_NODES = 50000  # difficulty
 MAX_WIN_PLIES = 48  # a sacrifice may slow a proven win down to this: the capture restarts the count to the 50-ply draw
@@ -84,7 +84,7 @@ STYLES = {s.name: s for s in (
           min_chance=0.42, steer=0.05, steer_margin=8, sen=3),
     Style('risky', 'Gambles on tricks even when they may lose the game, and plays strange moves in between.', max_drop=0.55, level_drop=0.28,
           min_chance=0.20, steer=0.20, steer_margin=35, sen=60),
-    Style('rival', 'Adapts to how well you play, so that you always have a chance to beat it.', target=0),
+    Style('rival', 'Adapts to how well you play, so that you always have a chance to beat it.', target=-30),
 )}
 RISKY_STRANGE = {'max_drop': 0.08, 'max_margin': 18}  # limits for Risky's strange moves; Explorer has its own
 RIVAL_SLACK = 20  # further ahead of its target than this, Rival gives some of it back
@@ -155,7 +155,7 @@ def choose(state, style, engine, nodes=DEFAULT_NODES, usual=None, rng=None, past
     previous = previous_hashes(state)
     best, best_score, depth = _strongest(engine, board, acts, nodes, previous)
     sacrifices = analyse(board)
-    roms, shots = (find_rom(board), find_shots(board)) if style.name in TRICKY else ({}, {})
+    roms, shots = (find_rom(board), {**find_shots(board), **find_grand(board)}) if style.name in TRICKY else ({}, {})
 
     def decide(i, new, reason, score):
         move, new = play(state, outs[i]) if new is None else new
@@ -419,7 +419,7 @@ def _prospect(engine, style, out, replies=STEER_REPLIES, turns=1):
         ours = -answers[k][::-1]
         if likely[k] < 0.02 or np.count_nonzero(ours) <= tb.MAX_PIECES:
             continue  # too unlikely, or played exactly, without style
-        big = _big(analyse(ours, limit=500), find_rom(ours), find_shots(ours))
+        big = _big(analyse(ours, limit=500), find_rom(ours), {**find_shots(ours), **find_grand(ours, 3, 1000)})
         if not big and turns == 1:
             continue
         nexts, _ = moves(ours)
@@ -509,7 +509,7 @@ def _danger(engine, state, natural=0.05):
     worse = (lost >= 0.12) | (scores.max() - scores >= 60)  # the score also counts when they are behind anyway
     for k in np.flatnonzero(worse & (likely >= natural)):
         ours = -answers[k][::-1]
-        big = _big(analyse(ours, limit=500), find_rom(ours), find_shots(ours))
+        big = _big(analyse(ours, limit=500), find_rom(ours), {**find_shots(ours), **find_grand(ours, 3, 1000)})
         if big:
             after = _score_all(engine, ours, PRESSURE_NODES, ())[0]
             if any(_allowed(int(after[i]), int(after.max()), STYLES['trickster']) for i in big):

@@ -29,3 +29,9 @@ A new king stands on the edge row, where it cannot be jumped, so a second offer 
   In two games it passed up 2 that were better. `engine/alphabeta.py` (now selective search + `net_v3`) finds both; they are in `tests/test_quick_wins.py`.
 - **Correction.** `find_rom()` on 29,760 self-play positions: 186 with a ทิ้งร่ม (0.6%); best move in 75 (40%), within 20 points of the best in 89 (48%).
   In the first ranked series and after it, Trickster had played three without looking for them (games ending 19:10, 19:20 and 19:51).
+
+## Grand finales
+A spectator and the user saw a missed capture of five in a live game: two forced sacrifices in a row, then four or five pieces in one move. Trickster had
+found it only as a "combination" of two pieces and preferred a smaller shot. `find_grand()` looks at up to four offers in a row, takes the opponent's best
+defence, and counts the largest single capture (at least three pieces). It exists in 0.45% of self-play positions and takes 2 ms on average. Trickster and
+Risky prefer the largest one, and steer towards them.

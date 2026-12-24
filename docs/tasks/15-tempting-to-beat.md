@@ -36,3 +36,5 @@ Against players of different strength (the engine with few nodes): share of game
 - `rare=0.10`: 46.7% +/- 4.7% (120 games). How expected the chosen moves are on 563 positions, by the network's own probability (median; share below 1%):
   start of the evening 6.9%, 11%; wider limits 6.3%, 12%; `rare=0.10` 5.8%, 14% (**adopted**); `rare=0.25` 4.8%, 15% (match running).
 - `rare=0.25`: 48.8% +/- 5.1% (120 games), 9.0 unusual moves a game. **Adopted.**
+- Rival's target (60 games each, player with 3,000 nodes): 0 gives the player 20% wins and 53% draws, -30 gives 32% and 43%, -60 gives 70% and 23%.
+  **-30 adopted**: about even (53%), and still open in 56% of moves.

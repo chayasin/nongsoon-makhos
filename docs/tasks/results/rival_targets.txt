@@ -1,0 +1,6 @@
+## target 0
+player  3000 nodes vs rival    : 60 games | player wins 20%, draws 53% (score 47% +/- 9%) | game still open in 66% of moves | 1.6 sacrifices
+## target -30
+player  3000 nodes vs rival    : 60 games | player wins 32%, draws 43% (score 53% +/- 9%) | game still open in 56% of moves | 2.0 sacrifices
+## target -60
+player  3000 nodes vs rival    : 60 games | player wins 70%, draws 23% (score 82% +/- 8%) | game still open in 32% of moves | 2.1 sacrifices

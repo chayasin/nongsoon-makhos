@@ -73,6 +73,52 @@ def find(board):
     return found
 
 
+GRAND = 3  # pieces taken in one move that make a grand finale
+GRAND_OFFERS = 4  # sacrifices in a row looked at
+GRAND_NODES = 6000  # positions for one board
+
+
+def find_grand(board, offers=GRAND_OFFERS, limit=GRAND_NODES):
+    """
+    {index in moves(board): Umbrella} for sacrifices, one after another, that end in taking at least GRAND
+    pieces in one move, whichever way the opponent captures. The net is that of the line up to that capture.
+    """
+    left = [limit]
+
+    def ours(b, offers, given):
+        """(pieces taken in one move, pieces given before it) that we can force."""
+        left[0] -= 1
+        if left[0] < 0:
+            return 0, 0
+        outs, _ = moves(b)
+        if len(outs) == 0:
+            return 0, 0
+        taken = (b < 0).sum() - (outs < 0).sum(1)
+        best = (int(taken.max()), given) if taken[0] else (0, 0)
+        if taken[0] or offers:
+            for out in outs:
+                if can_capture(-out[::-1]):
+                    best = max(best, theirs(-out[::-1], offers - (not taken[0]), given))
+        return best
+
+    def theirs(b, offers, given):
+        outs, _ = moves(b)
+        return min(ours(-out[::-1], offers, given + int((b < 0).sum() - (out < 0).sum())) for out in outs)
+
+    outs, _ = moves(board)
+    if len(outs) < 2 or (outs[0] < 0).sum() < (board < 0).sum():
+        return {}
+    found = {}
+    for i, out in enumerate(outs):
+        reply = -out[::-1]
+        if can_capture(reply):
+            left[0] = limit // 2
+            taken, given = theirs(reply, offers - 1, 0)
+            if taken >= GRAND and left[0] >= 0 and taken > given:
+                found[i] = Umbrella(given, taken, taken - given, False)
+    return found
+
+
 @dataclass(frozen=True)
 class Rom:
     """A real ทิ้งร่ม: the forced capture makes the opponent a king, and we take that king back."""
