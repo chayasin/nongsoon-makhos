@@ -92,7 +92,7 @@ come from normal games, so the labels stay honest.
 2. **Backward from sacrifices (`makhos/learn/backward.py`).** Find positions in which a sacrifice is the best move, then take back 2 to 6 plies. The games show how such positions *arise*,
    and also what happens if the opponent does not walk into it. Details in the [sacrifice guide](sacrifices.md#36-chains-forward-and-backward).
 3. **Blind spots (`makhos/learn/blind_spots.py`).** Positions with level material that the search called level (within 60 points), and that were then lost. This is *hard example mining*:
-   129,861 starts, plus 6,834 kept apart as a test. It came from [a lost game](tasks/16-kinging-races.md). **Its result is not known yet** (round 8 is running).
+   129,861 starts, plus 6,834 kept apart as a test. It came from [a lost game](lab-notes/16-kinging-races.md). **Its result is not known yet** (round 8 is running).
 
 A selection effect to keep in mind for the third: some of those games were lost only because of the 5% random moves, not because the position was bad.
 

@@ -1,8 +1,6 @@
-# Task 3: play styles
+# 3. Play styles
 
 **Why:** the point is fun. Styles pick among moves that search says are close to the best.
-
-**Owns:** `play/` (new package), `api/main.py`, `webapp/`, `tests/test_styles.py`, this file.
 
 | Style | Choice | Allowed drop in win chance (starting values) |
 |---|---|---|

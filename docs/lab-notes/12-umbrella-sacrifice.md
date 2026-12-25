@@ -1,6 +1,4 @@
-# Task 12: ทิ้งร่ม for Trickster
-
-**Owns:** `play/umbrella.py`, `tests/test_umbrella.py`, this file. Owner: main session. The change to the styles themselves is made with task 10.
+# 12. ทิ้งร่ม for Trickster
 
 **Request (user):** find and train on the ทิ้งร่ม technique specifically, and use it in Trickster.
 

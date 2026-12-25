@@ -1,5 +1,5 @@
 """
-Chains of sacrifices: every offer has to be taken, until the win is proven (docs/tasks/14-sacrifice-chains.md).
+Chains of sacrifices: every offer has to be taken, until the win is proven (docs/lab-notes/14-sacrifice-chains.md).
 
     python -m makhos.play.chains forward --seconds 60      look for them in self-play and live games
     python -m makhos.play.chains backward --seconds 60     compose them by undoing captures

@@ -18,14 +18,14 @@ About 2,400 games are needed to see a difference of 2%. With 60 games the margin
 
 | Idea | Effect | More |
 |---|---|---|
-| Alpha-beta instead of neural network + tree search | network scored 1.2% against it | [06](tasks/06-deep-search.md) |
-| Learned values per square | 83.1% +/- 2.9% against hand-written ones | [06](tasks/06-deep-search.md) |
-| Small network on top | 63.7% +/- 3.1% at equal time | [08](tasks/08-network-evaluation.md) |
-| Late move reductions and null windows | 61.2% +/- 2.7% at 100 ms | [06](tasks/06-deep-search.md) |
-| 5-piece instead of 4-piece table | 53.7% +/- 2.5% from openings | [13](tasks/13-mid-late-game.md) |
-| Rounds 6 and 7: chosen starts and more data | 54 to 55% each, confirmed twice | [13](tasks/13-mid-late-game.md) |
-| Ten times the nodes | 74.1% +/- 6.4% | `tasks/results/ten_times_nodes.txt` |
-| Six times the nodes when slightly worse | lost games 67 -> 57 of 95 | [16](tasks/16-kinging-races.md) |
+| Alpha-beta instead of neural network + tree search | network scored 1.2% against it | [06](lab-notes/06-deep-search.md) |
+| Learned values per square | 83.1% +/- 2.9% against hand-written ones | [06](lab-notes/06-deep-search.md) |
+| Small network on top | 63.7% +/- 3.1% at equal time | [08](lab-notes/08-network-evaluation.md) |
+| Late move reductions and null windows | 61.2% +/- 2.7% at 100 ms | [06](lab-notes/06-deep-search.md) |
+| 5-piece instead of 4-piece table | 53.7% +/- 2.5% from openings | [13](lab-notes/13-mid-late-game.md) |
+| Rounds 6 and 7: chosen starts and more data | 54 to 55% each, confirmed twice | [13](lab-notes/13-mid-late-game.md) |
+| Ten times the nodes | 74.1% +/- 6.4% | `lab-notes/results/ten_times_nodes.txt` |
+| Six times the nodes when slightly worse | lost games 67 -> 57 of 95 | [16](lab-notes/16-kinging-races.md) |
 
 ## Did not work
 
@@ -46,7 +46,7 @@ About 2,400 games are needed to see a difference of 2%. With 60 games the margin
 - **"The player beats Master in 6% of games"** was false: random openings had started some games already lost. Check that starting positions are level.
 - **Styles compared on different positions.** Slow styles had finished fewer games, and so different ones. Fix the positions, not the time.
 - **Scores hide behaviour.** An engine finding the first win instead of the quickest gave a man away and nearly ran into the draw rule. Test behaviour in real games, not only scores.
-- **A search judging a search** shares its blind spots. In the [lost game](tasks/16-kinging-races.md), a normal search called the losing plan nearly level (-12); 40 times the nodes said -116.
+- **A search judging a search** shares its blind spots. In the [lost game](lab-notes/16-kinging-races.md), a normal search called the losing plan nearly level (-12); 40 times the nodes said -116.
 
 ## Open questions
 
@@ -57,4 +57,4 @@ About 2,400 games are needed to see a difference of 2%. With 60 games the margin
 
 ## Reproducing
 
-Every row above names its notes, with the commands. Raw outputs are in `docs/tasks/results/`. Timings depend on the machine (here a 12-thread CPU and an RTX 3060 Ti), often with other jobs running at the same time.
+Every row above names its notes, with the commands. Raw outputs are in `docs/lab-notes/results/`. Timings depend on the machine (here a 12-thread CPU and an RTX 3060 Ti), often with other jobs running at the same time.

@@ -58,7 +58,7 @@ The **[study guide](docs/README.md)** explains the technical side in detail, wit
 | [docs/workflow.md](docs/workflow.md) | Setup, tests, training, measuring, and putting the web app online |
 | [docs/architecture.md](docs/architecture.md) | How the parts work and fit together |
 | [docs/history/debug_history.md](docs/history/debug_history.md) | Past problems and their fixes |
-| [docs/tasks/](docs/tasks/README.md) | Work in progress, decisions and measurements |
+| [docs/lab-notes/](docs/lab-notes/README.md) | Every experiment with its command, result and decision |
 | [docs/history/pipeline_flow.md](docs/history/pipeline_flow.md) | Diagrams of the first version (v0.1) |
 | [docs/history/](docs/history/) | How the project began |
 

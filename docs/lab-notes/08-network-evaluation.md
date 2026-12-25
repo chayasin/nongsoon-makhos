@@ -1,6 +1,4 @@
-# Task 8: network evaluation inside the deep search
-
-**Owns:** `engine/alphabeta_nn.py` (development copy), `train/nnue.py`, this file. Owner: main.
+# 8. Network evaluation inside the deep search
 
 **Why:** the 128-number piece-square table stopped improving (task 6, round 2). It cannot see how pieces work together.
 

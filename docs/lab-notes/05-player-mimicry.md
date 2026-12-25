@@ -1,4 +1,4 @@
-# Task 5: mimic real players
+# 5. Mimic real players
 
 Blocked: the PlayOK game files (`data/playok/*.txt`) are not on this PC.
 

@@ -1,6 +1,4 @@
-# Task 10: more fun, same strength
-
-**Owns:** `play/styles_next.py` (development copy), `play/sacrifice.py` only for additions that keep current behaviour, `tests/test_styles_next.py`, this file. Owner: agent E.
+# 10. More fun, same strength
 
 **Goal (user):** competitive with good club players, fun to play, not a perfect bot, which is boring.
 Annoying always finds a way to sacrifice; the trick player plays normally but goes for beautiful sacrifices (several pieces or a king).

@@ -1,6 +1,4 @@
-# Task 14: sacrifices over several turns, forward and backward
-
-**Owns:** `play/chains.py`, `tests/test_chains.py`, `data/chains*.json`, this file. Owner: main session. Request (user): "explore the multiturn sacrifice, forward and backward, for fun."
+# 14. Sacrifices over several turns, forward and backward
 
 A **chain**: we offer a piece, the opponent has to capture, and we offer again (or capture back) until the win is proven by the exact table or nothing is left
 to play. The opponent never gets a free move, and the chain has to work against every capture they can choose.

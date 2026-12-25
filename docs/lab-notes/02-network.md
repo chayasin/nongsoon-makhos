@@ -1,8 +1,6 @@
-# Task 2: board-aware network
+# 2. Board-aware network
 
 **Why:** `MakhosNet` treats the board as a flat list of 32 numbers. Endgame result accuracy stalls near 70%.
-
-**Owns:** `models/resnet.py`, `models/loader.py`, `train/distill.py`, `tests/test_network.py`, this file.
 
 ## Do
 1. A small residual convolutional network on the 8x8 board with separate piece planes and the shared input/output format. It must stay fast enough for CPU play in the web app.

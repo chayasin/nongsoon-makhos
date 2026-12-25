@@ -1,6 +1,4 @@
-# Task 4: train the new base model
-
-**Owns:** `train/train.py`, `train/mcts.py`, `train/selfplay.py`, `train/curriculum.py`, `scripts/`.
+# 4. Train the new base model
 
 1. Use fast self-play and the new network in the training loop.
 2. Gate: a new model replaces the best one only after beating it in `scripts/evaluate.py` from openings and middle games.

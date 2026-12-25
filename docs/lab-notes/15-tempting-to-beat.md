@@ -1,6 +1,4 @@
-# Task 15: tempting to beat
-
-**Owns:** the style `rival` in `play/styles.py`, `scripts/match_fun.py`, this file. Owner: main session.
+# 15. Tempting to beat
 
 **Goal (user):** "the main thing I want is not perfect AI, but the one that fun to play with, tempting to beat."
 What counts for the fun styles: close games, a real chance for the player, comebacks, tricks.

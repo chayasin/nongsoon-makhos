@@ -128,7 +128,7 @@ Long chains are rare in games. To compose them, start at the end, like a chess p
 
 Step 4 is the important one. *Undoing moves is easy to get subtly wrong; checking is easy to get right.* So generate freely and verify strictly.
 
-Results (`docs/tasks/results/chains_*.txt`):
+Results (`docs/lab-notes/results/chains_*.txt`):
 
 | Pieces given | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|

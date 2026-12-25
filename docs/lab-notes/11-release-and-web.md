@@ -1,13 +1,11 @@
-# Task 11: v0.2 documents, and a web app several people can use
-
-**Owns:** `README.md`, `CHANGELOG.md`, `docs/workflow.md`, `docs/architecture.md`, `api/`, `webapp/`, `tests/test_web.py`, this file. Owner: agent F.
+# 11. V0.2 documents, and a web app several people can use
 
 ## Do
 1. The API keeps one global game, so two visitors would share a board. Give every visitor their own game, with limits on
    the number of games, idle time, request size and search nodes, since anyone may call it. Searches share one engine: queue them fairly.
 2. Make the page work when it is served from the same address as the API, and pleasant on a phone. Say clearly that the opponent is an AI.
 3. Serve only the web files. `.env`, `data/`, `models/` and source code must never be reachable. Do not open `.env`.
-4. Write the v0.2 changelog and bring README, workflow and architecture up to date with what exists now. Quote only measured results from `docs/tasks/`.
+4. Write the v0.2 changelog and bring README, workflow and architecture up to date with what exists now. Quote only measured results from `docs/lab-notes/`.
 5. Describe how it could be put online, with needs and rough cost. Do not deploy, publish, commit or push anything.
 
 ## Log
@@ -53,5 +51,5 @@
 ### Requests
 - **`requirements.txt`:** add `httpx` (needed by the server tests), and update the pinned web packages before going online.
 - When `net_v3`, a new search or new styles become the default, update the numbers and file names in `README.md`, `CHANGELOG.md` and `docs/architecture.md`.
-- **`docs/tasks/README.md`:** set task 11 to done.
+- **`docs/lab-notes/README.md`:** set task 11 to done.
 - Licence: MIT, chosen by the owner.

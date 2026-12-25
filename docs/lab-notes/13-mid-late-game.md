@@ -1,6 +1,4 @@
-# Task 13: the mid-late game
-
-**Owns:** this file, `engine/tablebase.py`, `train/backward.py`, `train/midlate.py` and the network. Owner: main session.
+# 13. The mid-late game
 
 **Request (user):** train the late game much more: not the very end (already exact up to 4 pieces), but the mid-late game, about 5 to 11 pieces.
 

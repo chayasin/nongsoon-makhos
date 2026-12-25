@@ -1,4 +1,4 @@
-# Task 0: exact endgames and middle-game starts
+# 0. Exact endgames and middle-game starts
 
 ## Built
 - `engine/tablebase.py`: exact results for all 6.4 million positions with 2-4 pieces (ignores the 50-ply draw rule). Rebuild: `python -m engine.tablebase` (about 20 s).

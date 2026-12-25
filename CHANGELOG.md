@@ -1,6 +1,6 @@
 # Changelog
 
-Numbers are measured; the commands and conditions are in `docs/tasks/`. "Score" counts a draw as half a win.
+Numbers are measured; the commands and conditions are in `docs/lab-notes/`. "Score" counts a draw as half a win.
 
 ## v0.2 (not released yet)
 

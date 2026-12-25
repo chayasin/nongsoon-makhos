@@ -10,7 +10,7 @@ How the project works, in enough detail to rebuild it. Read in this order:
 | 4 | [Play styles](styles.md) | How can a strong engine be fun to play against without playing nonsense? |
 | 5 | [Experiments](experiments.md) | What worked, what failed, and how do we know? |
 
-Reference: [architecture](architecture.md) (files and API), [workflow](workflow.md) (commands), [task notes](tasks/README.md) (raw logs with every
+Reference: [architecture](architecture.md) (files and API), [workflow](workflow.md) (commands), [lab notes](lab-notes/README.md) (raw logs with every
 measurement), [past bugs](history/debug_history.md).
 
 ## Notation used everywhere

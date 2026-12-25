@@ -1,6 +1,4 @@
-# Task 6: deep-search engine as the new base
-
-**Owns:** `engine/alphabeta.py`, `scripts/benchmark.py`, `tests/test_alphabeta.py`, this file. Owner: main.
+# 6. Deep-search engine as the new base
 
 ## Finding
 An independent alpha-beta engine with a simple hand-written evaluation beats the best network heavily.

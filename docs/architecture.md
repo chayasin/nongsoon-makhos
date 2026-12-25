@@ -15,7 +15,7 @@ makhos/              the Python package
   neural/            the first approach (AlphaZero-style networks), kept apart
 models/              networks of that first approach
 tests/               one file per topic
-docs/                study guide; tasks/ raw notes; history/ the first version's plans
+docs/                study guide; lab-notes/ experiments and raw results; history/ the first version's plans
 data/                games and the endgame table; made on your computer, not in git
 ```
 

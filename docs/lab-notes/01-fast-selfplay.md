@@ -1,8 +1,6 @@
-# Task 1: fast batched self-play
+# 1. Fast batched self-play
 
 **Why:** self-play runs slow Python game code on the CPU, about 2.5 s per game per worker at 40 simulations, while the GPU is idle.
-
-**Owns:** `train/fast_search.py`, `train/fast_selfplay.py`, `tests/test_fast_search.py`, this file.
 
 ## Do
 1. Batched PUCT search: many games in lockstep, tree and rules in numba, network calls batched on the GPU.
