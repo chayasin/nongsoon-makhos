@@ -1,9 +1,5 @@
-import sys
-import os
 import numpy as np
-
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from rl_env.makhos_env import MakhosEnv
+from makhos.neural.env import MakhosEnv
 
 def test_random_agent():
     env = MakhosEnv()

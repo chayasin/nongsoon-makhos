@@ -1,12 +1,9 @@
 """Positions from a real game in which the engine stopped at the first win it saw and nearly forgot to finish."""
 import os
-import sys
 
 import numpy as np
 import pytest
-
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from engine import tablebase as tb
+from makhos.engine import tablebase as tb
 
 pytestmark = pytest.mark.skipif(not os.path.exists(tb.TABLE_PATH), reason='needs the endgame table')
 
@@ -23,7 +20,7 @@ def board(text):
     ('........ ..o..... .......x ........ .....o.. ........ .x...... ....o...', 9),
 ])
 def test_takes_the_quickest_win(text, plies):
-    from engine.alphabeta import DECIDED, WIN, AlphaBeta
+    from makhos.engine.alphabeta import DECIDED, WIN, AlphaBeta
     _, score, depth, _ = AlphaBeta().search(board(text), max_nodes=500000)
     if plies:
         assert WIN - score <= plies
@@ -37,6 +34,6 @@ def test_takes_the_quickest_win(text, plies):
     ('...O.... o....... .......x ......x. ...o...x ..x..... ........ ....o.X.', (1, 8)),
 ])
 def test_finds_the_umbrella_sacrifice(text, action):
-    from engine.alphabeta import AlphaBeta
+    from makhos.engine.alphabeta import AlphaBeta
     found = AlphaBeta().search(board(text), max_nodes=500000)[0]
     assert divmod(int(found), 32) == action

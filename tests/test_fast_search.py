@@ -1,21 +1,18 @@
-"""Checks the batched search and self-play against engine/makhos.py and train/mcts.py."""
+"""Checks the batched search and self-play against makhos/engine/rules.py and makhos/neural/mcts.py."""
 import os
-import sys
 
 import numpy as np
 import pytest
 import torch
+import makhos.neural.mcts as old
+from makhos.engine import tablebase as tb
+from makhos.engine.rules import P1, P2, MakhosState
+from makhos.neural.net import MakhosNet
+from makhos.neural.env import MakhosEnv
+from makhos.neural import fast_search as fs
+from makhos.neural import fast_selfplay as sp
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-import train.mcts as old
-from engine import tablebase as tb
-from engine.makhos import P1, P2, MakhosState
-from models.net import MakhosNet
-from rl_env.makhos_env import MakhosEnv
-from train import fast_search as fs
-from train import fast_selfplay as sp
-
-needs_table = pytest.mark.skipif(not os.path.exists(tb.TABLE_PATH), reason="run python -m engine.tablebase")
+needs_table = pytest.mark.skipif(not os.path.exists(tb.TABLE_PATH), reason="run python -m makhos.engine.tablebase")
 
 
 @pytest.fixture(scope='module')
@@ -120,7 +117,7 @@ def test_shared_source_and_target_captures_match_engine():
 
 
 def old_search(env, model, sims, table):
-    """Root visits and mean values of train/mcts.py without noise."""
+    """Root visits and mean values of makhos/neural/mcts.py without noise."""
     nodes = []
 
     class Node(old.MCTSNode):

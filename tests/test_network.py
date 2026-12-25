@@ -1,16 +1,14 @@
 """Checks the board-aware network's shared interface and the checkpoint loader."""
 import os
-import sys
 
 import numpy as np
 import pytest
 import torch
-
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from models.loader import build_model, load_model, save_model
-from models.net import MakhosNet
-from models.resnet import MakhosResNet
-from rl_env.makhos_env import MakhosEnv
+from makhos.paths import MODELS
+from makhos.neural.loader import build_model, load_model, save_model
+from makhos.neural.net import MakhosNet
+from makhos.neural.resnet import MakhosResNet
+from makhos.neural.env import MakhosEnv
 
 
 def random_boards(count=16):
@@ -70,7 +68,7 @@ def test_loads_old_bare_state_dict(tmp_path):
 
 
 def test_loads_every_kind_of_file_in_models():
-    root = os.path.join(os.path.dirname(__file__), '..', 'models')
+    root = MODELS
     for name in ('makhos_iter_0.pt', 'makhos_iter_162.pt', 'makhos_cloned_master.pt', 'makhos_res_0.pt'):
         path = os.path.join(root, name)
         if os.path.exists(path):

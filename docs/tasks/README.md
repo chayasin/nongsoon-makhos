@@ -5,6 +5,22 @@ One strong base model, several personalities. Styles choose among moves the base
 
 These are working notes. To learn how the project works, start with the [study guide](../README.md).
 
+## Old paths in these notes
+
+The project was restructured on 2026-12-25. Notes written before that name the old places:
+
+| Then | Now |
+|---|---|
+| `engine/makhos.py`, other `engine/` | `makhos/engine/rules.py`, `makhos/engine/` (weights in `weights/`) |
+| `play/` | `makhos/play/` |
+| `play/match.py`, `scripts/match_*.py`, `scripts/benchmark.py`, `scripts/evaluate.py` | `makhos/measure/` `styles.py`, `fun.py`, `people.py`, `search.py`, `styles_versions.py`, `benchmark.py`, `networks.py` |
+| `train/nnue.py`, `tune_eval.py`, `backward.py`, `midlate.py`, `blind_spots.py`, `umbrella.py` | `makhos/learn/` |
+| the rest of `train/`, `rl_env/makhos_env.py`, `models/*.py` | `makhos/neural/` (`env.py` is the environment) |
+| `api/main.py`, other `api/`, `webapp/` | `makhos/web/server.py`, `makhos/web/`, `makhos/web/static/` |
+| `phases/`, `docs/debug_history.md`, `docs/pipeline_flow.md` | `docs/history/` |
+
+`python scripts/X.py` and `python -m train.X` became `python -m makhos.<folder>.X`.
+
 ## Status
 
 | # | Task | File | Owner | Status | Depends on |
@@ -31,7 +47,7 @@ These are working notes. To learn how the project works, start with the [study g
 - Keep your task file current: decisions, measured results with the command used, problems, what is left.
   Record failures and unmeasured things as such. Task notes belong here, not in temporary folders.
 - Never overwrite or delete existing files in `models/` or `data/`. Do not commit or push to git.
-- `engine/makhos.py` is the reference for the rules. Check any faster code against it.
+- `makhos/engine/rules.py` is the reference for the rules. Check any faster code against it.
 - Run Python as `venv/Scripts/python.exe` from the project root with `PYTHONUTF8=1`.
 - The PC is shared (12 CPU threads, 8 GB GPU): use at most 3 worker processes/threads and 2 GB of GPU memory.
 - Keep each check to about a minute, and run independent checks at the same time.
@@ -40,9 +56,9 @@ These are working notes. To learn how the project works, start with the [study g
 
 ## Shared interfaces
 
-- Board: 32-vector int8 from the side to move, as in `MakhosEnv._get_perspective_board()`.
+- Board: 32-vector int8 from the side to move, as in `MakhosEnv._get_perspective_board()` (`makhos/neural/env.py`).
 - Action: `source * 32 + target` in that same view, 0..1023.
 - Network: `(B, 32)` in, `(policy logits (B, 1024), value (B, 1))` out; value is for the side to move.
-- Loading any checkpoint: `models/loader.py: load_model(path, device='cpu')` (task 2 creates it).
+- Loading any checkpoint: `makhos/neural/loader.py: load_model(path, device='cpu')` (task 2 creates it).
 - Search result: visit counts `(B, 1024)` and mean values `(B, 1024)` for the side to move at the root.
-- Rules in numba, on 32-vectors: `engine/tablebase.py` (`generate`, `probe`, `load`).
+- Rules in numba, on 32-vectors: `makhos/engine/tablebase.py` (`generate`, `probe`, `load`).

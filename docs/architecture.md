@@ -2,16 +2,39 @@
 
 Which file does what. For how and why, read the [study guide](README.md).
 
+## Where things are
+
+```
+makhos/              the Python package
+  paths.py           all folders in one place
+  engine/            strength: rules, exact endgames, search, weights
+  play/              fun: sacrifices, chains, the six styles, puzzles
+  learn/             trains the engine's evaluation from its own games
+  measure/           matches: is the new version really better?
+  web/               server, search process, and the page in static/
+  neural/            the first approach (AlphaZero-style networks), kept apart
+models/              networks of that first approach
+tests/               one file per topic
+docs/                study guide; tasks/ raw notes; history/ the first version's plans
+data/                games and the endgame table; made on your computer, not in git
+```
+
+Each folder only needs the ones above it: `engine` stands alone, `play` uses `engine`, and `learn`, `measure` and `web` use both. Two exceptions: Explorer needs a network
+from `neural` to know which moves are usual, and `measure` can load networks as opponents.
+
+Run every tool from the project folder as a module, for example `python -m makhos.measure.fun`. `--help` lists the options.
+Set the environment variable `MAKHOS_DATA` to keep `data/` somewhere else.
+
 ```mermaid
 flowchart LR
-    W[webapp/] <-->|HTTP, cookie| A[api/main.py]
-    A --> G[api/games.py<br>one game per visitor]
-    A -->|one at a time| S[api/search.py<br>search process]
-    S --> P[play/styles.py]
-    P --> E[engine/alphabeta.py]
-    E --> T[engine/tablebase.py<br>rules and exact endgames]
-    S -->|without a style, and for Explorer| N[models/ networks]
-    N --- M[train/mcts.py]
+    W[makhos/web/static/] <-->|HTTP, cookie| A[makhos/web/server.py]
+    A --> G[makhos/web/games.py<br>one game per visitor]
+    A -->|one at a time| S[makhos/web/search.py<br>search process]
+    S --> P[makhos/play/styles.py]
+    P --> E[makhos/engine/alphabeta.py]
+    E --> T[makhos/engine/tablebase.py<br>rules and exact endgames]
+    S -->|without a style, and for Explorer| N[networks in models/]
+    N --- M[makhos/neural/mcts.py]
 ```
 
 ## Shared formats
@@ -24,10 +47,10 @@ flowchart LR
 
 ## Rules and engine
 
-- **`engine/makhos.py`:** the reference for the rules, in plain Python. Capturing is compulsory, with a free choice of path.
+- **`makhos/engine/rules.py`:** the reference for the rules, in plain Python. Capturing is compulsory, with a free choice of path.
   Draws after 50 moves in a row without a capture or a man's move, or when a position occurs three times.
-- **`engine/tablebase.py`:** fast compiled rules, and exact results for every position with 2 to 5 pieces (145 million). Ignores the draw rules.
-- **`engine/alphabeta.py`:** the main player. Deepens step by step up to a node limit, remembers positions, follows captures to the end
+- **`makhos/engine/tablebase.py`:** fast compiled rules, and exact results for every position with 2 to 5 pieces (145 million). Ignores the draw rules.
+- **`makhos/engine/alphabeta.py`:** the main player. Deepens step by step up to a node limit, remembers positions, follows captures to the end
   and uses the exact endgames. `search()` finds the best move; `analyse()` scores all moves, about one ply less deep.
   - Evaluation: piece values per square (`eval_v1.npy`) plus a small network (`net_v5.npz`, 128 inputs), run on the CPU.
   - It does not know the 50-move rule and treats the first repetition as a draw.
@@ -36,21 +59,21 @@ flowchart LR
 
 ## Play styles
 
-- **`play/styles.py`:** `choose(state, style, engine, nodes)`. Finds the strongest move, then lets a style play a move it likes better if a
+- **`makhos/play/styles.py`:** `choose(state, style, engine, nodes)`. Finds the strongest move, then lets a style play a move it likes better if a
   search of similar depth allows it. The limits are win chances, `1 / (1 + exp(-score / 40))`. A proven win is only swapped for another proven win
   within 50 plies. With 5 pieces or fewer results are exact: no style gives a win or a draw away, but Trickster and Annoying may win with a sacrifice, and every style sets traps in drawn positions.
-- **`play/sacrifice.py`:** follows the forced captures after a move and tells exchange, sacrifice, combination and loss apart.
-- **`play/umbrella.py`, `play/sen.py`, `play/chains.py`:** find ทิ้งร่ม, shots, grand finales, เซ่น and proven chains of sacrifices ([guide](sacrifices.md)).
-- **`play/skill.py`:** how well the player is doing, for Rival.
-- **`play/match.py`:** matches of the styles against Master, and the calibration of the win chance.
+- **`makhos/play/sacrifice.py`:** follows the forced captures after a move and tells exchange, sacrifice, combination and loss apart.
+- **`makhos/play/umbrella.py`, `makhos/play/sen.py`, `makhos/play/chains.py`:** find ทิ้งร่ม, shots, grand finales, เซ่น and proven chains of sacrifices ([guide](sacrifices.md)).
+- **`makhos/play/skill.py`:** how well the player is doing, for Rival.
+- **`makhos/measure/styles.py`:** matches of the styles against Master, and the calibration of the win chance.
 
 ## Web server
 
-- **`api/main.py`:** the routes. Only the files of `webapp/` present at the start are served, by exact name; no request is turned into a file path.
-- **`api/games.py`:** games in memory, found by a random key in an HttpOnly cookie. Limits per server and per address.
-- **`api/search.py`:** a second process that owns the engine and the networks. The compiled search holds Python's global lock, so in the web server
+- **`makhos/web/server.py`:** the routes. Only the files of `makhos/web/static/` present at the start are served, by exact name; no request is turned into a file path.
+- **`makhos/web/games.py`:** games in memory, found by a random key in an HttpOnly cookie. Limits per server and per address.
+- **`makhos/web/search.py`:** a second process that owns the engine and the networks. The compiled search holds Python's global lock, so in the web server
   itself it would stall everybody. Searches run in order of arrival, one waiting per game. If the process dies, the next search gets a new one.
-- **`api/limits.py`:** limits the size and duration of a request and sets the security headers.
+- **`makhos/web/limits.py`:** limits the size and duration of a request and sets the security headers.
 
 | Request | Answer |
 |---|---|
@@ -66,12 +89,12 @@ Errors: 400 illegal move, 404 no game, 409 not now (AI thinking, wrong side, gam
 
 ## Networks and training
 
-- **`models/net.py`** (`MakhosNet`) and **`models/resnet.py`** (`MakhosResNet`, sees the board as 8x8): 32 numbers in, 1024 policy logits and a value out.
-  Load any checkpoint with `models/loader.py`. They are far weaker than the engine; Explorer uses one to learn which moves are usual.
-- **`rl_env/makhos_env.py`** and **`train/mcts.py`:** environment and network-guided search (PUCT).
-- **`train/fast_search.py`, `train/fast_selfplay.py`:** the same search for many games at once on the GPU. Not yet part of `train/train.py`.
-- **`train/nnue.py`, `train/tune_eval.py`:** learn the engine's evaluation from its own games ([guide](training.md)).
-- **`train/backward.py`, `train/midlate.py`, `train/blind_spots.py`:** choose the positions from which those games start.
-- **`train/distill.py`:** teaches a network from the engine and the exact endgames.
-- **`train/curriculum.py`:** endgame samples and frequent middle-game positions as starting points.
-- **`train/train.py`, `train/selfplay.py`:** the first version's self-play loop.
+- **`makhos/neural/net.py`** (`MakhosNet`) and **`makhos/neural/resnet.py`** (`MakhosResNet`, sees the board as 8x8): 32 numbers in, 1024 policy logits and a value out.
+  Load any checkpoint with `makhos/neural/loader.py`. They are far weaker than the engine; Explorer uses one to learn which moves are usual.
+- **`makhos/neural/env.py`** and **`makhos/neural/mcts.py`:** environment and network-guided search (PUCT).
+- **`makhos/neural/fast_search.py`, `makhos/neural/fast_selfplay.py`:** the same search for many games at once on the GPU. Not yet part of `makhos/neural/train.py`.
+- **`makhos/learn/nnue.py`, `makhos/learn/tune_eval.py`:** learn the engine's evaluation from its own games ([guide](training.md)).
+- **`makhos/learn/backward.py`, `makhos/learn/midlate.py`, `makhos/learn/blind_spots.py`:** choose the positions from which those games start.
+- **`makhos/neural/distill.py`:** teaches a network from the engine and the exact endgames.
+- **`makhos/neural/curriculum.py`:** endgame samples and frequent middle-game positions as starting points.
+- **`makhos/neural/train.py`, `makhos/neural/selfplay.py`:** the first version's self-play loop.

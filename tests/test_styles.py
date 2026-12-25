@@ -1,22 +1,19 @@
 """Play styles on hand-made positions, the search and the endgame table behind them, and the API."""
 import os
 import random
-import sys
 
 import numpy as np
 import pytest
-
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from engine import tablebase as tb
-from engine.alphabeta import DECIDED, AlphaBeta, empty_net, hand_weights, hash_board
-from engine.makhos import P1, P2, MakhosState
-from play import sacrifice
-from play.board import moves, play, previous_hashes, to_vector
-from play.styles import STYLES, choose, get_style, win_chance
-from rl_env.makhos_env import MakhosEnv
+from makhos.paths import MODELS
+from makhos.engine import tablebase as tb
+from makhos.engine.alphabeta import DECIDED, AlphaBeta, empty_net, hand_weights, hash_board
+from makhos.engine.rules import P1, P2, MakhosState
+from makhos.play import sacrifice
+from makhos.play.board import moves, play, previous_hashes, to_vector
+from makhos.play.styles import STYLES, choose, get_style, win_chance
+from makhos.neural.env import MakhosEnv
 
 PIECES = {'.': 0, 'o': 1, 'O': 2, 'x': -1, 'X': -2}
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
 
 def position(text, player=P1):
@@ -327,7 +324,7 @@ def test_won_endgames_are_won_as_fast_as_possible(engine, style):
         assert state.is_game_over() == (True, P1)
 
 
-CHECKPOINT = os.path.join(ROOT, 'models', 'makhos_iter_162.pt')
+CHECKPOINT = os.path.join(MODELS, 'makhos_iter_162.pt')
 
 
 @needs_table
@@ -335,7 +332,7 @@ CHECKPOINT = os.path.join(ROOT, 'models', 'makhos_iter_162.pt')
 def test_api():
     from fastapi.testclient import TestClient
 
-    from api.main import app
+    from makhos.web.server import app
     with TestClient(app) as client:
         assert [s['name'] for s in client.get('/styles').json()] == list(STYLES)
         client.get('/reset')
@@ -353,7 +350,7 @@ def test_api():
 def test_openings_vary_without_losing_strength():
     """Master does not always open the same way, and never gives up more than its variety limit."""
     import random
-    from engine.makhos import MakhosState
+    from makhos.engine.rules import MakhosState
     deep, lines = AlphaBeta(), set()
     for seed in range(8):
         state, rng, line = MakhosState(), random.Random(seed), []

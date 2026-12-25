@@ -10,8 +10,8 @@ In the project folder, on Windows:
 ```bash
 python -m venv venv
 venv/Scripts/pip install -r requirements.txt
-venv/Scripts/python -m engine.tablebase
-venv/Scripts/python -m uvicorn api.main:app --port 8000
+venv/Scripts/python -m makhos.engine.tablebase
+venv/Scripts/python -m uvicorn makhos.web.server:app --port 8000
 ```
 
 On Linux or a Mac use `venv/bin/` instead of `venv/Scripts/`. The third command makes the endgame table
@@ -57,10 +57,10 @@ The **[study guide](docs/README.md)** explains the technical side in detail, wit
 |---|---|
 | [docs/workflow.md](docs/workflow.md) | Setup, tests, training, measuring, and putting the web app online |
 | [docs/architecture.md](docs/architecture.md) | How the parts work and fit together |
-| [docs/debug_history.md](docs/debug_history.md) | Past problems and their fixes |
+| [docs/history/debug_history.md](docs/history/debug_history.md) | Past problems and their fixes |
 | [docs/tasks/](docs/tasks/README.md) | Work in progress, decisions and measurements |
-| [docs/pipeline_flow.md](docs/pipeline_flow.md) | Diagrams of the first version (v0.1) |
-| `phases/` | How the project began |
+| [docs/history/pipeline_flow.md](docs/history/pipeline_flow.md) | Diagrams of the first version (v0.1) |
+| [docs/history/](docs/history/) | How the project began |
 
 ## License
 

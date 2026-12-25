@@ -1,20 +1,17 @@
 """The web server: separate games, limits, bad input, and nothing but the web files served."""
 import asyncio
 import os
-import sys
 import time
 
 import pytest
 from fastapi.testclient import TestClient
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-sys.path.insert(0, ROOT)
-from api import games as games_module
-from api import search
-from api.games import Full, Games
-from api.main import MAX_NODES, app, games
-from engine import tablebase as tb
-from engine.makhos import MakhosState
+from makhos.web import games as games_module
+from makhos.web import search
+from makhos.web.games import Full, Games
+from makhos.web.server import MAX_NODES, app, games
+from makhos.engine import tablebase as tb
+from makhos.engine.rules import MakhosState
 
 needs_table = pytest.mark.skipif(not os.path.exists(tb.TABLE_PATH), reason="tablebase not built")
 
@@ -136,9 +133,9 @@ def test_web_files(visitor):
 
 
 @pytest.mark.parametrize('path', [
-    '/.env', '/../.env', '/%2e%2e/.env', '/..%2f.env', '/..%5c.env', '/webapp/../.env', '/api/main.py', '/models/net.py',
+    '/.env', '/../.env', '/%2e%2e/.env', '/..%2f.env', '/..%5c.env', '/static/../.env', '/makhos/web/server.py', '/server.py',
     '/data/tablebase_4.npy', '/C:/Windows/win.ini', '/C:%5cWindows%5cwin.ini', '//127.0.0.1/c$/x', '/index.html::$DATA',
-    '/index.html%00', '/webapp', '/docs', '/openapi.json', '/CON', '/README.md', '/.git/config',
+    '/index.html%00', '/static', '/docs', '/openapi.json', '/CON', '/README.md', '/.git/config',
 ])
 def test_other_files_are_not_served(visitor, path):
     assert visitor().get(path).status_code == 404

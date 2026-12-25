@@ -1,14 +1,11 @@
 import os
-import sys
 
 import numpy as np
 import pytest
-
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from engine import tablebase as tb
-from engine.alphabeta import AlphaBeta
-from play.board import moves
-from play.sen import is_sen
+from makhos.engine import tablebase as tb
+from makhos.engine.alphabeta import AlphaBeta
+from makhos.play.board import moves
+from makhos.play.sen import is_sen
 
 pytestmark = pytest.mark.skipif(not os.path.exists(tb.TABLE_PATH), reason='needs the endgame table')
 
@@ -40,6 +37,6 @@ def test_opening_moves_and_captures_are_not(engine):
 
 
 def test_trickster_and_risky_look_for_it():
-    from play.styles import STYLES
+    from makhos.play.styles import STYLES
     assert {n for n, s in STYLES.items() if s.sen is not None} == {'trickster', 'risky'}
     assert STYLES['trickster'].sen < STYLES['risky'].sen  # Trickster has to stay strong

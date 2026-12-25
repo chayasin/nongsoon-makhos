@@ -5,9 +5,9 @@ Numbers are measured; the commands and conditions are in `docs/tasks/`. "Score" 
 ## v0.2 (not released yet)
 
 ### Stronger
-- **New engine:** a deep alpha-beta search (`engine/alphabeta.py`) replaces the neural network as the main player. With 50,000 nodes
+- **New engine:** a deep alpha-beta search (`makhos/engine/alphabeta.py`) replaces the neural network as the main player. With 50,000 nodes
   (63 ms per move), `iter_171` (40 simulations, 83 ms) scored only 1.2% from openings and 10.0% from middle games against it.
-- **Exact endgames:** a table with the result of all 145 million positions with 2 to 5 pieces (`engine/tablebase.py`).
+- **Exact endgames:** a table with the result of all 145 million positions with 2 to 5 pieces (`makhos/engine/tablebase.py`).
 - **Learned evaluation:** piece values per square (83.1% +/- 2.9% against the hand-written values at 2,000 nodes), then a small network on top.
   At equal time that network scored 63.7% +/- 3.1% against the values alone, and its second version 55.2% +/- 2.9% against the first.
 
@@ -17,6 +17,10 @@ Numbers are measured; the commands and conditions are in `docs/tasks/`. "Score" 
 - **หมากกล:** a page with 32 sacrifice puzzles, with hints and solutions.
 - Openings vary, so a lost game cannot simply be replayed.
 - The web page says when the AI makes a sacrifice or an unusual move.
+
+### Easier to study
+- **New structure:** one package, `makhos/`, with a folder each for the engine, play styles, training, measuring and the web app. The first approach is kept apart in `makhos/neural/`.
+- **[Study guide](docs/README.md)** with the engine, training, sacrifices, styles and all experiments in detail.
 
 ### Web app
 - **Several people can play at once.** Before, all visitors shared one board.
@@ -29,7 +33,7 @@ Numbers are measured; the commands and conditions are in `docs/tasks/`. "Score" 
 
 ### Training
 - Batched self-play on the GPU, about 75 times faster in games per minute.
-- A board-aware network (`models/resnet.py`). Taught by the deep search, it scored 72.0% +/- 8.4% from openings against the
+- A board-aware network (`makhos/neural/resnet.py`). Taught by the deep search, it scored 72.0% +/- 8.4% from openings against the
   old network trained on the same samples (40 simulations). It is still far weaker than the deep search.
 - Tools to compare networks, engines and styles.
 

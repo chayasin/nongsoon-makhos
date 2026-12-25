@@ -1,11 +1,8 @@
 import os
-import sys
 
 import numpy as np
-
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from play.board import moves
-from play.umbrella import find
+from makhos.play.board import moves
+from makhos.play.umbrella import find
 
 
 def board(text):
@@ -61,7 +58,7 @@ def test_every_find_offers_a_piece_and_wins_material():
 
 
 def test_predictor_favours_positions_with_real_chances():
-    from play.umbrella import soon
+    from makhos.play.umbrella import soon
     start = board(".x.x.x.x x.x.x.x. ........ ........ ........ ........ .o.o.o.o o.o.o.o.")
     p = soon(start)
     assert p.shape == (1, 2) and (0 < p).all() and (p < 0.2).all()
@@ -69,7 +66,7 @@ def test_predictor_favours_positions_with_real_chances():
 
 
 def test_real_rom_crowns_the_opponent_and_takes_the_king():
-    from play.umbrella import find_rom
+    from makhos.play.umbrella import find_rom
     # live game: (7,2)-(6,1) is taken by (5,2), which becomes a king on (7,0); a second offer pulls it out and we take it
     b = board(".x.x.... ....x... .......x ........ ...o.o.. ..x..... .....o.. ..o.o...")
     outs, _ = moves(b)
@@ -79,7 +76,7 @@ def test_real_rom_crowns_the_opponent_and_takes_the_king():
 
 
 def test_a_shot_without_a_new_king_is_not_a_rom():
-    from play.umbrella import find_rom
+    from makhos.play.umbrella import find_rom
     b = board("...x.... ..x...x. .x.....x o...o... ...o...x ..o.x... ........ ....o.o.")
     assert find(b) and not find_rom(b)
 
@@ -89,8 +86,8 @@ GRAND_FINALE = "...O.... ........ .x...... x.x.x.x. .......x o.o.o... .......o .
 
 
 def test_grand_finale_is_found_and_preferred():
-    from engine import tablebase as tb
-    from play.umbrella import find_grand
+    from makhos.engine import tablebase as tb
+    from makhos.play.umbrella import find_grand
     ch, rows = {'.': 0, 'o': 1, 'O': 2, 'x': -1, 'X': -2}, GRAND_FINALE.split()
     board = np.array([ch[rows[i // 4][(i % 4) * 2 + (i // 4 % 2 == 0)]] for i in range(32)], np.int8)
     _, acts = moves(board)
@@ -98,9 +95,9 @@ def test_grand_finale_is_found_and_preferred():
     move = (5 * 4 + 2) * 32 + 4 * 4 + 1  # (5,4) to (4,3)
     assert grand[move].taken == 4 and grand[move].given == 2
     if os.path.exists(tb.TABLE_PATH):
-        from engine.alphabeta import AlphaBeta
-        from engine.makhos import P1, MakhosState
-        from play.styles import choose
+        from makhos.engine.alphabeta import AlphaBeta
+        from makhos.engine.rules import P1, MakhosState
+        from makhos.play.styles import choose
         full = [[0] * 8 for _ in range(8)]
         for i, v in enumerate(board):
             full[i // 4][(i % 4) * 2 + (i // 4 % 2 == 0)] = int(v)

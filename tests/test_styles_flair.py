@@ -1,12 +1,12 @@
-"""play/styles.py: everything test_styles.py asks of play/styles.py, plus flair by situation and steering."""
+"""makhos/play/styles.py: everything test_styles.py asks of makhos/play/styles.py, plus flair by situation and steering."""
 import os
 import numpy as np
 import pytest
 
-from engine.alphabeta import DECIDED, WIN
-from engine.makhos import P1
-from play import styles as new
-from play.board import moves, to_vector
+from makhos.engine.alphabeta import DECIDED, WIN
+from makhos.engine.rules import P1
+from makhos.play import styles as new
+from makhos.play.board import moves, to_vector
 from tests import test_styles as old
 from tests.test_styles import (engine, needs_table, position, test_capture_paths_with_the_same_action,  # noqa: F401
                                test_explorer_plays_sound_unusual_moves, test_only_annoying_gives_a_man_for_a_little_less,
@@ -23,7 +23,7 @@ def use_new_styles(monkeypatch):
 
 
 def test_same_interface():
-    from play import styles_v1 as styles
+    from makhos.measure import styles_v1 as styles
     public = {n for n in vars(styles) if not n.startswith('_')}
     assert public <= set(vars(new)) and set(styles.STYLES) <= set(new.STYLES)
 
@@ -89,8 +89,8 @@ def test_trickster_plays_a_sound_rom(engine, swap):  # noqa: F811
 
 
 def test_ranking():
-    from play.sacrifice import Line, Sacrifice
-    from play.umbrella import Rom, Umbrella
+    from makhos.play.sacrifice import Line, Sacrifice
+    from makhos.play.umbrella import Rom, Umbrella
     two_men, king = Sacrifice('sacrifice', Line(2, deepest=2)), Sacrifice('sacrifice', Line(0, 1, deepest=1, king_down=True))
     small, large, rom = Umbrella(1, 2, 1, False), Umbrella(1, 3, 2, True), Rom(1, 1, 0)
     assert (new._size(two_men) < new._size(None, None, small) < new._size(king) < new._size(None, None, large)
@@ -131,7 +131,7 @@ class Prospects:
 
 
 def test_trickster_steers_to_the_better_prospect(monkeypatch):
-    from engine.makhos import MakhosState
+    from makhos.engine.rules import MakhosState
     state = MakhosState()
     target = moves(to_vector(state.board, P1))[0][2]
     monkeypatch.setattr(new, '_prospect', lambda e, s, out, *_: 0.5 * np.array_equal(out, target))
@@ -145,7 +145,7 @@ def test_trickster_steers_to_the_better_prospect(monkeypatch):
 
 @needs_table
 def test_exact_endgames_stay_exact_but_get_fun(engine):  # noqa: F811
-    from engine import tablebase as tb
+    from makhos.engine import tablebase as tb
     table, rng, shows, traps, losing, plain, drawn = tb.load(), np.random.default_rng(5), 0, 0, 0.0, 0.0, 0
     for _ in range(400):
         vec = np.zeros(32, np.int8)
@@ -179,7 +179,7 @@ def test_risky_dares_more_than_trickster_but_keeps_proven_wins():
 
 
 def test_risky_plays_strange_moves_when_there_is_no_trick(engine):  # noqa: F811
-    from engine.makhos import MakhosState
+    from makhos.engine.rules import MakhosState
     start = MakhosState()
     _, acts = moves(to_vector(start.board, P1))
 
@@ -203,7 +203,7 @@ def test_rival_gives_a_lead_back_but_plays_for_real_when_behind(engine):  # noqa
 
 def test_dodged_trap_from_a_live_game(engine):  # noqa: F811
     import json
-    from engine.makhos import MakhosState
+    from makhos.engine.rules import MakhosState
     with open(os.path.join(os.path.dirname(__file__), 'dodged_trap.json')) as f:
         lines = json.load(f)
     before = MakhosState()
@@ -216,7 +216,7 @@ def test_dodged_trap_from_a_live_game(engine):  # noqa: F811
 
 
 def test_danger_is_low_at_the_start_and_leaves_exact_endgames_alone(engine):  # noqa: F811
-    from engine.makhos import MakhosState
+    from makhos.engine.rules import MakhosState
     hard, trick = new.danger(engine, MakhosState())
     assert 0 <= hard < 0.1 and 0 <= trick < 0.1
     assert new.danger(engine, position("........ ........ .x...... ........ ........ ..o..... ........ ....o...")) == (0.0, 0.0)

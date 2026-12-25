@@ -1,12 +1,9 @@
 import os
-import sys
 
 import numpy as np
 import pytest
-
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from engine import tablebase as tb
-from play.chains import edge, line, solve
+from makhos.engine import tablebase as tb
+from makhos.play.chains import edge, line, solve
 
 pytestmark = pytest.mark.skipif(not os.path.exists(tb.TABLE_PATH), reason='needs the endgame table')
 
@@ -44,13 +41,13 @@ FOUR = "...x.x.O ........ ...x...o x....... ........ ..o...x. .o...... ..o...o."
 
 
 def test_trickster_starts_the_longest_chain():
-    from engine.alphabeta import AlphaBeta
-    from engine.makhos import P1, MakhosState
-    from play.chains import find_chains
-    from play.styles import choose
+    from makhos.engine.alphabeta import AlphaBeta
+    from makhos.engine.rules import P1, MakhosState
+    from makhos.play.chains import find_chains
+    from makhos.play.styles import choose
     b, table = board(FOUR), tb.load()
     move = (7 * 4 + 3) * 32 + 6 * 4 + 2  # (7,6) to (6,5)
-    from play.board import moves
+    from makhos.play.board import moves
     acts = moves(b)[1]
     chains = {int(acts[i]): c.given for i, c in find_chains(table, b).items()}
     assert max(chains.values()) == 4 == chains[move]
@@ -62,8 +59,8 @@ def test_trickster_starts_the_longest_chain():
 
 
 def test_a_longer_winning_chain_beats_other_tricks():
-    from play.chains import Chain
-    from play.styles import _size
-    from play.umbrella import Umbrella
+    from makhos.play.chains import Chain
+    from makhos.play.styles import _size
+    from makhos.play.umbrella import Umbrella
     grand = Umbrella(2, 4, 2, False)
     assert _size(None, None, Chain(5)) > _size(None, None, Chain(4)) > _size(None, None, Chain(3)) > _size(None, None, grand)

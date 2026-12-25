@@ -1,0 +1,279 @@
+"""
+Train and test the small network used by makhos/engine/alphabeta.py.
+
+    python -m makhos.learn.nnue data --minutes 10     CPU: engine games, saved to data/nnue/
+    python -m makhos.learn.nnue fit                   GPU: writes data/nnue_net.npz
+    python -m makhos.learn.nnue match --pairs 200     network against the table or --against FILE, at equal time
+"""
+import argparse
+import concurrent.futures
+import glob
+import math
+import os
+import time
+
+import numba as nb
+import numpy as np
+
+from makhos.paths import DATA, GAMES
+from makhos.engine import tablebase as tb
+from makhos.engine.alphabeta import AlphaBeta, DECIDED, _search, empty_net, evaluate_table, hash_board, load_net
+
+NET = os.path.join(DATA, 'nnue_net.npz')
+SCALE = 45.0  # win chance = sigmoid(score / SCALE); keep at the value net_v1 and net_v2 were trained with
+
+
+@nb.njit
+def _start(board, plies, outs, acts):
+    """Random opening. Returns False if the game ended on the way."""
+    board[:] = 0
+    board[:8] = -1
+    board[24:] = 1
+    for _ in range(plies):
+        n = tb.generate(board, outs[0], acts[0])
+        if n == 0:
+            return False
+        board[:] = -outs[0, np.random.randint(n)][::-1]
+    return True
+
+
+@nb.njit
+def _game(nodes, blunder, table, weights, nets, outs, acts, tts, board, rec_board, rec_score, rec_ply, seen):
+    """
+    Play from board. Side to move at the start uses engine 0, the other engine 1.
+    Returns (records, plies, result for the starting side, or 9 if unfinished).
+    """
+    n_rec, clock = 0, 0
+    for ply in range(200):
+        sign = 1 if ply % 2 == 0 else -1
+        pieces, mine = 0, 0
+        for i in range(32):
+            pieces += board[i] != 0
+            mine += board[i] > 0
+        if mine == 0:
+            return n_rec, ply, -sign
+        if pieces <= tb.MAX_PIECES:
+            v = table[tb.index_of(board, False)]
+            return n_rec, ply, sign * (1 if v > 0 else -1 if v < 0 else 0)
+        key = hash_board(board)
+        repeats = 0
+        for i in range(ply - 2, -1, -2):
+            repeats += seen[i] == key
+        if repeats >= 2 or clock >= 50:
+            return n_rec, ply, 0
+        seen[ply] = key
+        n = tb.generate(board, outs[0], acts[0])
+        if n == 0:
+            return n_rec, ply, -sign
+        kids = outs[0, :n].copy()
+        kid_acts = acts[0, :n].copy()
+        side = ply % 2
+        pick = 0
+        if n > 1:
+            tt_key, tt_val = tts[side]
+            action, score, depth, _ = _search(table, board, 60, nodes[side], seen[:ply].copy(), outs, acts,
+                                              tt_key, tt_val, np.zeros(1024, np.int64), weights, nets[side])
+            left = 0
+            for i in range(32):
+                left += kids[0, i] != 0
+            if left == pieces and depth > 0:  # quiet positions only
+                rec_board[n_rec] = board
+                rec_score[n_rec] = max(-DECIDED, min(DECIDED, score))
+                rec_ply[n_rec] = ply
+                n_rec += 1
+            if np.random.random() < blunder:
+                pick = np.random.randint(n)
+            else:
+                while kid_acts[pick] != action:
+                    pick += 1
+        kid, clock = kids[pick], clock + 1
+        for i in range(32):
+            if (board[i] == 1 and kid[i] == 0) or (board[i] < 0 and kid[i] == 0):
+                clock = 0
+        board[:] = -kid[::-1]
+    return n_rec, 200, 9
+
+
+@nb.njit
+def _seed(s):
+    np.random.seed(s)
+
+
+class Player:
+    """Buffers for playing compiled games between two networks."""
+
+    def __init__(self, net_a=None, net_b=None, bits=18):
+        a, b = (AlphaBeta(net=n or empty_net()) for n in (net_a, net_b))
+        self.table, self.weights, self.outs, self.acts = a.table, a.weights, a.outs, a.acts
+        self.nets = (a.net, b.net)
+        self.tts = tuple((np.zeros(1 << bits, np.int64), np.zeros((1 << bits, 4), np.int64)) for _ in range(2))
+        self.boards, self.scores = np.zeros((200, 32), np.int8), np.zeros(200, np.int64)
+        self.plies, self.seen = np.zeros(200, np.int64), np.zeros(200, np.int64)
+
+    def play(self, start, nodes, blunder=0.0, swap=False):
+        for key, _ in self.tts:
+            key[:] = 0
+        nets = self.nets[::-1] if swap else self.nets
+        nodes = nodes[::-1] if swap else nodes
+        n, _, result = _game(nodes, blunder, self.table, self.weights, nets, self.outs, self.acts, self.tts,
+                             start.copy(), self.boards, self.scores, self.plies, self.seen)
+        return n, result
+
+
+def data_worker(job):
+    seed, seconds, nodes, use_net, starts = job
+    given = np.load(starts)['boards'] if starts else None
+    net = load_net(use_net) if use_net else None
+    p, rng = Player(net, net, bits=15), np.random.default_rng(seed)
+    _seed(seed % 2 ** 31)
+    start = np.zeros(32, np.int8)
+    boards, scores, results, games, g = [], [], [], [], 0
+    end = time.time() + seconds
+    while time.time() < end:
+        if given is not None:  # openings are covered by the earlier rounds
+            start[:] = given[rng.integers(len(given))]
+        elif not _start(start, int(rng.integers(2, 11)), p.outs, p.acts):
+            continue
+        n, result = p.play(start, (nodes, nodes), blunder=0.05)
+        if result == 9:
+            continue
+        boards.append(p.boards[:n].copy())
+        scores.append(p.scores[:n].astype(np.int16))
+        results.append((result * np.where(p.plies[:n] % 2 == 0, 1, -1)).astype(np.int8))
+        games.append(np.full(n, g))
+        g += 1
+    os.makedirs(GAMES, exist_ok=True)
+    np.savez_compressed(os.path.join(GAMES, f'{seed}.npz'), boards=np.concatenate(boards),
+                        scores=np.concatenate(scores), results=np.concatenate(results), games=np.concatenate(games))
+    return g, sum(map(len, boards))
+
+
+def fit(hidden=128, epochs=30, blend=0.7, batch=8192):
+    """blend: share of the search score in the target; the rest is the game result."""
+    import torch
+    parts = [np.load(f) for f in sorted(glob.glob(os.path.join(GAMES, '*.npz')))]
+    boards, scores, results = (np.concatenate([d[k] for d in parts]) for k in ('boards', 'scores', 'results'))
+    held = np.concatenate([d['games'] % 20 == 0 for d in parts])
+    weights = AlphaBeta().weights
+    base = _table_scores(boards, weights)
+    dev = 'cuda' if torch.cuda.is_available() else 'cpu'
+    kinds = np.select([boards == 1, boards == 2, boards == -1, boards == -2], [0, 1, 2, 3], -1)
+    # 16 feature numbers per board; 128 stands for "no piece"
+    idx = np.where(kinds >= 0, kinds * 32 + np.arange(32), 128)
+    idx = torch.from_numpy(np.sort(idx, axis=1)[:, :16].astype(np.int64)).to(dev)
+    base = torch.from_numpy(base).to(dev)
+    value = torch.sigmoid(torch.from_numpy(scores.astype(np.float32)).to(dev) / SCALE)
+    outcome = torch.from_numpy((results.astype(np.float32) + 1) / 2).to(dev)
+    target = blend * value + (1 - blend) * outcome
+    train = torch.from_numpy(np.flatnonzero(~held)).to(dev)
+    test = torch.from_numpy(np.flatnonzero(held)).to(dev)
+    print(f"{len(boards):,} positions ({len(test):,} held out) on {dev}", flush=True)
+
+    emb = torch.nn.EmbeddingBag(129, hidden, mode='sum', padding_idx=128).to(dev)
+    torch.nn.init.normal_(emb.weight, std=0.1)
+    with torch.no_grad():
+        emb.weight[128] = 0
+    b1 = torch.nn.Parameter(torch.full((hidden,), 0.3, device=dev))
+    l2 = torch.nn.Linear(hidden, 16).to(dev)
+    l3 = torch.nn.Linear(16, 1, bias=False).to(dev)
+    torch.nn.init.zeros_(l3.weight)  # starts as exactly the table evaluation
+    params = [*emb.parameters(), b1, *l2.parameters(), *l3.parameters()]
+    opt = torch.optim.AdamW(params, lr=2e-3, weight_decay=1e-4)
+    steps = epochs * (len(train) // batch + 1)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, 4e-3, total_steps=steps)
+    bce = torch.nn.functional.binary_cross_entropy_with_logits
+
+    def logits(rows):
+        a = (emb(idx[rows]) + b1).clamp(0, 1)
+        return (base[rows] + 100 * l3(torch.relu(l2(a)))[:, 0]) / SCALE
+
+    def held_out():
+        with torch.no_grad():
+            out = torch.cat([logits(r) for r in test.split(65536)])
+        return bce(out, outcome[test]).item(), torch.mean((torch.sigmoid(out) - value[test]) ** 2).item() ** 0.5
+
+    print("before: outcome loss %.4f, error against search %.4f" % held_out(), flush=True)
+    begun = time.time()
+    for e in range(epochs):
+        for rows in train[torch.randperm(len(train), device=dev)].split(batch):
+            loss = bce(logits(rows), target[rows])
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+            sched.step()
+        if e % 5 == 4:
+            print(f"epoch {e + 1}: outcome loss %.4f, error against search %.4f" % held_out(),
+                  f"({time.time() - begun:.0f}s)", flush=True)
+    n = lambda t: t.detach().cpu().numpy().astype(np.float32)
+    np.savez(NET, w1=n(emb.weight[:128]), b1=n(b1), w2=n(l2.weight.T), b2=n(l2.bias), w3=n(l3.weight[0]))
+
+
+@nb.njit
+def _table_scores(boards, weights):
+    out = np.zeros(len(boards), np.float32)
+    for i in range(len(boards)):
+        out[i] = evaluate_table(boards[i], weights)
+    return out
+
+
+def speed(net, nodes=200000):
+    """Nodes per second on a few opening and middle-game boards."""
+    ab, start, total, spent = AlphaBeta(net=net or empty_net()), np.zeros(32, np.int8), 0, 0
+    _seed(7)
+    for plies in (0, 4, 8, 12, 16, 20):
+        if _start(start, plies, ab.outs, ab.acts):
+            ab.reset()
+            ab.search(start, max_nodes=100)
+            begun = time.perf_counter()
+            total += ab.search(start, max_nodes=nodes)[3]
+            spent += time.perf_counter() - begun
+    return total / spent
+
+
+def match_worker(job):
+    seed, pairs, nodes, against, starts = job
+    given = np.load(starts)['boards'] if starts else None
+    p, rng = Player(load_net(NET), against and load_net(against)), np.random.default_rng(seed)
+    _seed(seed % 2 ** 31)
+    start, scores = np.zeros(32, np.int8), []
+    while len(scores) < 2 * pairs:
+        if given is not None:
+            start[:] = given[rng.integers(len(given))]
+        elif not _start(start, int(rng.integers(4, 9)), p.outs, p.acts):
+            continue
+        for swap in (False, True):
+            result = p.play(start, nodes, swap=swap)[1]
+            result = 0 if result == 9 else result
+            scores.append(((-result if swap else result) + 1) / 2)
+    return scores
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument('step', choices=['data', 'fit', 'match'])
+    ap.add_argument('--minutes', type=float, default=10)
+    ap.add_argument('--nodes', type=int, default=2000)
+    ap.add_argument('--pairs', type=int, default=200)
+    ap.add_argument('--workers', type=int, default=6)
+    ap.add_argument('--use-net', metavar='FILE', help='make games with this network, such as makhos/engine/weights/net_v3.npz')
+    ap.add_argument('--starts', metavar='FILE', help='start the games from these boards, such as data/backward_starts.npz')
+    ap.add_argument('--against', help='network file to play against instead of the table alone')
+    ap.add_argument('--hidden', type=int, default=128)
+    args = ap.parse_args()
+    seeds = [int(time.time()) * 100 + i for i in range(args.workers)]
+    if args.step == 'fit':
+        fit(args.hidden)
+    elif args.step == 'data':
+        with concurrent.futures.ProcessPoolExecutor(args.workers) as pool:
+            done = list(pool.map(data_worker, [(s, args.minutes * 60, args.nodes, args.use_net, args.starts) for s in seeds]))
+        print(f"{sum(d[0] for d in done):,} games, {sum(d[1] for d in done):,} positions")
+    else:
+        fast, slow = speed(args.against and load_net(args.against)), speed(load_net(NET))
+        for label, mine in (('equal nodes', args.nodes), ('equal time', int(args.nodes * slow / fast))):
+            each = math.ceil(args.pairs / args.workers)
+            with concurrent.futures.ProcessPoolExecutor(args.workers) as pool:
+                s = np.concatenate(list(pool.map(match_worker, [(x, each, (mine, args.nodes), args.against, args.starts) for x in seeds])))
+            margin = 1.96 * s.reshape(-1, 2).mean(1).std(ddof=1) / math.sqrt(len(s) / 2)
+            print(f"{label}: new network {mine} nodes, opponent {args.nodes}: +{(s == 1).sum()} ={(s == .5).sum()} "
+                  f"-{(s == 0).sum()} | score {s.mean():.1%} ± {margin:.1%}", flush=True)
+        print(f"speed: opponent {fast:,.0f} nodes/s, new network {slow:,.0f} nodes/s")

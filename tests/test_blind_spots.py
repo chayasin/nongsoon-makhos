@@ -1,10 +1,6 @@
-import os
-import sys
 
 import numpy as np
-
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from train.blind_spots import pick
+from makhos.learn.blind_spots import pick
 
 
 def test_only_level_looking_boards_that_were_lost():

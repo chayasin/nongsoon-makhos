@@ -1,16 +1,13 @@
 import json
 import os
-import sys
 
 import numpy as np
 import pytest
+from makhos.paths import STATIC
+from makhos.engine import tablebase as tb
+from makhos.engine.rules import P1, P2, MakhosState
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-sys.path.append(ROOT)
-from engine import tablebase as tb
-from engine.makhos import P1, P2, MakhosState
-
-with open(os.path.join(ROOT, 'webapp', 'puzzles.json')) as f:
+with open(os.path.join(STATIC, 'puzzles.json')) as f:
     PUZZLES = json.load(f)
 VALUES = {'.': 0, 'o': 1, 'O': 2, 'x': -1, 'X': -2}
 

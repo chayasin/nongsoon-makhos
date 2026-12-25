@@ -8,23 +8,23 @@ Run everything from the project folder. The examples use `python` for the one in
 ```bash
 python -m venv venv
 venv/Scripts/pip install -r requirements.txt
-python -m engine.tablebase
+python -m makhos.engine.tablebase
 ```
 
 The last command builds `data/tablebase_5.npy` (about 10 minutes, 216 MB). The engine and the play styles need it.
-`venv/` holds Python packages; `rl_env/` is part of the project (the training environment).
+All code is in the package `makhos/`; [architecture](architecture.md) shows the folders.
 
 ## 2. Web app
 
 ```bash
-python -m uvicorn api.main:app --port 8000
+python -m uvicorn makhos.web.server:app --port 8000
 ```
 
 Open <http://127.0.0.1:8000>. Notes:
 
 - Start **one** server process (no `--workers`): games are kept in its memory. A restart ends all games.
 - It starts a second process for the search and compiles the engine, so the first answer takes about 20 s.
-- `--reload` restarts it after each change to the code. A new file in `webapp/` also needs a restart.
+- `--reload` restarts it after each change to the code. A new file in `makhos/web/static/` also needs a restart.
 - Without `--host` only this computer can reach it.
 
 Trying the API by hand needs a cookie file, because each visitor has their own game:
@@ -50,24 +50,24 @@ Never replace an engine, evaluation or network without a match that it wins. Giv
 
 | Question | Command |
 |---|---|
-| Network against the engine | `python scripts/benchmark.py models/NAME.pt --sims 40 --nodes 2000 --pairs 40` |
-| Two networks | `python scripts/evaluate.py OLD.pt NEW.pt --pairs 50` |
-| Two versions of the search, equal time | `python scripts/match_search.py engine.NEW engine.alphabeta --ms 20 --seconds 60` |
-| Styles against Master | `python -m play.match --pairs 40 --nodes 50000` |
+| Network against the engine | `python -m makhos.measure.benchmark models/NAME.pt --sims 40 --nodes 2000 --pairs 40` |
+| Two networks | `python -m makhos.measure.networks OLD.pt NEW.pt --pairs 50` |
+| Two versions of the search, equal time | `python -m makhos.measure.search engine.NEW makhos.engine.alphabeta --ms 20 --seconds 60` |
+| Styles against Master | `python -m makhos.measure.styles --pairs 40 --nodes 50000` |
 
-After an evaluation change, run `python -m play.match --calibrate` and update `SCORE_SCALE` in `play/styles.py`.
+After an evaluation change, run `python -m makhos.measure.styles --calibrate` and update `SCORE_SCALE` in `makhos/play/styles.py`.
 
 ## 5. Training
 
 | What | Command |
 |---|---|
-| Evaluation network of the engine | `python -m train.nnue data`, then `fit`, then `match`; all steps in the [training guide](training.md#25-do-it-yourself) |
-| Starting positions for its games | `python -m train.backward`, `python -m train.midlate`, `python -m train.blind_spots` |
-| Sacrifice chains and puzzles | `python -m play.chains forward`, `python -m play.chains backward`, `python scripts/make_puzzles.py` |
-| Piece values of the engine | `python -m train.tune_eval games`, then `fit`, then `match` |
-| Board-aware policy network, taught by the engine | `python train/distill.py --label --minutes 14`, then `python train/distill.py --samples 30000000 --out models/NEW.pt --control-out models/NEW_control.pt` (the default names overwrite `makhos_res_1`) |
-| First version's self-play loop | `python scripts/run_1000_games.py` |
-| Imitating players from `data/playok/` | `python -m train.behavioral_cloning` |
+| Evaluation network of the engine | `python -m makhos.learn.nnue data`, then `fit`, then `match`; all steps in the [training guide](training.md#25-do-it-yourself) |
+| Starting positions for its games | `python -m makhos.learn.backward`, `python -m makhos.learn.midlate`, `python -m makhos.learn.blind_spots` |
+| Sacrifice chains and puzzles | `python -m makhos.play.chains forward`, `python -m makhos.play.chains backward`, `python -m makhos.play.make_puzzles` |
+| Piece values of the engine | `python -m makhos.learn.tune_eval games`, then `fit`, then `match` |
+| Board-aware policy network, taught by the engine | `python -m makhos.neural.distill --label --minutes 14`, then `python -m makhos.neural.distill --samples 30000000 --out models/NEW.pt --control-out models/NEW_control.pt` (the default names overwrite `makhos_res_1`) |
+| First version's self-play loop | `python -m makhos.neural.run_1000_games` |
+| Imitating players from `data/playok/` | `python -m makhos.neural.behavioral_cloning` |
 
 The GPU is used if there is one. The engine itself plays on the CPU.
 
@@ -81,7 +81,7 @@ Nothing has been put online yet. This is what it takes.
 - One CPU core for the search and a little for the rest. No GPU. All visitors share one search at a time.
 - An always-on process. Hosting for static pages or short functions does not work, because games and the compiled engine stay in memory.
 - HTTPS, from the host or from a proxy or tunnel in front. The game cookie is then marked secure.
-- Files: `api/`, `engine/`, `play/`, `rl_env/`, `train/`, `webapp/` and `models/` with one `makhos_iter_*.pt`. Run `python -m engine.tablebase`
+- Files: `makhos/` and `models/` with one `makhos_iter_*.pt`. Run `python -m makhos.engine.tablebase`
   there, since `data/` is not in git. **Never copy `.env`**; the web app does not use it.
 
 **Options** (prices looked up on 2026-12-24, before tax; check them again)
@@ -97,7 +97,7 @@ Nothing has been put online yet. This is what it takes.
 Start with the quick tunnel to let a few people try it, then move to a 2 GB server.
 
 **Before opening it to the public**
-- Start with `python -m uvicorn api.main:app --host 127.0.0.1 --port 8000 --limit-concurrency 200` and put the proxy or tunnel on the same machine.
+- Start with `python -m uvicorn makhos.web.server:app --host 127.0.0.1 --port 8000 --limit-concurrency 200` and put the proxy or tunnel on the same machine.
   The server then learns visitors' real addresses from `X-Forwarded-For`, which the per-address limits need.
 - If the proxy is on another machine, add `--forwarded-allow-ips` with the proxy's address. Without it all visitors count as one address.
   Do not use `*`: visitors could then invent addresses and avoid the limits.
@@ -106,7 +106,7 @@ Start with the quick tunnel to let a few people try it, then move to a 2 GB serv
 - Python packages are pinned to 2024 versions of the web server parts; update them first.
 - Visitors' addresses appear in the server's access log. Turn it off with `--no-access-log` if you do not need it.
 
-**Limits per server** (in `api/games.py`, `api/search.py`, `api/limits.py` and `api/main.py`)
+**Limits per server** (in `makhos/web/games.py`, `makhos/web/search.py`, `makhos/web/limits.py` and `makhos/web/server.py`)
 
 | Limit | Value |
 |---|---|

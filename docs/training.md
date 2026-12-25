@@ -8,7 +8,7 @@ The engine teaches itself: it plays games, and a small network learns to predict
  new engine <-- wins two matches at equal time? <-- GPU: fit the network <-- all positions of all rounds
 ```
 
-## 2.1 From hand-written values to a table: `train/tune_eval.py`
+## 2.1 From hand-written values to a table: `makhos/learn/tune_eval.py`
 
 The table evaluation is linear in 128 features, so finding the weights is logistic regression on game results (known in chess as *Texel tuning*):
 
@@ -20,11 +20,11 @@ The table evaluation is linear in 128 features, so finding the weights is logist
 `w0` are the hand-written weights and `k` is the scale fitted first. It is solved with L-BFGS in seconds. 217,752 positions were enough to beat the hand-written values
 **83.1% to 16.9%**. A second round brought nothing (51.0% +/- 3.5%): 128 numbers cannot say how pieces work together.
 
-## 2.2 The network: `train/nnue.py`
+## 2.2 The network: `makhos/learn/nnue.py`
 
 ### Data
 
-`python -m train.nnue data` plays compiled games in several processes:
+`python -m makhos.learn.nnue data` plays compiled games in several processes:
 
 - **Start:** 2 to 10 random moves, or a board from a file (`--starts`, see 2.4).
 - **Moves:** a search with a fixed number of nodes (2,000 in round 1, 10,000 since round 5). In 5% of cases a random move instead, so that unbalanced positions are seen too.
@@ -87,11 +87,11 @@ Several things changed at once in those rounds (where games start, the amount of
 Ordinary self-play spends most of its time in positions the engine already understands. Three sources of better starting boards. In all of them only the *start* is chosen; scores and results
 come from normal games, so the labels stay honest.
 
-1. **Mid-late game (`train/midlate.py`).** A 500,000-node search judged the moves of a 20,000-node search: with 8 to 10 pieces 7.5% of moves threw away more than 10% winning chance,
+1. **Mid-late game (`makhos/learn/midlate.py`).** A 500,000-node search judged the moves of a 20,000-node search: with 8 to 10 pieces 7.5% of moves threw away more than 10% winning chance,
    against 1.7% with 5 to 7 pieces, where the endgame table helps. So games start from boards with 8 to 14 pieces.
-2. **Backward from sacrifices (`train/backward.py`).** Find positions in which a sacrifice is the best move, then take back 2 to 6 plies. The games show how such positions *arise*,
+2. **Backward from sacrifices (`makhos/learn/backward.py`).** Find positions in which a sacrifice is the best move, then take back 2 to 6 plies. The games show how such positions *arise*,
    and also what happens if the opponent does not walk into it. Details in the [sacrifice guide](sacrifices.md#36-chains-forward-and-backward).
-3. **Blind spots (`train/blind_spots.py`).** Positions with level material that the search called level (within 60 points), and that were then lost. This is *hard example mining*:
+3. **Blind spots (`makhos/learn/blind_spots.py`).** Positions with level material that the search called level (within 60 points), and that were then lost. This is *hard example mining*:
    129,861 starts, plus 6,834 kept apart as a test. It came from [a lost game](tasks/16-kinging-races.md). **Its result is not known yet** (round 8 is running).
 
 A selection effect to keep in mind for the third: some of those games were lost only because of the 5% random moves, not because the position was bad.
@@ -101,23 +101,23 @@ A selection effect to keep in mind for the third: some of those games were lost 
 `data/` is not in the repository, so the first round starts from nothing. All commands use the CPU except `fit`.
 
 ```bash
-python -m engine.tablebase                                             # once, 10 minutes, 216 MB
-python -m train.nnue data --minutes 10 --nodes 2000 --workers 6        # games by the table evaluation alone
-python -m train.nnue fit --hidden 128                                  # writes data/nnue_net.npz
-python -m train.nnue match --pairs 400 --workers 6                     # against the table alone
+python -m makhos.engine.tablebase                                             # once, 10 minutes, 216 MB
+python -m makhos.learn.nnue data --minutes 10 --nodes 2000 --workers 6        # games by the table evaluation alone
+python -m makhos.learn.nnue fit --hidden 128                                  # writes data/nnue_net.npz
+python -m makhos.learn.nnue match --pairs 400 --workers 6                     # against the table alone
 
-python -m train.nnue data --minutes 60 --nodes 10000 --workers 6 --use-net engine/net_v5.npz
-python -m train.backward --minutes 15 --workers 6 && python -m train.midlate
-python -m train.nnue data --minutes 60 --nodes 10000 --workers 6 --use-net engine/net_v5.npz --starts data/midlate_starts.npz
-python -m train.nnue fit --hidden 192
-python -m train.nnue match --against engine/net_v5.npz --pairs 800 --nodes 10000 --workers 6     # run it twice
+python -m makhos.learn.nnue data --minutes 60 --nodes 10000 --workers 6 --use-net makhos/engine/weights/net_v5.npz
+python -m makhos.learn.backward --minutes 15 --workers 6 && python -m makhos.learn.midlate
+python -m makhos.learn.nnue data --minutes 60 --nodes 10000 --workers 6 --use-net makhos/engine/weights/net_v5.npz --starts data/midlate_starts.npz
+python -m makhos.learn.nnue fit --hidden 192
+python -m makhos.learn.nnue match --against makhos/engine/weights/net_v5.npz --pairs 800 --nodes 10000 --workers 6     # run it twice
 ```
 
-`fit` always uses every file in `data/nnue/`. To adopt a network, copy it to `engine/` and change `BEST_NET` in `engine/alphabeta.py`, then run the tests.
+`fit` always uses every file in `data/nnue/`. To adopt a network, copy it to `makhos/engine/weights/` and change `BEST_NET` in `makhos/engine/alphabeta.py`, then run the tests.
 
 ## 2.6 The first approach: AlphaZero-style networks
 
-The project began with a policy and value network trained by self-play with Monte Carlo tree search (`train/train.py`, `models/`). After 171 iterations it scored
+The project began with a policy and value network trained by self-play with Monte Carlo tree search (`makhos/neural/train.py`, `models/`). After 171 iterations it scored
 **1.2% +/- 2.4%** from openings against the alpha-beta engine at similar time per move. Likely reasons: far too few games for one PC, a flat network that does not see the board's
 geometry, and a game of forced sequences, in which a fast exact search is hard to beat. The networks still have a use: Explorer asks one which moves are *usual*, in order to avoid them.
 

@@ -1,11 +1,7 @@
-import os
-import sys
 
 import numpy as np
-
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from play.board import moves
-from train.backward import earlier
+from makhos.play.board import moves
+from makhos.learn.backward import earlier
 
 
 def test_every_step_back_can_be_played_forward():

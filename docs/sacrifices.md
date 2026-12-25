@@ -5,12 +5,12 @@ captures alone can find them exactly. This guide goes from the simplest question
 
 | Thai / name | Meaning | Code |
 |---|---|---|
-| Exchange, sacrifice, combination | What the forced captures after a move cost and return | `play/sacrifice.py` |
-| Shot | Give a piece, take two or more back in one move | `find()` in `play/umbrella.py` |
+| Exchange, sacrifice, combination | What the forced captures after a move cost and return | `makhos/play/sacrifice.py` |
+| Shot | Give a piece, take two or more back in one move | `find()` in `makhos/play/umbrella.py` |
 | ทิ้งร่ม (thing rom, "dropping the umbrella") | Let the opponent capture *into a king*, then take that king | `find_rom()` |
 | Grand finale | Several forced offers in a row, ending in a capture of three or more | `find_grand()` |
-| เซ่น (sen, "offering") | Give a piece and take *nothing* back: it opens a way, wins space or blocks a path | `play/sen.py` |
-| Chain | Offer after offer until the win is proven | `play/chains.py` |
+| เซ่น (sen, "offering") | Give a piece and take *nothing* back: it opens a way, wins space or blocks a path | `makhos/play/sen.py` |
+| Chain | Offer after offer until the win is proven | `makhos/play/chains.py` |
 
 ## 3.1 The common idea: search only what is forced
 
@@ -25,7 +25,7 @@ where a normal search would drown. Every finder below is a minimax over this sma
 Because the opponent picks the best capture, a reported trick works against every legal capture, not just against the one we hope for. What the finders do *not* know is whether the final position is
 good. That is always left to the real search ([3.7](#37-sound-or-just-pretty)).
 
-## 3.2 Classifying a move: `play/sacrifice.py`
+## 3.2 Classifying a move: `makhos/play/sacrifice.py`
 
 Play out the forced captures after each legal move and count men and kings (a king counts as 3) given and won.
 
@@ -82,12 +82,12 @@ It exists in 0.6% of self-play positions, and is the best move in 40% of them.
 
 > Our first version called every shot a ทิ้งร่ม. A Thai player noticed. If you program folk terms, ask someone who uses them.
 
-**Predicting one.** `train/umbrella.py` trains a small network to say whether a chance will come within the next moves (it was trained on shots). On held-out games it has an AUC of 0.79, against 0.66 for the number of pieces alone.
+**Predicting one.** `makhos/learn/umbrella.py` trains a small network to say whether a chance will come within the next moves (it was trained on shots). On held-out games it has an AUC of 0.79, against 0.66 for the number of pieces alone.
 It is not used in play: small searches along likely replies ([styles](styles.md#steering)) turned out to be more direct. Whether the network would do better was not tested.
 
 ## 3.5 เซ่น
 
-The opposite problem: nothing comes back, so forced captures cannot show why it is good. The test in `play/sen.py`:
+The opposite problem: nothing comes back, so forced captures cannot show why it is good. The test in `makhos/play/sen.py`:
 
 1. The forced captures leave us with less material, and another move would have avoided that.
 2. A search says we are still not clearly worse (at least -20 points).
@@ -114,7 +114,7 @@ solve(board, mine, offers, given):               returns pieces given, or -1 for
 
 The value is the number of pieces we give *at least*, against the defence that spoils the most fun. With the table at the leaves, the result is a proof (ignoring the 50-ply rule), not an estimate.
 
-`python -m play.chains forward` tried 710,251 self-play positions and kept those that do not start with more material: **605 chains**.
+`python -m makhos.play.chains forward` tried 710,251 self-play positions and kept those that do not start with more material: **605 chains**.
 
 ### Backward: compose a chain
 
@@ -153,7 +153,7 @@ Five pieces are left, and the table says: won.
 
 ### Backward for training
 
-`train/backward.py` uses the same idea for another purpose. It takes back 2 to 6 *quiet* plies from positions with a sound sacrifice, checks each step with the rules, and lets the engine play games from there.
+`makhos/learn/backward.py` uses the same idea for another purpose. It takes back 2 to 6 *quiet* plies from positions with a sound sacrifice, checks each step with the rules, and lets the engine play games from there.
 There the opponent may have a better answer than walking into the trick, and that is exactly what the network should learn.
 
 ## 3.7 Sound, or just pretty?
@@ -170,7 +170,7 @@ Chains of two or more exist in 5% of self-play positions with more than 5 pieces
 
 ## 3.8 Puzzles
 
-`scripts/make_puzzles.py` turns chains into the web page หมากกล (`webapp/puzzles.html`). A puzzle needs exactly **one** winning first move: other moves must neither start a chain nor win according to a 150,000-node search.
+`makhos/play/make_puzzles.py` turns chains into the web page หมากกล (`makhos/web/static/puzzles.html`). A puzzle needs exactly **one** winning first move: other moves must neither start a chain nor win according to a 150,000-node search.
 All solutions are computed beforehand, with the defence that lasts longest, so the page needs no engine. `tests/test_puzzles.py` replays every solution with the rules and asks the table about every final position.
 
 ## 3.9 Exercises

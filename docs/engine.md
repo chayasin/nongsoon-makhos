@@ -3,7 +3,7 @@
 Three parts: exact endgames, a search, and an evaluation. Everything runs on one CPU core, compiled with [numba](https://numba.pydata.org/).
 At about 650,000 nodes per second it searches 13 to 16 plies deep in a middle game with 500,000 nodes.
 
-## 1.1 Exact endgames: `engine/tablebase.py`
+## 1.1 Exact endgames: `makhos/engine/tablebase.py`
 
 Every position with 2 to 5 pieces is solved once and stored as one byte.
 
@@ -52,7 +52,7 @@ Result: 563 s with 4 threads; 54.5% won, 8.8% drawn and 36.7% lost with 5 pieces
 
 **Not covered:** the 50-ply and repetition rules. A 99-ply win may be a draw in a real game unless captures or man moves restart the count.
 
-## 1.2 Search: `engine/alphabeta.py`
+## 1.2 Search: `makhos/engine/alphabeta.py`
 
 Negamax with alpha-beta, repeated for depth 1, 2, 3, ... until the node limit.
 
@@ -118,6 +118,6 @@ The network costs roughly a quarter of the speed and is worth far more. How it i
 
 ## 1.4 Exercises
 
-1. Remove the reductions (`REDUCE_AFTER = 99`) in a copy of the engine and measure it with `scripts/match_search.py`.
+1. Remove the reductions (`REDUCE_AFTER = 99`) in a copy of the engine and measure it with `makhos/measure/search.py`.
 2. How many bytes would a 6-piece table need? Which symmetry could halve it? (The board has none by reflection. Why?)
 3. Write the incremental update of layer 1, and check that the scores stay equal to `evaluate()`.

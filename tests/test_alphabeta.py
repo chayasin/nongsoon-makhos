@@ -1,12 +1,8 @@
-import os
-import sys
 
 import numpy as np
-
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from engine import tablebase as tb
-from engine.alphabeta import AlphaBeta, WIN, hash_board
-from rl_env.makhos_env import MakhosEnv
+from makhos.engine import tablebase as tb
+from makhos.engine.alphabeta import AlphaBeta, WIN, hash_board
+from makhos.neural.env import MakhosEnv
 from tests.test_tablebase import random_boards
 
 
@@ -47,7 +43,7 @@ def test_full_games_are_legal():
 
 def test_analyse_agrees_with_search():
     """At equal fixed depth, the best analysed move scores the same as the search result."""
-    from engine.alphabeta import DECIDED
+    from makhos.engine.alphabeta import DECIDED
     for vec in random_boards(np.random.default_rng(5), 150, (6, 10)):
         a, b = AlphaBeta(), AlphaBeta()
         if tb.generate(vec, a.outs[0], a.acts[0]) < 2:  # single replies extend the depth

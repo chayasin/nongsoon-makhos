@@ -1,14 +1,11 @@
-"""Checks the endgame tablebase against the reference rules in engine/makhos.py."""
+"""Checks the endgame tablebase against the reference rules in makhos/engine/rules.py."""
 import os
-import sys
 
 import numpy as np
 import pytest
-
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from engine import tablebase as tb
-from engine.makhos import P1, P2
-from rl_env.makhos_env import MakhosEnv
+from makhos.engine import tablebase as tb
+from makhos.engine.rules import P1, P2
+from makhos.neural.env import MakhosEnv
 
 
 def env_from(vec, player):
@@ -62,7 +59,7 @@ def test_move_generator_matches_engine():
             assert engine_children(vec, player) == solver_children(vec), vec
 
 
-@pytest.mark.skipif(not os.path.exists(tb.TABLE_PATH), reason="run python -m engine.tablebase")
+@pytest.mark.skipif(not os.path.exists(tb.TABLE_PATH), reason="run python -m makhos.engine.tablebase")
 def test_values_are_consistent_with_engine_moves():
     table = tb.load()
     rng = np.random.default_rng(1)

@@ -3,7 +3,7 @@
 The aim is an opponent people *enjoy*: strong, but tempting to beat. A weak engine is not that. It plays well and then drops a piece for no reason.
 So one strong engine finds the best move, and a style may choose another move **that it likes better and that is still good enough**.
 
-Code: `play/styles.py`, `choose(state, style, engine, nodes)`.
+Code: `makhos/play/styles.py`, `choose(state, style, engine, nodes)`.
 
 ## 4.1 One loop for all styles
 
@@ -21,7 +21,7 @@ otherwise maybe steer (4.3), else play the best move
 ### Limits in winning chances, not points
 
 Giving up 50 points is a lot in a level game and nothing when far ahead. So limits are in winning chances, `w = 1 / (1 + exp(-score / 40))`, with 40 fitted to real results by
-`python -m play.match --calibrate`. A move with chance `w` may replace the best one with chance `w*` if
+`python -m makhos.measure.styles --calibrate`. A move with chance `w` may replace the best one with chance `w*` if
 
 - `w* - w <= max_drop`; for some styles a smaller limit holds near equality and grows between 55% and 80%,
 - `w >= min_chance`, so no style jumps into a lost game,
@@ -69,7 +69,7 @@ High pressure means that the natural answer is a mistake.
 
 ### Adapting (Rival)
 
-`play/skill.py` measures the average winning chance the player lost in the last 6 real choices, and turns it into a target score: from +25 for a player without mistakes to -70 for one who loses 20% a move, moved by another -30.
+`makhos/play/skill.py` measures the average winning chance the player lost in the last 6 real choices, and turns it into a target score: from +25 for a player without mistakes to -70 for one who loses 20% a move, moved by another -30.
 When Rival is more than 20 points above its target it gives something back, at most 60 points a move, preferably as a sacrifice. It never helps in a proven result.
 
 With the test player (the engine at 3,000 nodes) that gives 32% wins, 43% draws and 25% losses for the player, against 3% wins against Master.
@@ -85,7 +85,7 @@ With 5 pieces or fewer the table knows every result, so a style can be as playfu
 
 ## 4.5 How to measure "fun"
 
-Strength is one number; fun is not. What we count: tricks per game, unusual moves per game, the share of moves at which the game is still open, and the player's chance to win (`play/match.py`, `scripts/match_fun.py`).
+Strength is one number; fun is not. What we count: tricks per game, unusual moves per game, the share of moves at which the game is still open, and the player's chance to win (`makhos/measure/styles.py`, `makhos/measure/fun.py`).
 These are stand-ins. The best evidence so far is people laughing.
 
 ## 4.6 Exercises

@@ -50,11 +50,8 @@ data/
 training_1000.log
 *.pkl
 
-# PlayOK bot: local only
-play/playok_bot.py
-tests/test_playok_bot.py
-docs/tasks/07-playok-bot.md
-docs/tasks/09-fun-at-1300.md
+# Private part, kept in its own repository
+playok/
 
 # Training checkpoints nothing depends on
 models/makhos_iter_16[3-9].pt

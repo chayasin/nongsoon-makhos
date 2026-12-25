@@ -1,15 +1,12 @@
 import os
 import random
-import sys
 
 import pytest
-
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from engine import tablebase as tb
-from engine.alphabeta import AlphaBeta
-from engine.makhos import P2, MakhosState
-from play import skill
-from play.styles import choose
+from makhos.engine import tablebase as tb
+from makhos.engine.alphabeta import AlphaBeta
+from makhos.engine.rules import P2, MakhosState
+from makhos.play import skill
+from makhos.play.styles import choose
 
 pytestmark = pytest.mark.skipif(not os.path.exists(tb.TABLE_PATH), reason='needs the endgame table')
 
