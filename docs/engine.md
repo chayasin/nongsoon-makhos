@@ -101,20 +101,21 @@ score(board) = table(board) + 100 * network(board)
 table = sum over pieces of  sign * ( full[kind, square] * p/16  +  empty[kind, square] * (1 - p/16) )
 ```
 
-**Network** (`net_v5.npz`, 27,872 numbers):
+**Network** (`net_v6.npz`, 74,272 numbers):
 
 ```
 input    128 = 4 piece kinds x 32 squares, each 0 or 1 (at most 16 are 1)
-layer 1  a = clip(b1 + sum of rows w1[i] for the active inputs, 0, 1)      192 values
+layer 1  a = clip(b1 + sum of rows w1[i] for the active inputs, 0, 1)      512 values
 layer 2  c = max(0, b2 + a * w2)                                            16 values
 output   c * w3                                                              1 value, in men
 ```
 
 The first layer needs no multiplication: it adds up to 16 rows. That is why it can be wide while the rest is tiny, as in the
 [NNUE](https://www.chessprogramming.org/NNUE) networks of chess engines. Unlike those, this one is computed from scratch at every leaf.
-Updating `a` for only the squares a move changes is the most promising speed-up left; no one has tried it here yet.
+Updating `a` for only the squares a move changes is a speed-up left to try; the second layer, which costs about as much, would stay.
 
-The network costs roughly a quarter of the speed and is worth far more. How it is trained: [next guide](training.md).
+How the loops are written matters as much as the width: adding four rows per sweep and keeping the second layer as 16 rows made scoring 59% faster at the same scores,
+and only that made 512 wide affordable ([lab note 18](lab-notes/18-bigger-network-and-teacher.md)). The network is worth far more than the time it costs. How it is trained: [next guide](training.md).
 
 ## 1.4 Exercises
 

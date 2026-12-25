@@ -1,0 +1,16 @@
+## 512 wide with the faster evaluation, from openings
+equal nodes: new network 10000 nodes, opponent 10000: +623 =524 -455 | score 55.2% ± 1.7%
+equal time: new network 9385 nodes, opponent 10000: +600 =541 -461 | score 54.3% ± 1.6%
+speed: opponent 454,589 nodes/s, new network 426,662 nodes/s
+## 512 wide with the faster evaluation, second match
+equal nodes: new network 10000 nodes, opponent 10000: +621 =523 -458 | score 55.1% ± 1.7%
+equal time: new network 9254 nodes, opponent 10000: +608 =523 -471 | score 54.3% ± 1.7%
+speed: opponent 443,467 nodes/s, new network 410,406 nodes/s
+## 512 taught, against the 512 that won twice
+equal nodes: new network 10000 nodes, opponent 10000: +553 =535 -514 | score 51.2% ± 1.6%
+equal time: new network 10307 nodes, opponent 10000: +538 =582 -482 | score 51.7% ± 1.6%
+speed: opponent 401,228 nodes/s, new network 413,578 nodes/s
+## 512 taught, against the 512 that won twice, second match
+equal nodes: new network 10000 nodes, opponent 10000: +581 =544 -485 | score 53.0% ± 1.6%
+equal time: new network 10324 nodes, opponent 10000: +531 =561 -518 | score 50.4% ± 1.6%
+speed: opponent 614,762 nodes/s, new network 634,723 nodes/s

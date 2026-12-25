@@ -21,6 +21,8 @@ For an explanation of how things work, read the [study guide](../README.md) inst
 | [15](15-tempting-to-beat.md) | Rival, and measuring how much chance a player gets | Rival gives about even games |
 | [16](16-kinging-races.md) | Why a level position was lost | think longer when slipping; round 8 brought no gain |
 | [17](17-output-signs.md) | Why some fits fail, and are wider networks better? | fixed how training starts; 512 wide wins per position (55.7%), draws at equal time (49.9%) |
+| [18](18-bigger-network-and-teacher.md) | Can a wider network be fast enough, and can a big one teach it? | `net_v6` (512 wide): 54.3% twice at equal time |
+| [19](19-small-endgame-table.md) | How small can the exact endgame table be? | 18 MB instead of 216 MB, nothing lost |
 
 Missing numbers are parts that are not public.
 

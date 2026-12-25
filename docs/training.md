@@ -78,8 +78,11 @@ a lucky one will win sometimes, so the winner has to repeat it in a **second mat
 | 5b | 0.5 M | 10,000 nodes | 54.3% +/- 2.8% | **49.8% +/- 2.1%** | rejected: did not repeat |
 | 6 | 1.8 M | **chosen starting positions** (2.4), 5-piece table | 55.2% +/- 2.0% | 54.1% +/- 1.9% | `net_v4` |
 | 7 | 8.0 M | much more of it, 192 wide | 53.9% +/- 1.6% | 55.3% +/- 1.7% | `net_v5` |
-
 | 8 | 1.6 M | starts from blind spots (2.4) | 49.8% +/- 1.7% | 49.8% +/- 1.7% | rejected: no gain |
+| 8, 512 wide | - | same data, faster engine | 54.3% +/- 1.6% | 54.3% +/- 1.7% | `net_v6` |
+| 8, taught | - | labels from a big teacher network | 51.7% +/- 1.6% | 50.4% +/- 1.6% | rejected: too small a gain |
+
+The last two rows are explained in [lab note 18](lab-notes/18-bigger-network-and-teacher.md).
 
 **Round 8 first scored 32%.** The data was fine: that network could only *raise* scores, a fault in how training started ([case study](network-that-could-only-say-yes.md)).
 Two other starts on the same positions reached an error against the search of 0.126, that one 0.149.
@@ -115,12 +118,15 @@ python -m makhos.learn.nnue data --minutes 10 --nodes 2000 --workers 6        # 
 python -m makhos.learn.nnue fit --hidden 128                                  # writes data/nnue_net.npz
 python -m makhos.learn.nnue match --pairs 400 --workers 6                     # against the table alone
 
-python -m makhos.learn.nnue data --minutes 60 --nodes 10000 --workers 6 --use-net makhos/engine/weights/net_v5.npz
+python -m makhos.learn.nnue data --minutes 60 --nodes 10000 --workers 6 --use-net makhos/engine/weights/net_v6.npz
 python -m makhos.learn.backward --minutes 15 --workers 6 && python -m makhos.learn.midlate
-python -m makhos.learn.nnue data --minutes 60 --nodes 10000 --workers 6 --use-net makhos/engine/weights/net_v5.npz --starts data/midlate_starts.npz
+python -m makhos.learn.nnue data --minutes 60 --nodes 10000 --workers 6 --use-net makhos/engine/weights/net_v6.npz --starts data/midlate_starts.npz
 python -m makhos.learn.nnue fit --hidden 192
-python -m makhos.learn.nnue match --against makhos/engine/weights/net_v5.npz --pairs 800 --nodes 10000 --workers 6     # run it twice
+python -m makhos.learn.nnue match --against makhos/engine/weights/net_v6.npz --pairs 800 --nodes 10000 --workers 6     # run it twice
 ```
+
+With a graphics card, a big network can write the labels first: `python -m makhos.learn.teacher --minutes 90 --out data/teacher.pt`, then `fit --hidden 512 --teacher data/teacher.pt`.
+`fit` and the teacher also use the graphics card of a Mac if PyTorch finds one (written, not yet tried on a Mac).
 
 `fit` tries three random starts (`--tries`) and always uses every file in `data/nnue/`. To adopt a network, copy it to `makhos/engine/weights/` and change `BEST_NET` in `makhos/engine/alphabeta.py`, then run the tests.
 

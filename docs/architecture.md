@@ -52,7 +52,7 @@ flowchart LR
 - **`makhos/engine/tablebase.py`:** fast compiled rules, and exact results for every position with 2 to 5 pieces (145 million). Ignores the draw rules.
 - **`makhos/engine/alphabeta.py`:** the main player. Deepens step by step up to a node limit, remembers positions, follows captures to the end
   and uses the exact endgames. `search()` finds the best move; `analyse()` scores all moves, about one ply less deep.
-  - Evaluation: piece values per square (`eval_v1.npy`) plus a small network (`net_v5.npz`, 128 inputs), run on the CPU.
+  - Evaluation: piece values per square (`eval_v1.npy`) plus a small network (`net_v6.npz`, 128 inputs), run on the CPU.
   - It does not know the 50-move rule and treats the first repetition as a draw.
   - One engine object can run only one search at a time.
 - `net_v1.npz` to `net_v4.npz` are earlier networks, kept for comparison.

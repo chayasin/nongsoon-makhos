@@ -1,0 +1,8 @@
+## Trickster cool=0 against Master
+trickster: +63 =52 -85 | score 44.5% ± 3.5%
+    trickster per game: 1.36 sacrifices, 0.31 big ones (0.77 and 0.15 before the game is decided), 0.00 unusual moves, score 17 given up | games with a sacrifice 71%, with a big one 26% | 14.7 free moves, depth 12.4
+    master    per game: 0.98 sacrifices, 0.17 big ones (0.55 and 0.08 before the game is decided), 0.00 unusual moves, score 1 given up | games with a sacrifice 56%, with a big one 15% | 14.6 free moves, depth 12.3
+## Trickster cool=3 against Master
+trickster: +80 =40 -80 | score 50.0% ± 3.8%
+    trickster per game: 1.32 sacrifices, 0.28 big ones (0.67 and 0.12 before the game is decided), 0.00 unusual moves, score 20 given up | games with a sacrifice 69%, with a big one 24% | 15.1 free moves, depth 12.2
+    master    per game: 0.99 sacrifices, 0.14 big ones (0.48 and 0.04 before the game is decided), 0.00 unusual moves, score 1 given up | games with a sacrifice 57%, with a big one 12% | 14.9 free moves, depth 12.2

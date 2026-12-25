@@ -26,7 +26,7 @@ import numpy as np
 
 from makhos.engine import tablebase as tb
 from makhos.engine.alphabeta import DECIDED, WIN, hash_board
-from makhos.play import skill
+from makhos.play import cool, skill
 from makhos.play.board import moves, play, previous_hashes, to_vector
 from makhos.play.sacrifice import Sacrifice, analyse
 from makhos.play.chains import Chain, find_chains
@@ -51,6 +51,7 @@ STEER_NODES = 1000  # for each of the small searches
 STEER_MOVES = 6  # moves compared, including the best one
 STEER_REPLIES = 5  # most likely answers looked at after each
 STEER_GAIN = 0.05  # the chance of a sacrifice must rise by this much to leave the best move
+COOL_GAIN = 0.4  # beauty (makhos/play/cool.py) that must be expected on top to leave the best move
 STEER_TURNS = 2  # of our turns looked ahead
 STEER_LATER = (2, 3)  # moves and answers compared for the turns after the next
 STEER_DISCOUNT = 0.8  # a sacrifice one turn later counts this much
@@ -74,6 +75,7 @@ class Style:
     unusual: float = 0.35  # explorer: policy probability relative to the most usual move
     sen: Optional[int] = None  # trickster, risky: score it may give up for a เซ่น, a sacrifice that takes nothing back; None: never
     rare: float = 0.0  # explorer: win chance a move that nobody would expect is worth more than a usual one, when choosing between them
+    cool: int = 0  # turns that the compiled cool search looks ahead when steering; 0 uses the older two-turn look
     pressure: float = 0.0  # explorer: how much it values answers that look natural but are mistakes; 0 ignores them
 
 
@@ -116,6 +118,9 @@ class Decision:
         }
 
 
+REPEATS_FROM = 4  # a position can only come back after four moves without a capture or a man's move
+
+
 def win_chance(score):
     """Rough expected result (a draw counts as half) for a score."""
     if abs(score) > DECIDED:
@@ -132,7 +137,7 @@ def get_style(style, **limits):
     return replace(style, **limits)
 
 
-def choose(state, style, engine, nodes=DEFAULT_NODES, usual=None, rng=None, past=None):
+def choose(state, style, engine, nodes=DEFAULT_NODES, usual=None, rng=None, past=None, keep=False):
     """
     Choose a move for the side to move.
 
@@ -140,6 +145,7 @@ def choose(state, style, engine, nodes=DEFAULT_NODES, usual=None, rng=None, past
     nodes   difficulty; independent of the style
     usual   usual(board) -> 1024 policy logits; Explorer plays like Master without it, and Risky only plays its tricks
     past    states of this game, oldest first, ending with `state`; Rival adapts to the player with it
+    keep    use what earlier searches of this engine left in its cache; stronger, so not for the easy levels
     """
     style = get_style(style)
     rng = rng or random
@@ -153,8 +159,9 @@ def choose(state, style, engine, nodes=DEFAULT_NODES, usual=None, rng=None, past
 
     if style.name == 'rival' and past:
         style = replace(style, target=style.target + skill.target(skill.mistakes(engine, past, -state.current_player)))
-    engine.reset()  # stored scores may depend on repetitions in an earlier game
     previous = previous_hashes(state)
+    if not keep or len(previous) >= REPEATS_FROM:  # stored scores do not know which positions have already occurred
+        engine.reset()
     best, best_score, depth = _strongest(engine, board, acts, nodes, previous)
     sacrifices = analyse(board)
     roms, shots = (find_rom(board), {**find_shots(board), **find_grand(board)}) if style.name in TRICKY else ({}, {})
@@ -398,6 +405,11 @@ def _steer(engine, style, outs, scores, best):
     near = [i for i in np.argsort(-scores).tolist() if i != best and _may_steer(int(scores[i]), int(scores.max()), style)]
     if not near:
         return best
+    if style.cool:
+        near = [best] + near[:STEER_MOVES - 1]
+        beauty = cool.expected(engine, [outs[i] for i in near], int(style.cool))
+        k = max(range(len(near)), key=lambda k: (beauty[k], scores[near[k]]))
+        return near[k] if beauty[k] >= beauty[0] + COOL_GAIN else best
     prospects = {i: _prospect(engine, style, outs[i], STEER_REPLIES, STEER_TURNS) for i in [best] + near[:STEER_MOVES - 1]}
     top = max(prospects, key=lambda i: (prospects[i], scores[i]))
     return top if prospects[top] >= prospects[best] + STEER_GAIN else best

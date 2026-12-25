@@ -148,10 +148,19 @@ def data_worker(job):
     return g, sum(map(len, boards))
 
 
-def fit(hidden=128, epochs=30, blend=0.7, batch=8192, tries=3):
+def device():
+    """The graphics card if there is one: NVIDIA, or the one in a Mac."""
+    import torch
+    return 'cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu'
+
+
+def fit(hidden=128, epochs=30, blend=0.7, batch=8192, tries=3, teacher=None, trust=0.75, out=None, mix=1.0):
     """blend: share of the search score in the target; the rest is the game result.
 
     Several random starts are tried, and the best on the games held out is kept.
+    teacher: file of a big network (makhos/learn/teacher.py), or two, whose answers make up `trust` of the training target. With
+    two, the first counts for `mix` and the second for the rest. The held-out
+    measures never use it, so results with and without a teacher can be compared.
     """
     import torch
     parts = [np.load(f) for f in sorted(glob.glob(os.path.join(GAMES, '*.npz')))]
@@ -159,7 +168,7 @@ def fit(hidden=128, epochs=30, blend=0.7, batch=8192, tries=3):
     held = np.concatenate([d['games'] % 20 == 0 for d in parts])
     weights = AlphaBeta().weights
     base = _table_scores(boards, weights)
-    dev = 'cuda' if torch.cuda.is_available() else 'cpu'
+    dev = device()
     kinds = np.select([boards == 1, boards == 2, boards == -1, boards == -2], [0, 1, 2, 3], -1)
     # 16 feature numbers per board; 128 stands for "no piece"
     idx = np.where(kinds >= 0, kinds * 32 + np.arange(32), 128)
@@ -171,6 +180,14 @@ def fit(hidden=128, epochs=30, blend=0.7, batch=8192, tries=3):
     train = torch.from_numpy(np.flatnonzero(~held)).to(dev)
     test = torch.from_numpy(np.flatnonzero(held)).to(dev)
     print(f"{len(boards):,} positions ({len(test):,} held out) on {dev}", flush=True)
+    lesson = target
+    if teacher:
+        from makhos.learn.teacher import answers
+        files = [teacher] if isinstance(teacher, str) else teacher
+        said = answers(files[0], boards, base / SCALE)
+        if len(files) > 1:
+            said = mix * said + (1 - mix) * answers(files[1], boards, base / SCALE)
+        lesson = trust * said + (1 - trust) * target
 
     bce = torch.nn.functional.binary_cross_entropy_with_logits
 
@@ -194,10 +211,10 @@ def fit(hidden=128, epochs=30, blend=0.7, batch=8192, tries=3):
     best = None
     for seed in range(tries):
         torch.manual_seed(seed)
-        found, net = _fit_once(hidden, epochs, batch, train, idx, base, target, held_out, lambda *a: show(f"start {seed}", *a))
+        found, net = _fit_once(hidden, epochs, batch, train, idx, base, lesson, held_out, lambda *a: show(f"start {seed}", *a))
         if best is None or found[2] < best[0][2]:
             best = found, net
-            np.savez(NET, **net)
+            np.savez(out or NET, **net)
     show("kept", best[0])
     w3 = best[1]['w3']
     print(f"output weights: {(w3 > 0).sum()} raise the score, {(w3 < 0).sum()} lower it", flush=True)
@@ -208,7 +225,11 @@ def fit(hidden=128, epochs=30, blend=0.7, batch=8192, tries=3):
 def _fit_once(hidden, epochs, batch, train, idx, base, target, held_out, show):
     import torch
     dev = idx.device
-    emb = torch.nn.EmbeddingBag(129, hidden, mode='sum', padding_idx=128).to(dev)
+    if dev.type == 'mps':  # no EmbeddingBag there; the same sum in two steps
+        emb = torch.nn.Embedding(129, hidden, padding_idx=128).to(dev)
+        total = lambda i: emb(i).sum(1)
+    else:
+        emb = total = torch.nn.EmbeddingBag(129, hidden, mode='sum', padding_idx=128).to(dev)
     torch.nn.init.normal_(emb.weight, std=0.1)
     with torch.no_grad():
         emb.weight[128] = 0
@@ -227,7 +248,7 @@ def _fit_once(hidden, epochs, batch, train, idx, base, target, held_out, show):
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, 4e-3, total_steps=steps)
 
     def logits(rows):
-        a = (emb(idx[rows]) + b1).clamp(0, 1)
+        a = (total(idx[rows]) + b1).clamp(0, 1)
         return (base[rows] + 100 * l3(torch.relu(l2(a)))[:, 0]) / SCALE
 
     begun = time.time()
@@ -296,11 +317,16 @@ if __name__ == "__main__":
     ap.add_argument('--starts', metavar='FILE', help='start the games from these boards, such as data/backward_starts.npz')
     ap.add_argument('--against', help='network file to play against instead of the table alone')
     ap.add_argument('--hidden', type=int, default=128)
+    ap.add_argument('--epochs', type=int, default=30, help='passes over all positions')
+    ap.add_argument('--teacher', metavar='FILE', nargs='+', help='fit: learn mostly from this big network, such as data/teacher.pt, or from two')
+    ap.add_argument('--mix', type=float, default=0.8, help='share of the first of two teachers')
+    ap.add_argument('--trust', type=float, default=0.75, help="share of the teacher's answer in the target")
+    ap.add_argument('--out', metavar='FILE', help='fit: write the network here instead of data/nnue_net.npz')
     ap.add_argument('--tries', type=int, default=3, help='random starts to fit; the best one is kept')
     args = ap.parse_args()
     seeds = [int(time.time()) * 100 + i for i in range(args.workers)]
     if args.step == 'fit':
-        fit(args.hidden, tries=args.tries)
+        fit(args.hidden, epochs=args.epochs, tries=args.tries, teacher=args.teacher, trust=args.trust, out=args.out, mix=args.mix)
     elif args.step == 'data':
         with concurrent.futures.ProcessPoolExecutor(args.workers) as pool:
             done = list(pool.map(data_worker, [(s, args.minutes * 60, args.nodes, args.use_net, args.starts) for s in seeds]))
