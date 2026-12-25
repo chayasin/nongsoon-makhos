@@ -61,7 +61,9 @@ After an evaluation change, run `python -m play.match --calibrate` and update `S
 
 | What | Command |
 |---|---|
-| Evaluation network of the engine | `python -m train.nnue data`, then `fit`, then `match` |
+| Evaluation network of the engine | `python -m train.nnue data`, then `fit`, then `match`; all steps in the [training guide](training.md#25-do-it-yourself) |
+| Starting positions for its games | `python -m train.backward`, `python -m train.midlate`, `python -m train.blind_spots` |
+| Sacrifice chains and puzzles | `python -m play.chains forward`, `python -m play.chains backward`, `python scripts/make_puzzles.py` |
 | Piece values of the engine | `python -m train.tune_eval games`, then `fit`, then `match` |
 | Board-aware policy network, taught by the engine | `python train/distill.py --label --minutes 14`, then `python train/distill.py --samples 30000000 --out models/NEW.pt --control-out models/NEW_control.pt` (the default names overwrite `makhos_res_1`) |
 | First version's self-play loop | `python scripts/run_1000_games.py` |

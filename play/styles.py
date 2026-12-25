@@ -46,7 +46,7 @@ SCORE_SCALE = 40
 LEVEL, AHEAD = 0.55, 0.80  # win chances between which a style's limit grows from level_drop to max_drop
 
 # Steering: a fixed number of small searches, so its cost does not grow with the difficulty
-STEER_MIN_NODES = 50000  # no steering below this; the PlayOK bot goes below it when its clock runs out
+STEER_MIN_NODES = 50000  # no steering below this
 STEER_NODES = 1000  # for each of the small searches
 STEER_MOVES = 6  # moves compared, including the best one
 STEER_REPLIES = 5  # most likely answers looked at after each

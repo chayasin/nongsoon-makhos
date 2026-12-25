@@ -9,7 +9,7 @@ Master is the exception: it should become as strong as possible, so the engine w
 **Rival** plays at full strength while level or behind. When clearly ahead it spends the lead on sacrifices and daring moves until the game is close again.
 It never throws a proven win away and plays exact endgames for real, so a win against it is earned. `target` moves the balance: below 0 the player gets an edge.
 
-**Where:** the web app. Not for ranked PlayOK games: easing off on purpose there would distort other people's ratings. There, use Trickster or Risky, which always try to win.
+**Where:** the web app. Not for rated games anywhere: easing off on purpose would distort other people's ratings.
 
 ## Measure
 Against players of different strength (the engine with few nodes): share of games won by the player, and how long the game stays open.

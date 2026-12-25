@@ -1,5 +1,7 @@
 # Architecture
 
+Which file does what. For how and why, read the [study guide](README.md).
+
 ```mermaid
 flowchart LR
     W[webapp/] <-->|HTTP, cookie| A[api/main.py]
@@ -27,10 +29,10 @@ flowchart LR
 - **`engine/tablebase.py`:** fast compiled rules, and exact results for every position with 2 to 5 pieces (145 million). Ignores the draw rules.
 - **`engine/alphabeta.py`:** the main player. Deepens step by step up to a node limit, remembers positions, follows captures to the end
   and uses the exact endgames. `search()` finds the best move; `analyse()` scores all moves, about one ply less deep.
-  - Evaluation: piece values per square (`eval_v1.npy`) plus a small network (`net_v2.npz`, 128 inputs), run on the CPU.
+  - Evaluation: piece values per square (`eval_v1.npy`) plus a small network (`net_v5.npz`, 128 inputs), run on the CPU.
   - It does not know the 50-move rule and treats the first repetition as a draw.
   - One engine object can run only one search at a time.
-- Files such as `alphabeta_dev*.py`, `net_v1.npz` and `net_v3.npz` are earlier or candidate versions, not the default.
+- `net_v1.npz` to `net_v4.npz` are earlier networks, kept for comparison.
 
 ## Play styles
 
@@ -38,6 +40,8 @@ flowchart LR
   search of similar depth allows it. The limits are win chances, `1 / (1 + exp(-score / 40))`. A proven win is only swapped for another proven win
   within 50 plies. With 5 pieces or fewer results are exact: no style gives a win or a draw away, but Trickster and Annoying may win with a sacrifice, and every style sets traps in drawn positions.
 - **`play/sacrifice.py`:** follows the forced captures after a move and tells exchange, sacrifice, combination and loss apart.
+- **`play/umbrella.py`, `play/sen.py`, `play/chains.py`:** find ทิ้งร่ม, shots, grand finales, เซ่น and proven chains of sacrifices ([guide](sacrifices.md)).
+- **`play/skill.py`:** how well the player is doing, for Rival.
 - **`play/match.py`:** matches of the styles against Master, and the calibration of the win chance.
 
 ## Web server
@@ -66,7 +70,8 @@ Errors: 400 illegal move, 404 no game, 409 not now (AI thinking, wrong side, gam
   Load any checkpoint with `models/loader.py`. They are far weaker than the engine; Explorer uses one to learn which moves are usual.
 - **`rl_env/makhos_env.py`** and **`train/mcts.py`:** environment and network-guided search (PUCT).
 - **`train/fast_search.py`, `train/fast_selfplay.py`:** the same search for many games at once on the GPU. Not yet part of `train/train.py`.
-- **`train/nnue.py`, `train/tune_eval.py`:** learn the engine's evaluation from its own games.
+- **`train/nnue.py`, `train/tune_eval.py`:** learn the engine's evaluation from its own games ([guide](training.md)).
+- **`train/backward.py`, `train/midlate.py`, `train/blind_spots.py`:** choose the positions from which those games start.
 - **`train/distill.py`:** teaches a network from the engine and the exact endgames.
 - **`train/curriculum.py`:** endgame samples and frequent middle-game positions as starting points.
 - **`train/train.py`, `train/selfplay.py`:** the first version's self-play loop.

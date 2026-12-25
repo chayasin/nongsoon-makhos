@@ -10,3 +10,10 @@ to play. The opponent never gets a free move, and the chain has to work against 
   prove it, and repeat. This composes positions like หมากกล.
 
 ## Log
+- Forward: 710,251 self-play positions tried, 605 chains that do not start with more material, giving 2 to 6 pieces (`results/chains_forward.txt`).
+- Backward: 467,479 candidates tried, 446 chains giving 3 to 7 pieces (`results/chains_backward.txt`). Undoing only our quiet moves was not enough; undoing our own
+  captures of up to three pieces as well made the long ones possible.
+- Every chain is checked by the forward solver, so a mistake in undoing can only lose candidates, not produce a false chain.
+- Used by Trickster and Risky (`find_chains()`, task 12) and for the 32 puzzles of the web page. Explained in the [sacrifice guide](../sacrifices.md).
+
+**Status: done.**

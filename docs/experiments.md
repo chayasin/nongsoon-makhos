@@ -1,0 +1,60 @@
+# 5. Experiments: what worked, what did not
+
+Failures are listed as carefully as successes: they save the next person time.
+
+## How we measure
+
+1. **Matches, not feelings or losses.** An engine, network or style is adopted because it wins games.
+2. **Pairs.** Each starting position is played twice with colours exchanged. The margin is computed from pairs, since two games from one position are not independent:
+   `1.96 * std(pair means) / sqrt(pairs)`.
+3. **Random openings.** The engine is deterministic, so without them all games would be the same.
+4. **Equal time.** Equal nodes shows how good an evaluation is; equal time shows whether it is worth its cost. Only the second decides.
+5. **Confirm.** Trying five candidates at a 95% margin will crown a lucky one now and then. The winner plays a second match with new openings.
+6. **Whole games are held out**, never single positions.
+
+About 2,400 games are needed to see a difference of 2%. With 60 games the margin is about 7 to 10%, enough only for big effects.
+
+## Worked
+
+| Idea | Effect | More |
+|---|---|---|
+| Alpha-beta instead of neural network + tree search | network scored 1.2% against it | [06](tasks/06-deep-search.md) |
+| Learned values per square | 83.1% +/- 2.9% against hand-written ones | [06](tasks/06-deep-search.md) |
+| Small network on top | 63.7% +/- 3.1% at equal time | [08](tasks/08-network-evaluation.md) |
+| Late move reductions and null windows | 61.2% +/- 2.7% at 100 ms | [06](tasks/06-deep-search.md) |
+| 5-piece instead of 4-piece table | 53.7% +/- 2.5% from openings | [13](tasks/13-mid-late-game.md) |
+| Rounds 6 and 7: chosen starts and more data | 54 to 55% each, confirmed twice | [13](tasks/13-mid-late-game.md) |
+| Ten times the nodes | 74.1% +/- 6.4% | `tasks/results/ten_times_nodes.txt` |
+| Six times the nodes when slightly worse | lost games 67 -> 57 of 95 | [16](tasks/16-kinging-races.md) |
+
+## Did not work
+
+| Idea | Result | What we learned |
+|---|---|---|
+| Never reduce sacrifices in the search | 51.3% instead of 56.8% | It sounds right for this game and costs the whole gain |
+| A second round of square values | 51.0% +/- 3.5% | 128 numbers were full |
+| Round 4: more data of the same kind | 48.6% +/- 3.0% | More is not better if it teaches nothing new |
+| 256 wide network | better per node (56.7%), worse per second (47.1%) | Compare at equal time |
+| Round 5 | 54.3%, then 49.8% in the second match | Without the second match we would have adopted noise |
+| A network only for positions with 5 to 11 pieces | same error as the general one | Specialising adds no information |
+| More steering for Risky | 27 to 31% instead of 36%, and no more tricks | Forcing tricks mostly loses |
+| Every allowed เซ่น | -4.1% +/- 1.4% | Limit it to nearly free ones |
+| Preferring hard replies (`pressure`) | +1.5%, then +0.6% +/- 1.0% | At most a small gain; kept because it costs nothing |
+
+## Mistakes in our own measurements
+
+- **"The player beats Master in 6% of games"** was false: random openings had started some games already lost. Check that starting positions are level.
+- **Styles compared on different positions.** Slow styles had finished fewer games, and so different ones. Fix the positions, not the time.
+- **Scores hide behaviour.** An engine finding the first win instead of the quickest gave a man away and nearly ran into the draw rule. Test behaviour in real games, not only scores.
+- **A search judging a search** shares its blind spots. In the [lost game](tasks/16-kinging-races.md), a normal search called the losing plan nearly level (-12); 40 times the nodes said -116.
+
+## Open questions
+
+- Does training on blind spots help? (round 8, running)
+- How strong is the engine against the best people? No reliable rating exists.
+- Would incremental network updates make a wider network pay off?
+- Are the difficulty levels right for real beginners?
+
+## Reproducing
+
+Every row above names its notes, with the commands. Raw outputs are in `docs/tasks/results/`. Timings depend on the machine (here a 12-thread CPU and an RTX 3060 Ti), often with other jobs running at the same time.

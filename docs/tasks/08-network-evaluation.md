@@ -36,3 +36,4 @@ styles must be recalibrated (`python -m play.match --calibrate`).
 - Confirming match, 1,200 games per line at 5,000 nodes: equal nodes 50.3% +/- 2.1%, equal time 49.8% +/- 2.1%. The first result did not repeat, so round 5 is
   **not adopted**; `net_v3` stays (the candidate is kept as `data/nnue_net_r5.npz`). Three attempts in a row brought nothing (round 4, wider, round 5):
   this network design seems to have reached its limit. Training stops here for v0.2.
+- **Later:** the limit was not reached. Rounds 6 and 7 (task 13) chose better starting positions and used much more data, and were adopted as `net_v4` and `net_v5`.

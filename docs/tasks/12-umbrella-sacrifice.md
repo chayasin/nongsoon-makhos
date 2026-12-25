@@ -28,7 +28,7 @@ A new king stands on the edge row, where it cannot be jumped, so a second offer 
   of that series valued the quiet move at +77 (at 50,000 nodes it did find the sacrifice), and the style did not count a ทิ้งร่ม that is one piece down at most.
   In two games it passed up 2 that were better. `engine/alphabeta.py` (now selective search + `net_v3`) finds both; they are in `tests/test_quick_wins.py`.
 - **Correction.** `find_rom()` on 29,760 self-play positions: 186 with a ทิ้งร่ม (0.6%); best move in 75 (40%), within 20 points of the best in 89 (48%).
-  In the first ranked series and after it, Trickster had played three without looking for them (games ending 19:10, 19:20 and 19:51).
+  In live games Trickster had played three without looking for them.
 
 ## Grand finales
 A spectator and the user saw a missed capture of five in a live game: two forced sacrifices in a row, then four or five pieces in one move. Trickster had

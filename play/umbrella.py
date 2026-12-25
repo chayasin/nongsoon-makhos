@@ -1,5 +1,9 @@
 """
-ทิ้งร่ม: give a man so that the forced capture pulls the opponent into place, then take two or more back in one move.
+Tricks that start with an offer (docs/sacrifices.md).
+
+    find()        shot: give a man so that the forced capture pulls the opponent into place, then take two or more in one move
+    find_rom()    ทิ้งร่ม: let the opponent capture into a king, then take that king back
+    find_grand()  several offers in a row, ending in a capture of three or more
 
     python -m play.umbrella --seconds 50      count them in self-play positions and check them with a deep search
 """

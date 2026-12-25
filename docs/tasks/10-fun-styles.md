@@ -31,7 +31,7 @@ this log now says "shot" for them. Result files keep the old word "umbrellas".
   clearly ahead), and the best is left only for a gain of 0.05 and after the full-depth check. Two ways to judge "likely" (`STEER_BY`):
   - `search`: 1,000-node searches score the opponent's answers; an answer 25 points worse is e times less likely. The likelihoods of answers
     after which a big sacrifice or shot passes the style's own limits are added up, two of our turns ahead (the second counts 0.8).
-    Off below 50,000 nodes, so the PlayOK bot stops it when its clock is under 15 s.
+    Off below 50,000 nodes.
   - `net`: `umbrella.soon()`, almost free, at every difficulty. `both` adds the two.
 - `scripts/match_styles.py` (new, outside my list of files): versions play alternately from the same positions, each against today's Master.
 
@@ -104,7 +104,7 @@ this log now says "shot" for them. Result files keep the old word "umbrellas".
 - ทิ้งร่ม over both runs (260 games each): difference 0.00 +/- 0.04 per game. **No increase shown.** A chance is on the board only 0.1 to 0.2 times a game.
 - A forced win may be slowed to one in at most 30 plies (`MAX_WIN_PLIES`, was 50).
 
-**Recommendation:** replace `play/styles.py` with `play/styles_next.py`, between PlayOK series. It is clearly more lively at 50,000 nodes and probably at 500,000,
+**Recommendation:** replace `play/styles.py` with `play/styles_next.py`. It is clearly more lively at 50,000 nodes and probably at 500,000,
 for a loss of strength that is not measurable here but may be a few points. It does not deliver more ทิ้งร่ม.
 
 **Doubtful or left**

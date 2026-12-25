@@ -3,6 +3,8 @@
 **Goal:** people enjoy playing against it. It must be strong first; styles and player mimicry are built on top.
 One strong base model, several personalities. Styles choose among moves the base model considers sound.
 
+These are working notes. To learn how the project works, start with the [study guide](../README.md).
+
 ## Status
 
 | # | Task | File | Owner | Status | Depends on |
@@ -13,15 +15,15 @@ One strong base model, several personalities. Styles choose among moves the base
 | 3 | Play styles in the API and web app | [03](03-styles.md) | agent C | first version done; styles need to differ more | - |
 | 4 | Join 1 + 2, gate new models, train the new base | [04](04-integration.md) | main | waiting | 1, 2 |
 | 6 | Deep-search engine as the new base | [06](06-deep-search.md) | main | done | - |
-| 8 | Network evaluation inside the deep search | [08](08-network-evaluation.md) | main | done: `net_v2` is the default | - |
+| 8 | Network evaluation inside the deep search | [08](08-network-evaluation.md) | main | done; continued in 13 and 16 (`net_v5` is the default) | - |
 | 10 | More fun, same strength | [10](10-fun-styles.md) | agent E | in progress | 3, 9 |
 | 11 | v0.2 documents, web app for several people | [11](11-release-and-web.md) | agent F | done | 3 |
-| 12 | ทิ้งร่ม for Trickster | [12](12-umbrella-sacrifice.md) | main | in progress | 10 |
-| 13 | Mid-late game | [13](13-mid-late-game.md) | main | in progress | 4, 8 |
-| 14 | Sacrifice chains, for fun | [14](14-sacrifice-chains.md) | main | in progress | 13 |
+| 12 | ทิ้งร่ม for Trickster | [12](12-umbrella-sacrifice.md) | main | done | 10 |
+| 13 | Mid-late game | [13](13-mid-late-game.md) | main | done: `net_v5` | 4, 8 |
+| 14 | Sacrifice chains, for fun | [14](14-sacrifice-chains.md) | main | done | 13 |
 | 15 | Tempting to beat | [15](15-tempting-to-beat.md) | main | in progress | 10 |
 | 16 | Losing level positions | [16](16-kinging-races.md) | main | round 8 training | 13 |
-| 5 | Mimic real players | [05](05-player-mimicry.md) | - | blocked: PlayOK files missing | 4, data |
+| 5 | Mimic real players | [05](05-player-mimicry.md) | - | blocked: game files missing | 4, data |
 
 ## Rules for everyone working here
 
