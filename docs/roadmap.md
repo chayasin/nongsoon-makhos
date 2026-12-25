@@ -119,8 +119,8 @@ Measured on the real table (every eighth megabyte, then scaled up):
 ## Can run alongside
 
 - **Mac:** more training games, scored by deeper searches, with 8 to 12 pieces (the weakest part). Only the CPU is needed.
-- **This PC at night:** a longer run of the teacher network.
-- **Linux VM:** nothing until version 0.3 is frozen.
+- **An NVIDIA card, if there is one again:** a bigger teacher. The present one has stopped improving.
+- **Linux VM:** runs what is always on.
 
 ## Not now
 
