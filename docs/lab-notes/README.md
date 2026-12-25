@@ -19,7 +19,7 @@ For an explanation of how things work, read the [study guide](../README.md) inst
 | [13](13-mid-late-game.md) | 5-piece table, backward starts, rounds 6 and 7 | `net_v4` and `net_v5` |
 | [14](14-sacrifice-chains.md) | Chains of up to 7 sacrifices, forward and backward | 1,051 chains |
 | [15](15-tempting-to-beat.md) | Rival, and measuring how much chance a player gets | Rival gives about even games |
-| [16](16-kinging-races.md) | Why a level position was lost | training round 8 running |
+| [16](16-kinging-races.md) | Why a level position was lost | think longer when slipping; round 8 brought no gain |
 
 Missing numbers are parts that are not public.
 

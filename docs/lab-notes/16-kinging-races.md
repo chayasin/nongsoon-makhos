@@ -1,6 +1,6 @@
 # 16. Losing level positions
 
-**Status:** training round 8 running (2026-12-25)
+**Status:** done (2026-12-25). Thinking longer was adopted; training round 8 brought no gain, so `net_v5` stays.
 
 A 1274-rated player beat Trickster (`net_v4`) in a live game. Two pieces were given in a ทิ้งร่ม, but material stayed level, so that was not the cause by itself.
 
@@ -16,6 +16,26 @@ Scores are for us, from searches of 15 to 50 million positions per move with `ne
 ## Changes
 - **Think longer when slipping:** in 95 level-looking positions that were already slightly worse, six times the positions searched cut lost games from 67 to 57
   (+0.053 +/- 0.040 points per game).
-- **Training on blind spots:** `train/blind_spots.py` collects boards with 8 to 14 pieces and level material that the search scored within 60 of zero and that were
-  then lost: 129,861 starts, and 6,834 kept apart. `python -m train.nnue match --starts data/blind_test.npz` measures a network on those.
-- Round 8 plays an hour of games from these starts. It is adopted only if it wins from openings twice, as before.
+- **Training on blind spots:** `makhos/learn/blind_spots.py` collects boards with 8 to 14 pieces and level material that the search scored within 60 of zero and that were
+  then lost: 129,861 starts, and 6,834 kept apart. `python -m makhos.learn.nnue match --starts data/blind_test.npz` measures a network on those.
+- Round 8 played an hour of games from these starts: 77,078 games, 1,583,450 positions.
+
+## Result of round 8
+Raw output: `results/nnue_round8.txt`. All matches against `net_v5`, 1,608 games each.
+
+| Network | Openings | Openings, second match | Blind spots kept apart |
+|---|---|---|---|
+| First fit, equal nodes | 32.2% +/- 1.7% | - | - |
+| Refit, equal nodes | 49.8% +/- 1.7% | 52.5% +/- 1.7% | 49.9% +/- 0.9% |
+| Refit, equal time | 49.8% +/- 1.7% | 49.8% +/- 1.7% | 50.1% +/- 0.9% |
+
+The first fit had a bad random start. Errors against the search on the same held-out positions:
+
+| Network | All | Old positions | Blind-spot games |
+|---|---|---|---|
+| `net_v5` | 0.1274 | 0.1227 | 0.1645 |
+| Refit, start 1 | 0.1261 | 0.1217 | 0.1609 |
+| Refit, start 2 | 0.1266 | 0.1221 | 0.1620 |
+| Refit without the new positions | 0.1275 | 0.1228 | 0.1645 |
+
+So the new games teach a little about their own kind of position, too little to win games. Next idea: label the blind spots with a much deeper search and weight them more.

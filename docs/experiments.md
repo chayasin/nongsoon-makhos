@@ -36,6 +36,7 @@ About 2,400 games are needed to see a difference of 2%. With 60 games the margin
 | Round 4: more data of the same kind | 48.6% +/- 3.0% | More is not better if it teaches nothing new |
 | 256 wide network | better per node (56.7%), worse per second (47.1%) | Compare at equal time |
 | Round 5 | 54.3%, then 49.8% in the second match | Without the second match we would have adopted noise |
+| Round 8: games from blind spots | 49.8% twice; 49.9% +/- 0.9% on the blind spots themselves | The labels come from the engine that has the blind spot ([16](lab-notes/16-kinging-races.md)) |
 | A network only for positions with 5 to 11 pieces | same error as the general one | Specialising adds no information |
 | More steering for Risky | 27 to 31% instead of 36%, and no more tricks | Forcing tricks mostly loses |
 | Every allowed เซ่น | -4.1% +/- 1.4% | Limit it to nearly free ones |
@@ -46,11 +47,12 @@ About 2,400 games are needed to see a difference of 2%. With 60 games the margin
 - **"The player beats Master in 6% of games"** was false: random openings had started some games already lost. Check that starting positions are level.
 - **Styles compared on different positions.** Slow styles had finished fewer games, and so different ones. Fix the positions, not the time.
 - **Scores hide behaviour.** An engine finding the first win instead of the quickest gave a man away and nearly ran into the draw rule. Test behaviour in real games, not only scores.
+- **An unlucky training run looks like a bad idea.** Round 8 first lost 32 to 68, only because of its random start. Fit several times before judging the data.
 - **A search judging a search** shares its blind spots. In the [lost game](lab-notes/16-kinging-races.md), a normal search called the losing plan nearly level (-12); 40 times the nodes said -116.
 
 ## Open questions
 
-- Does training on blind spots help? (round 8, running)
+- Do blind spots shrink when a much deeper search labels them?
 - How strong is the engine against the best people? No reliable rating exists.
 - Would incremental network updates make a wider network pay off?
 - Are the difficulty levels right for real beginners?

@@ -79,6 +79,12 @@ a lucky one will win sometimes, so the winner has to repeat it in a **second mat
 | 6 | 1.8 M | **chosen starting positions** (2.4), 5-piece table | 55.2% +/- 2.0% | 54.1% +/- 1.9% | `net_v4` |
 | 7 | 8.0 M | much more of it, 192 wide | 53.9% +/- 1.6% | 55.3% +/- 1.7% | `net_v5` |
 
+| 8 | 1.6 M | starts from blind spots (2.4) | 49.8% +/- 1.7% | 49.8% +/- 1.7% | rejected: no gain |
+
+**Round 8 first scored 32%.** The data was fine: the random start was bad. Two other starts on the same positions reached an error against the search of 0.126, that one 0.149.
+The warning was in the training log before the match. Since then `fit` tries three starts, keeps the best on the held-out games, and warns if it is worse than the network in use.
+Always compare the held-out error with the network you want to replace, *on the same positions*: adding data also changes the held-out set.
+
 After round 5 the notes said "this network design seems to have reached its limit". That was wrong. Rounds 6 and 7 used the same design and improved it twice.
 Several things changed at once in those rounds (where games start, the amount of data, the bigger endgame table), so we cannot say how much each contributed.
 
@@ -92,7 +98,9 @@ come from normal games, so the labels stay honest.
 2. **Backward from sacrifices (`makhos/learn/backward.py`).** Find positions in which a sacrifice is the best move, then take back 2 to 6 plies. The games show how such positions *arise*,
    and also what happens if the opponent does not walk into it. Details in the [sacrifice guide](sacrifices.md#36-chains-forward-and-backward).
 3. **Blind spots (`makhos/learn/blind_spots.py`).** Positions with level material that the search called level (within 60 points), and that were then lost. This is *hard example mining*:
-   129,861 starts, plus 6,834 kept apart as a test. It came from [a lost game](lab-notes/16-kinging-races.md). **Its result is not known yet** (round 8 is running).
+   129,861 starts, plus 6,834 kept apart as a test. It came from [a lost game](lab-notes/16-kinging-races.md). **It did not help** (round 8):
+   49.8% from openings and 49.9% +/- 0.9% on the 6,834 test positions. Two likely reasons, not tested: 70% of the training target is a search score by the same engine that has
+   the blind spot, and the new positions were only 10% of the data. A deeper search as the teacher is the next thing to try.
 
 A selection effect to keep in mind for the third: some of those games were lost only because of the 5% random moves, not because the position was bad.
 
@@ -113,7 +121,7 @@ python -m makhos.learn.nnue fit --hidden 192
 python -m makhos.learn.nnue match --against makhos/engine/weights/net_v5.npz --pairs 800 --nodes 10000 --workers 6     # run it twice
 ```
 
-`fit` always uses every file in `data/nnue/`. To adopt a network, copy it to `makhos/engine/weights/` and change `BEST_NET` in `makhos/engine/alphabeta.py`, then run the tests.
+`fit` tries three random starts (`--tries`) and always uses every file in `data/nnue/`. To adopt a network, copy it to `makhos/engine/weights/` and change `BEST_NET` in `makhos/engine/alphabeta.py`, then run the tests.
 
 ## 2.6 The first approach: AlphaZero-style networks
 
