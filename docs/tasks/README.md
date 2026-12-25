@@ -20,6 +20,7 @@ One strong base model, several personalities. Styles choose among moves the base
 | 13 | Mid-late game | [13](13-mid-late-game.md) | main | in progress | 4, 8 |
 | 14 | Sacrifice chains, for fun | [14](14-sacrifice-chains.md) | main | in progress | 13 |
 | 15 | Tempting to beat | [15](15-tempting-to-beat.md) | main | in progress | 10 |
+| 16 | Losing level positions | [16](16-kinging-races.md) | main | round 8 training | 13 |
 | 5 | Mimic real players | [05](05-player-mimicry.md) | - | blocked: PlayOK files missing | 4, data |
 
 ## Rules for everyone working here

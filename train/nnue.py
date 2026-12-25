@@ -231,12 +231,15 @@ def speed(net, nodes=200000):
 
 
 def match_worker(job):
-    seed, pairs, nodes, against = job
+    seed, pairs, nodes, against, starts = job
+    given = np.load(starts)['boards'] if starts else None
     p, rng = Player(load_net(NET), against and load_net(against)), np.random.default_rng(seed)
     _seed(seed % 2 ** 31)
     start, scores = np.zeros(32, np.int8), []
     while len(scores) < 2 * pairs:
-        if not _start(start, int(rng.integers(4, 9)), p.outs, p.acts):
+        if given is not None:
+            start[:] = given[rng.integers(len(given))]
+        elif not _start(start, int(rng.integers(4, 9)), p.outs, p.acts):
             continue
         for swap in (False, True):
             result = p.play(start, nodes, swap=swap)[1]
@@ -269,7 +272,7 @@ if __name__ == "__main__":
         for label, mine in (('equal nodes', args.nodes), ('equal time', int(args.nodes * slow / fast))):
             each = math.ceil(args.pairs / args.workers)
             with concurrent.futures.ProcessPoolExecutor(args.workers) as pool:
-                s = np.concatenate(list(pool.map(match_worker, [(x, each, (mine, args.nodes), args.against) for x in seeds])))
+                s = np.concatenate(list(pool.map(match_worker, [(x, each, (mine, args.nodes), args.against, args.starts) for x in seeds])))
             margin = 1.96 * s.reshape(-1, 2).mean(1).std(ddof=1) / math.sqrt(len(s) / 2)
             print(f"{label}: new network {mine} nodes, opponent {args.nodes}: +{(s == 1).sum()} ={(s == .5).sum()} "
                   f"-{(s == 0).sum()} | score {s.mean():.1%} ± {margin:.1%}", flush=True)
