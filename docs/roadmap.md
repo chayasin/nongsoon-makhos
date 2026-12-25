@@ -37,7 +37,7 @@ Steps 1 and 2 run at the same time: the engine matches need only the computer, t
 - [x] A network taught by the big one (`makhos/learn/teacher.py`): 51.7% and 50.4% against `net_v6`, not enough to replace it.
 - [ ] A 512 taught by two teachers, with the round 9 games.
 - [ ] Positions where the teachers disagree, scored by a deep search (also for Explorer).
-- [ ] Keep the cache between moves (15% fewer positions). Master and strong levels only.
+- [x] Keep the cache between moves: 53.9% and 53.0%. `choose(..., keep=True)`, for an engine that plays one game at a time.
 
 Stop here when a new idea brings less than about 2%. Later, if wanted: update only changed squares, 16-bit numbers, 1,024 wide.
 

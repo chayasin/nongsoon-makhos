@@ -63,7 +63,8 @@ lead is well inside its margin, so it does not replace it. It is kept as `data/t
 ## 4. Two caches
 
 - **Keeping the search table between moves:** 15% fewer positions to reach depth 12 (134 moves of 14 games). `choose(..., keep=True)`; it is dropped after four quiet half-moves,
-  because stored scores do not know about repetitions. Not switched on yet: the match has not been played.
+  because stored scores do not know about repetitions. Master with it against Master without, 50,000 positions per move: **53.9% ± 3.0%** (400 games) and
+  **53.0% ± 2.8%** (440 games), at 8% less time per move. The web app does not use it: several visitors share one engine there.
 - **Remembering network outputs inside one search:** 21% of evaluations repeat, but looking them up costs as much as it saves (0% faster at 192, 4% at 512). Not adopted.
 
 ## 5. Round 9

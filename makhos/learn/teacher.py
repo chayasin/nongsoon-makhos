@@ -11,6 +11,7 @@ import argparse
 import glob
 import os
 import time
+import zlib
 
 import numpy as np
 import torch
@@ -76,15 +77,25 @@ def measure(net, boards, base, value, outcome, rows):
 
 
 def answers(path, boards, base):
-    """The teacher's opinion of numpy boards, as the small network's target: 0.7 search + 0.3 result. base: table score / SCALE."""
+    """
+    The teacher's opinion of numpy boards, as the small network's target: 0.7 search + 0.3 result. base: table score / SCALE.
+    Kept in `path`.answers.npz, because asking about 17 million boards takes minutes, and used again for the same boards and teacher.
+    """
     dev = base.device
-    net = load(path, dev)
+    kept, mark = path + '.answers.npz', np.array([len(boards), zlib.crc32(boards.tobytes()), int(os.path.getmtime(path))])
+    if os.path.exists(kept):
+        with np.load(kept) as saved:
+            if np.array_equal(saved['mark'][:2], mark[:2]) and saved['mark'][2] >= mark[2]:
+                return torch.from_numpy(saved['said']).to(dev)
+    net = load(path, dev).to(memory_format=torch.channels_last)  # a quarter faster than the usual order
     net.eval()
     out = torch.empty(len(boards), device=dev)
     with torch.no_grad(), torch.autocast('cuda', enabled=dev.type == 'cuda'):
         for i in range(0, len(boards), 16384):
             p = torch.sigmoid(net(torch.from_numpy(boards[i:i + 16384]).to(dev), base[i:i + 16384]).float())
             out[i:i + 16384] = 0.7 * p[:, 0] + 0.3 * p[:, 1]
+    mark[2] = int(time.time())
+    np.savez(kept, mark=mark, said=out.cpu().numpy())
     return out
 
 

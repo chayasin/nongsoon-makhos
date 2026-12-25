@@ -12,7 +12,7 @@ from makhos.learn import teacher as T
 dev='cuda' if torch.cuda.is_available() else 'cpu'
 boards,base,value,outcome,held=T.load_data(dev)
 games=np.concatenate([np.load(f)['games'] for f in sorted(glob.glob(os.path.join(GAMES,'*.npz')))])
-B=boards.cpu().numpy(); A=[T.answers(p,B,base) for p in ('data/teacher.pt','data/teacher_long.pt')]
+B=boards.cpu().numpy(); A=[T.answers(p,B,base) for p in ('data/teacher_long.pt','data/teacher.pt')][::-1]  # the better one first, in case we are stopped
 n=(boards!=0).sum(1); half=torch.from_numpy(games//20%2==0).to(dev)
 goal=0.7*value+0.3*outcome
 def m(p,r):

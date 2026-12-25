@@ -12,6 +12,7 @@ Numbers are measured; the commands and conditions are in `docs/lab-notes/`. "Sco
   At equal time that network scored 63.7% +/- 3.1% against the values alone, and its second version 55.2% +/- 2.9% against the first.
 - **`net_v6`, a network 512 wide** instead of 192: 54.3% against `net_v5` at equal time, in both of two matches (3,204 games). It became possible because
   scoring a position is 29% (192 wide) to 59% (512 wide) faster, with identical scores.
+- **The engine can remember its thinking between moves** (`choose(..., keep=True)`): 53.9% and 53.0% in two matches, and 8% less time per move.
 - **A small endgame table** (`makhos/engine/small_table.py`): every exact 5-piece result and distance in 18 MB instead of 216 MB, for the coming browser version.
 
 ### More fun

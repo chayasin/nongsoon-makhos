@@ -1,0 +1,4 @@
+## Master keeping its cache between moves against Master without
+50000 positions per move, 400 games: +136 =159 -105 | kept cache 53.9% ± 3.0% | ms per move: kept 62.8, emptied 68.2
+## Second match, new openings
+50000 positions per move, 440 games: +151 =164 -125 | kept cache 53.0% ± 2.8% | ms per move: kept 66.2, emptied 71.2
