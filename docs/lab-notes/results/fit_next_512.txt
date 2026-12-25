@@ -1,0 +1,11 @@
+17,721,234 positions (884,293 held out) on cuda
+table alone: outcome loss 0.4758, error against search 0.1870
+network in use: outcome loss 0.3947, error against search 0.1213
+start 0: outcome loss 0.4008, error against search 0.1353 (epoch 5, 27s)
+start 0: outcome loss 0.3963, error against search 0.1255 (epoch 10, 55s)
+start 0: outcome loss 0.3954, error against search 0.1229 (epoch 15, 82s)
+start 0: outcome loss 0.3934, error against search 0.1211 (epoch 20, 109s)
+start 0: outcome loss 0.3928, error against search 0.1200 (epoch 25, 136s)
+start 0: outcome loss 0.3927, error against search 0.1195 (epoch 30, 164s)
+kept: outcome loss 0.3927, error against search 0.1195
+output weights: 8 raise the score, 8 lower it
