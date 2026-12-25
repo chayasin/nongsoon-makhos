@@ -17,7 +17,7 @@ import numpy as np
 
 from makhos.paths import DATA, GAMES
 from makhos.engine import tablebase as tb
-from makhos.engine.alphabeta import AlphaBeta, DECIDED, _search, empty_net, evaluate_table, hash_board, load_net
+from makhos.engine.alphabeta import BEST_NET, AlphaBeta, DECIDED, _search, empty_net, evaluate_table, hash_board, load_net
 
 NET = os.path.join(DATA, 'nnue_net.npz')
 SCALE = 45.0  # win chance = sigmoid(score / SCALE); keep at the value net_v1 and net_v2 were trained with
@@ -148,8 +148,12 @@ def data_worker(job):
     return g, sum(map(len, boards))
 
 
-def fit(hidden=128, epochs=30, blend=0.7, batch=8192):
-    """blend: share of the search score in the target; the rest is the game result."""
+def fit(hidden=128, epochs=30, blend=0.7, batch=8192, tries=3):
+    """blend: share of the search score in the target; the rest is the game result.
+
+    The random start matters: one of them ended at an error of 0.149 where another reached 0.126 on the same positions,
+    and lost its match 32 to 68. So several are tried, and the best on the games held out is kept.
+    """
     import torch
     parts = [np.load(f) for f in sorted(glob.glob(os.path.join(GAMES, '*.npz')))]
     boards, scores, results = (np.concatenate([d[k] for d in parts]) for k in ('boards', 'scores', 'results'))
@@ -169,6 +173,40 @@ def fit(hidden=128, epochs=30, blend=0.7, batch=8192):
     test = torch.from_numpy(np.flatnonzero(held)).to(dev)
     print(f"{len(boards):,} positions ({len(test):,} held out) on {dev}", flush=True)
 
+    bce = torch.nn.functional.binary_cross_entropy_with_logits
+
+    def held_out(logits):
+        """Loss against the game results, error against the search, and the loss that training lowers."""
+        with torch.no_grad():
+            out = torch.cat([logits(r) for r in test.split(65536)])
+        return (bce(out, outcome[test]).item(), torch.mean((torch.sigmoid(out) - value[test]) ** 2).item() ** 0.5,
+                bce(out, target[test]).item())
+
+    def show(name, found, end=''):
+        print(f"{name}: outcome loss {found[0]:.4f}, error against search {found[1]:.4f}{end}", flush=True)
+
+    show("table alone", held_out(lambda rows: base[rows] / SCALE))
+    w1, c1, w2, c2, w3 = (torch.from_numpy(np.load(BEST_NET)[k]).to(dev) for k in ('w1', 'b1', 'w2', 'b2', 'w3'))
+    w1 = torch.cat([w1, torch.zeros_like(w1[:1])])
+    in_use = held_out(lambda rows: (base[rows] + 100 * torch.relu(
+        (w1[idx[rows]].sum(1) + c1).clamp(0, 1) @ w2 + c2) @ w3) / SCALE)
+    show("network in use", in_use)
+
+    best = None
+    for seed in range(tries):
+        torch.manual_seed(seed)
+        found, net = _fit_once(hidden, epochs, batch, train, idx, base, target, held_out, lambda *a: show(f"start {seed}", *a))
+        if best is None or found[2] < best[0][2]:
+            best = found, net
+            np.savez(NET, **net)
+    show("kept", best[0])
+    if best[0][2] > in_use[2]:
+        print("WARNING: worse than the network in use on the same positions. Find out why before playing matches.", flush=True)
+
+
+def _fit_once(hidden, epochs, batch, train, idx, base, target, held_out, show):
+    import torch
+    dev = idx.device
     emb = torch.nn.EmbeddingBag(129, hidden, mode='sum', padding_idx=128).to(dev)
     torch.nn.init.normal_(emb.weight, std=0.1)
     with torch.no_grad():
@@ -181,31 +219,24 @@ def fit(hidden=128, epochs=30, blend=0.7, batch=8192):
     opt = torch.optim.AdamW(params, lr=2e-3, weight_decay=1e-4)
     steps = epochs * (len(train) // batch + 1)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, 4e-3, total_steps=steps)
-    bce = torch.nn.functional.binary_cross_entropy_with_logits
 
     def logits(rows):
         a = (emb(idx[rows]) + b1).clamp(0, 1)
         return (base[rows] + 100 * l3(torch.relu(l2(a)))[:, 0]) / SCALE
 
-    def held_out():
-        with torch.no_grad():
-            out = torch.cat([logits(r) for r in test.split(65536)])
-        return bce(out, outcome[test]).item(), torch.mean((torch.sigmoid(out) - value[test]) ** 2).item() ** 0.5
-
-    print("before: outcome loss %.4f, error against search %.4f" % held_out(), flush=True)
     begun = time.time()
     for e in range(epochs):
         for rows in train[torch.randperm(len(train), device=dev)].split(batch):
-            loss = bce(logits(rows), target[rows])
+            loss = torch.nn.functional.binary_cross_entropy_with_logits(logits(rows), target[rows])
             opt.zero_grad()
             loss.backward()
             opt.step()
             sched.step()
-        if e % 5 == 4:
-            print(f"epoch {e + 1}: outcome loss %.4f, error against search %.4f" % held_out(),
-                  f"({time.time() - begun:.0f}s)", flush=True)
+        if e % 5 == 4 or e == epochs - 1:
+            found = held_out(logits)
+            show(found, f" (epoch {e + 1}, {time.time() - begun:.0f}s)")
     n = lambda t: t.detach().cpu().numpy().astype(np.float32)
-    np.savez(NET, w1=n(emb.weight[:128]), b1=n(b1), w2=n(l2.weight.T), b2=n(l2.bias), w3=n(l3.weight[0]))
+    return found, dict(w1=n(emb.weight[:128]), b1=n(b1), w2=n(l2.weight.T), b2=n(l2.bias), w3=n(l3.weight[0]))
 
 
 @nb.njit
@@ -259,10 +290,11 @@ if __name__ == "__main__":
     ap.add_argument('--starts', metavar='FILE', help='start the games from these boards, such as data/backward_starts.npz')
     ap.add_argument('--against', help='network file to play against instead of the table alone')
     ap.add_argument('--hidden', type=int, default=128)
+    ap.add_argument('--tries', type=int, default=3, help='random starts to fit; the best one is kept')
     args = ap.parse_args()
     seeds = [int(time.time()) * 100 + i for i in range(args.workers)]
     if args.step == 'fit':
-        fit(args.hidden)
+        fit(args.hidden, tries=args.tries)
     elif args.step == 'data':
         with concurrent.futures.ProcessPoolExecutor(args.workers) as pool:
             done = list(pool.map(data_worker, [(s, args.minutes * 60, args.nodes, args.use_net, args.starts) for s in seeds]))
