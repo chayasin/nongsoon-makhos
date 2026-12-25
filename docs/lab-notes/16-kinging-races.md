@@ -29,7 +29,7 @@ Raw output: `results/nnue_round8.txt`. All matches against `net_v5`, 1,608 games
 | Refit, equal nodes | 49.8% +/- 1.7% | 52.5% +/- 1.7% | 49.9% +/- 0.9% |
 | Refit, equal time | 49.8% +/- 1.7% | 49.8% +/- 1.7% | 50.1% +/- 0.9% |
 
-The first fit had a bad random start. Errors against the search on the same held-out positions:
+The first fit could only raise scores ([note 17](17-output-signs.md)). Errors against the search on the same held-out positions:
 
 | Network | All | Old positions | Blind-spot games |
 |---|---|---|---|

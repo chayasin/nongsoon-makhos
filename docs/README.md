@@ -9,6 +9,7 @@ How the project works, in enough detail to rebuild it. Read in this order:
 | 3 | [Sacrifices](sacrifices.md) | How do you find ทิ้งร่ม, shots, เซ่น and long chains by program, forward and backward? |
 | 4 | [Play styles](styles.md) | How can a strong engine be fun to play against without playing nonsense? |
 | 5 | [Experiments](experiments.md) | What worked, what failed, and how do we know? |
+| 6 | [Case study: a network that could only raise the score](network-that-could-only-say-yes.md) | How do you find a hidden fault in training? |
 
 Reference: [architecture](architecture.md) (files and API), [workflow](workflow.md) (commands), [lab notes](lab-notes/README.md) (raw logs with every
 measurement), [past bugs](history/debug_history.md).

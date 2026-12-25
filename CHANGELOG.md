@@ -18,6 +18,9 @@ Numbers are measured; the commands and conditions are in `docs/lab-notes/`. "Sco
 - Openings vary, so a lost game cannot simply be replayed.
 - The web page says when the AI makes a sacrifice or an unusual move.
 
+### Fixed
+- **Training could produce a network that only raises scores**, depending on the random start (4 of 10 starts). The repaired start worked in 6 of 6 runs. How it was found: [case study](docs/network-that-could-only-say-yes.md).
+
 ### Easier to study
 - **New structure:** one package, `makhos/`, with a folder each for the engine, play styles, training, measuring and the web app. The first approach is kept apart in `makhos/neural/`.
 - **[Study guide](docs/README.md)** with the engine, training, sacrifices, styles and all experiments in detail.

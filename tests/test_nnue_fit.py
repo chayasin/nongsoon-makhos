@@ -20,3 +20,23 @@ def test_fit_tries_several_starts_and_keeps_the_best(tmp_path, monkeypatch, caps
         assert all(np.array_equal(saved[k], best[k]) for k in best)
     said = capsys.readouterr().out
     assert 'network in use' in said and 'start 1' in said
+
+
+def test_a_new_network_equals_the_table_and_can_lower_scores(monkeypatch):
+    torch = __import__('torch')
+    rng = np.random.default_rng(1)
+    idx = torch.from_numpy(np.sort(rng.choice(128, (500, 16)), axis=1))
+    base, target = torch.zeros(500), torch.full((500,), 0.9)  # every score should go up: the push that once made all weights positive
+    rows = torch.arange(500)
+    seen = {}
+
+    def held_out(logits):
+        seen['out'] = logits(rows)
+        return 0.0, 0.0, 0.0
+
+    monkeypatch.setattr(torch.optim.AdamW, 'step', lambda self, *a: None)
+    _, net = nnue._fit_once(32, 1, 100, rows, idx, base, target, held_out, lambda *a: None)
+    assert seen['out'].abs().max() < 1e-4 and (net['w3'] > 0).sum() == (net['w3'] < 0).sum() == 8
+    monkeypatch.undo()
+    _, net = nnue._fit_once(32, 20, 100, rows, idx, base, target, held_out, lambda *a: None)
+    assert (net['w3'] < 0).any()

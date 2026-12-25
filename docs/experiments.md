@@ -47,14 +47,14 @@ About 2,400 games are needed to see a difference of 2%. With 60 games the margin
 - **"The player beats Master in 6% of games"** was false: random openings had started some games already lost. Check that starting positions are level.
 - **Styles compared on different positions.** Slow styles had finished fewer games, and so different ones. Fix the positions, not the time.
 - **Scores hide behaviour.** An engine finding the first win instead of the quickest gave a man away and nearly ran into the draw rule. Test behaviour in real games, not only scores.
-- **An unlucky training run looks like a bad idea.** Round 8 first lost 32 to 68, only because of its random start. Fit several times before judging the data.
+- **A training fault looks like a bad idea.** Round 8 first lost 32 to 68 although its data was fine: the network could only raise scores ([case study](network-that-could-only-say-yes.md)). Fit several times before judging the data.
 - **A search judging a search** shares its blind spots. In the [lost game](lab-notes/16-kinging-races.md), a normal search called the losing plan nearly level (-12); 40 times the nodes said -116.
 
 ## Open questions
 
 - Do blind spots shrink when a much deeper search labels them?
 - How strong is the engine against the best people? No reliable rating exists.
-- Would incremental network updates make a wider network pay off?
+- Would incremental network updates make a wider network pay off? A 512-wide one scores 55.7% at equal positions and 49.9% at equal time.
 - Are the difficulty levels right for real beginners?
 
 ## Reproducing

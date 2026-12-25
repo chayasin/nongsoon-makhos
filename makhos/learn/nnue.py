@@ -151,8 +151,7 @@ def data_worker(job):
 def fit(hidden=128, epochs=30, blend=0.7, batch=8192, tries=3):
     """blend: share of the search score in the target; the rest is the game result.
 
-    The random start matters: one of them ended at an error of 0.149 where another reached 0.126 on the same positions,
-    and lost its match 32 to 68. So several are tried, and the best on the games held out is kept.
+    Several random starts are tried, and the best on the games held out is kept.
     """
     import torch
     parts = [np.load(f) for f in sorted(glob.glob(os.path.join(GAMES, '*.npz')))]
@@ -200,6 +199,8 @@ def fit(hidden=128, epochs=30, blend=0.7, batch=8192, tries=3):
             best = found, net
             np.savez(NET, **net)
     show("kept", best[0])
+    w3 = best[1]['w3']
+    print(f"output weights: {(w3 > 0).sum()} raise the score, {(w3 < 0).sum()} lower it", flush=True)
     if best[0][2] > in_use[2]:
         print("WARNING: worse than the network in use on the same positions. Find out why before playing matches.", flush=True)
 
@@ -214,7 +215,12 @@ def _fit_once(hidden, epochs, batch, train, idx, base, target, held_out, show):
     b1 = torch.nn.Parameter(torch.full((hidden,), 0.3, device=dev))
     l2 = torch.nn.Linear(hidden, 16).to(dev)
     l3 = torch.nn.Linear(16, 1, bias=False).to(dev)
-    torch.nn.init.zeros_(l3.weight)  # starts as exactly the table evaluation
+    with torch.no_grad():
+        # Pairs of equal neurons with opposite output weights: the sum starts at zero, exactly the table evaluation, and
+        # there are always neurons that can lower a score. Starting all output weights at zero often made all 16
+        # positive, a trap: such a network can only raise scores (docs/network-that-could-only-say-yes.md).
+        l2.weight[8:], l2.bias[8:] = l2.weight[:8], l2.bias[:8]
+        l3.weight[0, :8], l3.weight[0, 8:] = 0.1, -0.1
     params = [*emb.parameters(), b1, *l2.parameters(), *l3.parameters()]
     opt = torch.optim.AdamW(params, lr=2e-3, weight_decay=1e-4)
     steps = epochs * (len(train) // batch + 1)

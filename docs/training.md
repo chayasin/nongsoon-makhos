@@ -52,7 +52,7 @@ The sigmoid turns scores into winning chances, so a mistake of 50 points matters
 | Setting | Value |
 |---|---|
 | Network | 128 -> 192 (clipped ReLU) -> 16 (ReLU) -> 1 |
-| Start | Last layer zero: training begins with exactly the table evaluation and learns only a correction |
+| Start | Final neurons in pairs with opposite output weights: training begins with exactly the table evaluation and learns only a correction. Not all zero: [that was a trap](network-that-could-only-say-yes.md) |
 | Optimiser | AdamW, weight decay 1e-4, one-cycle learning rate up to 4e-3 |
 | Length | 30 epochs, batches of 8,192, all in GPU memory |
 | Held out | Every 20th *game*. Splitting by position would leak: neighbouring positions of a game are nearly equal |
@@ -81,7 +81,8 @@ a lucky one will win sometimes, so the winner has to repeat it in a **second mat
 
 | 8 | 1.6 M | starts from blind spots (2.4) | 49.8% +/- 1.7% | 49.8% +/- 1.7% | rejected: no gain |
 
-**Round 8 first scored 32%.** The data was fine: the random start was bad. Two other starts on the same positions reached an error against the search of 0.126, that one 0.149.
+**Round 8 first scored 32%.** The data was fine: that network could only *raise* scores, a fault in how training started ([case study](network-that-could-only-say-yes.md)).
+Two other starts on the same positions reached an error against the search of 0.126, that one 0.149.
 The warning was in the training log before the match. Since then `fit` tries three starts, keeps the best on the held-out games, and warns if it is worse than the network in use.
 Always compare the held-out error with the network you want to replace, *on the same positions*: adding data also changes the held-out set.
 

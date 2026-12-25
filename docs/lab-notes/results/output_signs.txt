@@ -1,0 +1,173 @@
+# 512 wide, output weights starting at zero
+16,192,881 positions (807,389 held out) on cuda
+table alone: outcome loss 0.4787, error against search 0.1846
+network in use: outcome loss 0.4019, error against search 0.1274
+start 0: outcome loss 0.4291, error against search 0.1517 (epoch 5, 25s)
+start 0: outcome loss 0.4276, error against search 0.1479 (epoch 10, 50s)
+start 0: outcome loss 0.4274, error against search 0.1468 (epoch 15, 75s)
+start 0: outcome loss 0.4266, error against search 0.1458 (epoch 20, 100s)
+start 0: outcome loss 0.4260, error against search 0.1454 (epoch 25, 125s)
+start 0: outcome loss 0.4261, error against search 0.1451 (epoch 30, 150s)
+start 1: outcome loss 0.4293, error against search 0.1515 (epoch 5, 25s)
+start 1: outcome loss 0.4272, error against search 0.1485 (epoch 10, 50s)
+start 1: outcome loss 0.4263, error against search 0.1471 (epoch 15, 75s)
+start 1: outcome loss 0.4263, error against search 0.1459 (epoch 20, 99s)
+start 1: outcome loss 0.4261, error against search 0.1452 (epoch 25, 124s)
+start 1: outcome loss 0.4261, error against search 0.1451 (epoch 30, 149s)
+kept: outcome loss 0.4261, error against search 0.1451
+WARNING: worse than the network in use on the same positions. Find out why before playing matches.
+nodes/s: 192 wide 606646, 512 wide 427025
+nodes/s: 192 wide 599631, 512 wide 425071
+nodes/s: 192 wide 603721, 512 wide 424800
+
+
+# Peak rate 1e-3
+## 512 wide, peak step 0.001
+16,192,881 positions (807,389 held out) on cuda
+table alone: outcome loss 0.4787, error against search 0.1846
+network in use: outcome loss 0.4019, error against search 0.1274
+start 0: outcome loss 0.4314, error against search 0.1548 (epoch 5, 25s)
+start 0: outcome loss 0.4288, error against search 0.1501 (epoch 10, 50s)
+start 0: outcome loss 0.4278, error against search 0.1484 (epoch 15, 75s)
+start 0: outcome loss 0.4269, error against search 0.1472 (epoch 20, 100s)
+start 0: outcome loss 0.4266, error against search 0.1467 (epoch 25, 124s)
+start 0: outcome loss 0.4265, error against search 0.1465 (epoch 30, 149s)
+kept: outcome loss 0.4265, error against search 0.1465
+WARNING: worse than the network in use on the same positions. Find out why before playing matches.
+## 192 wide, peak step 0.001
+16,192,881 positions (807,389 held out) on cuda
+table alone: outcome loss 0.4787, error against search 0.1846
+network in use: outcome loss 0.4019, error against search 0.1274
+start 0: outcome loss 0.4328, error against search 0.1571 (epoch 5, 14s)
+start 0: outcome loss 0.4305, error against search 0.1529 (epoch 10, 27s)
+start 0: outcome loss 0.4302, error against search 0.1520 (epoch 15, 41s)
+start 0: outcome loss 0.4289, error against search 0.1507 (epoch 20, 55s)
+start 0: outcome loss 0.4287, error against search 0.1503 (epoch 25, 68s)
+start 0: outcome loss 0.4286, error against search 0.1500 (epoch 30, 82s)
+kept: outcome loss 0.4286, error against search 0.1500
+WARNING: worse than the network in use on the same positions. Find out why before playing matches.
+
+
+# 512 wide: leak, random signs, both
+## leak
+16,192,881 positions (807,389 held out) on cuda
+table alone: outcome loss 0.4787, error against search 0.1846
+network in use: outcome loss 0.4019, error against search 0.1274
+start 0: outcome loss 0.4054, error against search 0.1335 (epoch 5, 25s)
+start 0: outcome loss 0.4030, error against search 0.1263 (epoch 10, 50s)
+start 0: outcome loss 0.4007, error against search 0.1242 (epoch 15, 75s)
+start 0: outcome loss 0.3991, error against search 0.1214 (epoch 20, 99s)
+start 0: outcome loss 0.3982, error against search 0.1197 (epoch 25, 124s)
+start 0: outcome loss 0.3980, error against search 0.1193 (epoch 30, 149s)
+kept: outcome loss 0.3980, error against search 0.1193
+## start
+16,192,881 positions (807,389 held out) on cuda
+table alone: outcome loss 0.4787, error against search 0.1846
+network in use: outcome loss 0.4019, error against search 0.1274
+start 0: outcome loss 0.4117, error against search 0.1397 (epoch 5, 25s)
+start 0: outcome loss 0.4146, error against search 0.1412 (epoch 10, 50s)
+start 0: outcome loss 0.4003, error against search 0.1240 (epoch 15, 75s)
+start 0: outcome loss 0.4001, error against search 0.1211 (epoch 20, 99s)
+start 0: outcome loss 0.3983, error against search 0.1195 (epoch 25, 124s)
+start 0: outcome loss 0.3983, error against search 0.1191 (epoch 30, 149s)
+kept: outcome loss 0.3983, error against search 0.1191
+## leak_and_start
+16,192,881 positions (807,389 held out) on cuda
+table alone: outcome loss 0.4787, error against search 0.1846
+network in use: outcome loss 0.4019, error against search 0.1274
+start 0: outcome loss 0.4155, error against search 0.1445 (epoch 5, 25s)
+start 0: outcome loss 0.4044, error against search 0.1289 (epoch 10, 52s)
+start 0: outcome loss 0.3995, error against search 0.1225 (epoch 15, 99s)
+start 0: outcome loss 0.4003, error against search 0.1213 (epoch 20, 125s)
+start 0: outcome loss 0.3981, error against search 0.1190 (epoch 25, 150s)
+start 0: outcome loss 0.3979, error against search 0.1187 (epoch 30, 176s)
+kept: outcome loss 0.3979, error against search 0.1187
+stuck_leak.npz final neurons on, share of boards: [0.04, 0.08, 0.18, 0.19, 0.21, 0.22, 0.23, 0.27, 0.32, 0.43, 0.47, 0.57, 0.65, 0.73, 0.9, 0.98] | mean 0.4
+stuck_leak_and_start.npz final neurons on, share of boards: [0.06, 0.07, 0.15, 0.18, 0.2, 0.23, 0.26, 0.28, 0.38, 0.46, 0.49, 0.5, 0.53, 0.54, 0.72, 0.97] | mean 0.38
+stuck_start.npz final neurons on, share of boards: [0.0, 0.0, 0.0, 0.09, 0.16, 0.19, 0.24, 0.33, 0.38, 0.45, 0.48, 0.57, 0.59, 0.73, 0.91, 0.99] | mean 0.38
+
+
+# Fixed start (pairs), three random starts each
+## fixed start 192 wide
+16,192,881 positions (807,389 held out) on cuda
+table alone: outcome loss 0.4787, error against search 0.1846
+network in use: outcome loss 0.4019, error against search 0.1274
+start 0: outcome loss 0.4072, error against search 0.1360 (epoch 5, 14s)
+start 0: outcome loss 0.4048, error against search 0.1314 (epoch 10, 28s)
+start 0: outcome loss 0.4036, error against search 0.1294 (epoch 15, 42s)
+start 0: outcome loss 0.4026, error against search 0.1277 (epoch 20, 56s)
+start 0: outcome loss 0.4017, error against search 0.1264 (epoch 25, 70s)
+start 0: outcome loss 0.4014, error against search 0.1261 (epoch 30, 84s)
+start 1: outcome loss 0.4084, error against search 0.1391 (epoch 5, 14s)
+start 1: outcome loss 0.4053, error against search 0.1342 (epoch 10, 28s)
+start 1: outcome loss 0.4033, error against search 0.1294 (epoch 15, 42s)
+start 1: outcome loss 0.4033, error against search 0.1283 (epoch 20, 56s)
+start 1: outcome loss 0.4018, error against search 0.1267 (epoch 25, 70s)
+start 1: outcome loss 0.4014, error against search 0.1264 (epoch 30, 84s)
+start 2: outcome loss 0.4073, error against search 0.1379 (epoch 5, 14s)
+start 2: outcome loss 0.4035, error against search 0.1335 (epoch 10, 28s)
+start 2: outcome loss 0.4046, error against search 0.1296 (epoch 15, 42s)
+start 2: outcome loss 0.4022, error against search 0.1279 (epoch 20, 56s)
+start 2: outcome loss 0.4016, error against search 0.1266 (epoch 25, 70s)
+start 2: outcome loss 0.4016, error against search 0.1262 (epoch 30, 84s)
+kept: outcome loss 0.4014, error against search 0.1261
+output weights: 8 raise the score, 8 lower it
+## fixed start 512 wide
+16,192,881 positions (807,389 held out) on cuda
+table alone: outcome loss 0.4787, error against search 0.1846
+network in use: outcome loss 0.4019, error against search 0.1274
+start 0: outcome loss 0.4039, error against search 0.1309 (epoch 5, 25s)
+start 0: outcome loss 0.4017, error against search 0.1254 (epoch 10, 50s)
+start 0: outcome loss 0.3999, error against search 0.1233 (epoch 15, 75s)
+start 0: outcome loss 0.3994, error against search 0.1217 (epoch 20, 100s)
+start 0: outcome loss 0.3984, error against search 0.1199 (epoch 25, 125s)
+start 0: outcome loss 0.3982, error against search 0.1196 (epoch 30, 150s)
+start 1: outcome loss 0.4145, error against search 0.1488 (epoch 5, 25s)
+start 1: outcome loss 0.4012, error against search 0.1275 (epoch 10, 50s)
+start 1: outcome loss 0.3999, error against search 0.1227 (epoch 15, 75s)
+start 1: outcome loss 0.3987, error against search 0.1206 (epoch 20, 100s)
+start 1: outcome loss 0.3982, error against search 0.1194 (epoch 25, 125s)
+start 1: outcome loss 0.3980, error against search 0.1191 (epoch 30, 150s)
+start 2: outcome loss 0.4068, error against search 0.1370 (epoch 5, 25s)
+start 2: outcome loss 0.4014, error against search 0.1276 (epoch 10, 50s)
+start 2: outcome loss 0.4011, error against search 0.1237 (epoch 15, 75s)
+start 2: outcome loss 0.3995, error against search 0.1222 (epoch 20, 99s)
+start 2: outcome loss 0.3990, error against search 0.1199 (epoch 25, 124s)
+start 2: outcome loss 0.3987, error against search 0.1196 (epoch 30, 149s)
+kept: outcome loss 0.3980, error against search 0.1191
+output weights: 9 raise the score, 7 lower it
+fixed_192.npz              positive/negative output weights  8/ 8 | correction: mean   13.5 min    -427 max    731 | below 0 on 43%, above 0 on 55%, exactly ~0 on 2%
+fixed_512.npz              positive/negative output weights  9/ 7 | correction: mean    9.6 min    -487 max    724 | below 0 on 44%, above 0 on 54%, exactly ~0 on 2%
+stuck_leak.npz             positive/negative output weights 13/ 3 | correction: mean   10.3 min    -465 max    838 | below 0 on 44%, above 0 on 54%, exactly ~0 on 2%
+stuck_leak_and_start.npz   positive/negative output weights  9/ 7 | correction: mean   11.0 min    -461 max    688 | below 0 on 44%, above 0 on 54%, exactly ~0 on 2%
+stuck_start.npz            positive/negative output weights  8/ 8 | correction: mean   11.0 min    -483 max    737 | below 0 on 44%, above 0 on 54%, exactly ~0 on 2%
+
+
+# Signs in the first 1,000 steps, ten runs per start
+809613 positions; target minus table prediction: mean +0.0171, should rise on 50.8%
+192 zero seed 0 raise/lower after 1, 10, 100, 1000 steps: 15/1 16/0 16/0 16/0 | lowering neurons on, share of boards: - | loss 0.3924
+192 zero seed 1 raise/lower after 1, 10, 100, 1000 steps: 14/2 16/0 15/1 15/1 | lowering neurons on, share of boards: 1.0 | loss 0.3940
+192 zero seed 2 raise/lower after 1, 10, 100, 1000 steps: 16/0 15/1 14/2 14/2 | lowering neurons on, share of boards: 1.0 | loss 0.3865
+192 zero seed 3 raise/lower after 1, 10, 100, 1000 steps: 14/2 15/1 15/1 15/1 | lowering neurons on, share of boards: 1.0 | loss 0.3892
+192 zero seed 4 raise/lower after 1, 10, 100, 1000 steps: 16/0 16/0 16/0 16/0 | lowering neurons on, share of boards: - | loss 0.3985
+192 mixed seed 0 raise/lower after 1, 10, 100, 1000 steps: 8/8 8/8 8/8 8/8 | lowering neurons on, share of boards: 0.47 | loss 0.3843
+192 mixed seed 1 raise/lower after 1, 10, 100, 1000 steps: 8/8 8/8 8/8 8/8 | lowering neurons on, share of boards: 0.75 | loss 0.3934
+192 mixed seed 2 raise/lower after 1, 10, 100, 1000 steps: 8/8 8/8 8/8 8/8 | lowering neurons on, share of boards: 0.54 | loss 0.3867
+192 mixed seed 3 raise/lower after 1, 10, 100, 1000 steps: 8/8 8/8 8/8 8/8 | lowering neurons on, share of boards: 0.35 | loss 0.3881
+192 mixed seed 4 raise/lower after 1, 10, 100, 1000 steps: 8/8 8/8 8/8 8/8 | lowering neurons on, share of boards: 0.84 | loss 0.3895
+512 zero seed 0 raise/lower after 1, 10, 100, 1000 steps: 16/0 16/0 16/0 16/0 | lowering neurons on, share of boards: - | loss 0.3896
+512 zero seed 1 raise/lower after 1, 10, 100, 1000 steps: 16/0 16/0 15/1 15/1 | lowering neurons on, share of boards: 1.0 | loss 0.3887
+512 zero seed 2 raise/lower after 1, 10, 100, 1000 steps: 16/0 16/0 16/0 16/0 | lowering neurons on, share of boards: - | loss 0.3962
+512 zero seed 3 raise/lower after 1, 10, 100, 1000 steps: 15/1 15/1 15/1 15/1 | lowering neurons on, share of boards: 1.0 | loss 0.3847
+512 zero seed 4 raise/lower after 1, 10, 100, 1000 steps: 16/0 15/1 15/1 15/1 | lowering neurons on, share of boards: 1.0 | loss 0.3859
+512 mixed seed 0 raise/lower after 1, 10, 100, 1000 steps: 8/8 8/8 8/8 8/8 | lowering neurons on, share of boards: 0.35 | loss 0.3807
+512 mixed seed 1 raise/lower after 1, 10, 100, 1000 steps: 8/8 8/8 8/8 8/8 | lowering neurons on, share of boards: 0.61 | loss 0.3890
+512 mixed seed 2 raise/lower after 1, 10, 100, 1000 steps: 8/8 8/8 8/8 8/8 | lowering neurons on, share of boards: 0.44 | loss 0.3832
+512 mixed seed 3 raise/lower after 1, 10, 100, 1000 steps: 8/8 8/8 8/8 8/8 | lowering neurons on, share of boards: 0.66 | loss 0.3834
+512 mixed seed 4 raise/lower after 1, 10, 100, 1000 steps: 8/8 8/8 8/8 8/8 | lowering neurons on, share of boards: 0.72 | loss 0.3857
+
+# Match
+## 512 wide, mixed start, from openings
+equal nodes: new network 10000 nodes, opponent 10000: +636 =519 -453 | score 55.7% ± 1.7%
+equal time: new network 6767 nodes, opponent 10000: +531 =543 -534 | score 49.9% ± 1.6%
+speed: opponent 581,775 nodes/s, new network 393,724 nodes/s

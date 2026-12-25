@@ -20,6 +20,7 @@ For an explanation of how things work, read the [study guide](../README.md) inst
 | [14](14-sacrifice-chains.md) | Chains of up to 7 sacrifices, forward and backward | 1,051 chains |
 | [15](15-tempting-to-beat.md) | Rival, and measuring how much chance a player gets | Rival gives about even games |
 | [16](16-kinging-races.md) | Why a level position was lost | think longer when slipping; round 8 brought no gain |
+| [17](17-output-signs.md) | Why some fits fail, and are wider networks better? | fixed how training starts; 512 wide wins per position (55.7%), draws at equal time (49.9%) |
 
 Missing numbers are parts that are not public.
 
