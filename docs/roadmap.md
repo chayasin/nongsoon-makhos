@@ -42,6 +42,9 @@ Steps 1 and 2 run at the same time: the engine matches need only the computer, t
 Stop here when a new idea brings less than about 2%. Later, if wanted: update only changed squares, 16-bit numbers, 1,024 wide.
 
 ### 2. Cool search
+- [x] Built into Trickster's steering, three of its turns ahead: 35% more beauty per game, no fewer wins ([lab note 20](lab-notes/20-cool-search.md)).
+- [ ] Choose among several possible tricks by the same beauty score.
+- [ ] Learn from real games which traps people fall for.
 - Look a few moves ahead along lines that stay sound for us, for positions in which a ทิ้งร่ม, a shot or a long chain works.
 - Prefer lines where the opponent's natural move walks into it, and where avoiding it costs us almost nothing.
 - Measure: tricks per game, pieces given per trick, score against Master, chances left for the player.

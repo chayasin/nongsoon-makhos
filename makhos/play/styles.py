@@ -85,7 +85,7 @@ STYLES = {s.name: s for s in (
     Style('annoying', 'Gives pieces away whenever it can get away with it.', max_drop=0.30, level_drop=0.12,
           min_chance=0.38),
     Style('trickster', 'Plays normally until a ทิ้งร่ม, a shot or a sacrifice of several pieces or a king works.', max_drop=0.40, level_drop=0.06,
-          min_chance=0.42, steer=0.05, steer_margin=8, sen=3),
+          min_chance=0.42, steer=0.05, steer_margin=8, sen=3, cool=3),
     Style('risky', 'Gambles on tricks even when they may lose the game, and plays strange moves in between.', max_drop=0.55, level_drop=0.28,
           min_chance=0.20, steer=0.20, steer_margin=35, sen=60),
     Style('rival', 'Adapts to how well you play, so that you always have a chance to beat it.', target=-30),

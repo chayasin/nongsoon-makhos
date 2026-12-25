@@ -45,7 +45,7 @@ Being interesting costs Trickster and Explorer little; Risky pays for its gambli
 
 ### Steering
 
-Waiting for a trick is passive. When there is none, Trickster compares moves close to the best by the chance that one appears soon (`_prospect`):
+Waiting for a trick is passive. When there is none, Risky compares moves close to the best by the chance that one appears soon (`_prospect`):
 
 ```
 P(reply)  = softmax of the opponent's replies by score (25 points worse = e times less likely)
@@ -53,7 +53,12 @@ prospect  = sum over replies of P(reply) * [a sound trick exists after it]
             and, where there is none yet, 0.8 * the best prospect one turn later
 ```
 
-It leaves the best move only if this chance rises by at least 5%, and then gives up at most 5% winning chance and 8 points near equality.
+It leaves the best move only if this chance rises by at least 5%.
+
+**Trickster asks for beauty instead of a yes or no** (`makhos/play/cool.py`, since 2026-12-25): how beautiful a trick can it expect within its next three turns, if the opponent plays
+what looks natural? Compiled, this looks further and still takes less time, and gave 35% more beauty per game with no fewer wins ([lab note 20](lab-notes/20-cool-search.md)).
+It gives up at most 5% winning chance and 8 points near equality for it.
+
 More steering did not bring more tricks, only more losses ([experiments](experiments.md)).
 
 ### Unusual moves and pressure (Explorer)

@@ -6,3 +6,14 @@ trickster: +63 =52 -85 | score 44.5% ± 3.5%
 trickster: +80 =40 -80 | score 50.0% ± 3.8%
     trickster per game: 1.32 sacrifices, 0.28 big ones (0.67 and 0.12 before the game is decided), 0.00 unusual moves, score 20 given up | games with a sacrifice 69%, with a big one 24% | 15.1 free moves, depth 12.2
     master    per game: 0.99 sacrifices, 0.14 big ones (0.48 and 0.04 before the game is decided), 0.00 unusual moves, score 1 given up | games with a sacrifice 57%, with a big one 12% | 14.9 free moves, depth 12.2
+
+## Against players cloned from people: today, 3 and 4 turns ahead (only tricks after which the position is still good)
+105 pairs
+cool=0         score 94.3% ±2.1% | per game: tricks 1.69 beauty 4.23 beautiful(5+) 0.46 steered 1.05 | 186 ms/move
+cool=3         score 95.0% ±2.0% | per game: tricks 1.75 beauty 5.71 beautiful(5+) 0.61 steered 1.26 | 110 ms/move | change: score +0.7%±1.2% beauty +1.49±1.09, 5+ +0.15±0.12
+cool=4         score 94.3% ±2.1% | per game: tricks 1.74 beauty 5.82 beautiful(5+) 0.67 steered 1.49 | 188 ms/move | change: score +0.0%±1.3% beauty +1.59±1.12, 5+ +0.20±0.14
+
+## Trickster with the final cool search against Master (net_v6)
+trickster: +82 =68 -90 | score 48.3% ± 3.1%
+    trickster per game: 1.42 sacrifices, 0.34 big ones (0.80 and 0.16 before the game is decided), 0.00 unusual moves, score 21 given up | games with a sacrifice 73%, with a big one 30% | 15.4 free moves, depth 12.5
+    master    per game: 1.08 sacrifices, 0.15 big ones (0.60 and 0.05 before the game is decided), 0.00 unusual moves, score 1 given up | games with a sacrifice 64%, with a big one 14% | 15.2 free moves, depth 12.6

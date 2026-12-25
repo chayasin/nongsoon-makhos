@@ -135,8 +135,10 @@ def test_trickster_steers_to_the_better_prospect(monkeypatch):
     state = MakhosState()
     target = moves(to_vector(state.board, P1))[0][2]
     monkeypatch.setattr(new, '_prospect', lambda e, s, out, *_: 0.5 * np.array_equal(out, target))
-    d = new.choose(state, 'trickster', Prospects())
-    assert d.reason == 'steering' and np.array_equal(to_vector(d.state.board, P1), target)
+    monkeypatch.setattr(new.cool, 'expected', lambda e, outs, turns: np.array([3.0 * np.array_equal(out, target) for out in outs]))
+    for style in ('trickster', new.get_style('trickster', cool=0)):  # for beauty, and the older way that Risky uses
+        d = new.choose(state, style, Prospects())
+        assert d.reason == 'steering' and np.array_equal(to_vector(d.state.board, P1), target)
     assert new.choose(state, new.get_style('trickster', steer=0, variety=0), Prospects()).reason == 'strongest'
     assert new.choose(state, 'trickster', Prospects(), nodes=new.STEER_MIN_NODES - 1).reason != 'steering'
     assert new.choose(state, 'master', Prospects()).reason != 'steering'

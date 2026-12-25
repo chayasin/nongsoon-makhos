@@ -16,6 +16,8 @@ Numbers are measured; the commands and conditions are in `docs/lab-notes/`. "Sco
 
 ### More fun
 - **Six play styles:** Master, Trickster, Explorer, Annoying, Risky and Rival (adapts to how well you play), with a separate difficulty setting.
+- **Cool search:** Trickster looks three of its turns ahead for the most *beautiful* trick a person is likely to walk into: 35% more beauty per game against
+  human-like players, no fewer wins, and faster moves.
 - Trickster and Risky look for forced series of sacrifices and start the longest one that wins.
 - **หมากกล:** a page with 32 sacrifice puzzles, with hints and solutions.
 - Openings vary, so a lost game cannot simply be replayed.
