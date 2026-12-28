@@ -1,6 +1,6 @@
 # น้องศูนย์ (Nong Soon): a makhos player who would rather be beautiful than perfect
 
-> One straight line to the goal: that is Master. น้องศูนย์ draws endless wiggly ones, and sometimes loses elegantly. That's the fun.
+> One straight line to the goal: that is nongsoon.master. nongsoon.trickster draws endless wiggly ones, and sometimes loses elegantly. That's the fun.
 
 ![Moving picture without an end: light runs along one straight line from the start to the goal, named nongsoon.master. Around it coloured lines keep setting out and curling, named nongsoon.trickster: most reach the goal, a few end on the way, lost, elegantly.](docs/images/lines.gif)
 
