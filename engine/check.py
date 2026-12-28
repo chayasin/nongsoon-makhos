@@ -10,13 +10,13 @@ import sys
 import tempfile
 from concurrent.futures import ProcessPoolExecutor
 
-import numba as nb
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, '..')]
 from export_net import integers  # noqa: E402
 from makhos.engine import alphabeta as ab, tablebase as tb  # noqa: E402
+import numba as nb  # noqa: E402  after makhos: see makhos/__init__.py
 
 W1, B1, W2, B2, W3, TABLE = (np.ascontiguousarray(p, np.int64) for p in integers())
 _float = ab.evaluate

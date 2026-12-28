@@ -93,8 +93,6 @@ venv/Scripts/python -m makhos.engine.tablebase                        # the endi
 venv/Scripts/python -m uvicorn makhos.web.server:app --port 8000      # then open http://127.0.0.1:8000
 ```
 
-If the very first start stops with `BrokenProcessPool`, start it again: several processes then compile the same code at once, which can crash one of them. It happens only until everything is compiled.
-
 That page has all characters and หมากกล, puzzles of up to 7 sacrifices in a row. It is simpler than the website, and there Master plays with `net_v6`. The newest network, `net_v7`, needs the Rust engine: `RustEngine(net='makhos/engine/weights/net_v7.npz')` in `makhos/engine/rust.py`, or `--net` in a match ([workflow](docs/engineering/workflow.md)).
 
 ### Train him, change him

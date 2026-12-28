@@ -16,6 +16,7 @@ Older notes name files as they were then; the [code map](../engineering/code-map
 | [31](31-our-own-opening-book.md) | Our own opening book | Not known yet. | open: the book grows, its value is not measured; off |
 | [36](36-smarter-search.md) | Smarter searches | Judging first: 51.3% ± 0.9. Best first loses clearly: 46.3% ± 1.4 at the root, trees less. | in use for Master: judge first; best-first search rejected |
 | [56](56-the-same-moves-faster.md) | The same moves, faster | Training games 2.7 times (4.57 instead of 1.67 million positions an hour); Master in the browser 1.10 to 1.12. A cache shared by all engines gains 3% at best: not taken. | in use on the training PC |
+| [59](59-the-crash-on-a-busy-pc.md) | The crash on a busy PC | A mistake in Python before 3.13.4. It asks Windows for the machine type in a side thread and waits one second. On a busy PC that thread comes too late and reads memory that is gone. We no longer let Python ask. | repaired: `makhos/__init__.py` |
 
 ## Network and training
 

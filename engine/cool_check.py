@@ -13,7 +13,6 @@ import tempfile
 import time
 from types import SimpleNamespace
 
-import numba as nb
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -21,6 +20,7 @@ sys.path[:0] = [HERE, os.path.join(HERE, '..')]
 from check import evaluate  # noqa: E402  replaces ab.evaluate by the integer one
 from makhos.engine import alphabeta as ab, tablebase as tb  # noqa: E402
 from makhos.play import cool  # noqa: E402
+import numba as nb  # noqa: E402  after makhos: see makhos/__init__.py
 
 cool.evaluate = evaluate  # before the search is compiled
 ENGINE = SimpleNamespace(weights=np.zeros((2, 2, 32), np.float32), net=ab.empty_net())  # the integer evaluation reads neither

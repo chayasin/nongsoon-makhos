@@ -21,7 +21,6 @@ import tempfile
 import time
 from concurrent.futures import ProcessPoolExecutor
 
-import numba as nb
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -29,6 +28,7 @@ sys.path.insert(0, os.path.join(HERE, '..'))
 from makhos.engine import tablebase as tb  # noqa: E402
 from makhos.play import chains, sacrifice, umbrella  # noqa: E402
 from makhos.play.board import moves  # noqa: E402
+import numba as nb  # noqa: E402  after makhos: see makhos/__init__.py
 
 KINDS = ['exchange', 'sacrifice', 'combination', 'loss']
 FAKE = '--fake-table' in sys.argv
