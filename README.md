@@ -2,6 +2,8 @@
 
 > One straight line to the goal: that is Master. น้องศูนย์ draws endless wiggly ones, and sometimes loses elegantly. That's the fun.
 
+![One straight white line from the start to the goal, named Master. Around it many coloured, curling lines, named น้องศูนย์: most reach the goal, a few end on the way, lost, elegantly.](docs/images/lines.webp)
+
 **Play him: [nongsoon.chayasin.com](https://nongsoon.chayasin.com)** (free, no account, from Thailand). To run him on your own computer: [install](#run-him-yourself).
 
 ## 1. A perfect opponent is boring
@@ -10,20 +12,9 @@ Makhos (หมากฮอส) is Thai checkers: 8 men a side, taking is compuls
 
 So น้องศูนย์ has another goal: **play beautifully, and be beatable.** He is made for people who like makhos, not for tournaments. What he loves is the sacrifice, above all **ทิ้งร่ม**: he lets you capture your way to a king, and then takes that king.
 
-This is from one of his test games. He is `o` (`O` is his king) and moves up the board:
+This is from one of his test games. He has the light pieces and moves up the board:
 
-```
- he to move                four gifts later          one capture
-
-  O   .   .   .             O   .   .   .             .   .   .   .
-.   .   x   x             .   .   x   x             .   .   .   .
-  .   .   x   x             .   .   .   .             .   .   .   O
-x   .   .   .             .   .   .   .             .   .   .   .
-  o   o   .   o             .   .   x   .             .   .   .   .
-.   .   .   .             .   x   .   .             .   .   .   .
-  x   .   o   .             x   .   x   o             x   .   .   o
-.   .   .   o             .   .   .   .             .   .   .   .
-```
+![Three boards. He gives four men, and you have to take every time. Then his king takes five pieces in one move, and he wins.](docs/images/trick.webp)
 
 He gives four men, one after another. Each must be taken. Then his king takes five pieces in one move: `18-15 13x22 32-28 11x18 27-23 18x27 20-16 12x19 1x12`. Whatever you answer on the way, he wins. In a collection of 832,300 games between people nobody had played this idea to its end.
 
