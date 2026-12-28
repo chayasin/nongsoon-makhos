@@ -2,7 +2,7 @@
 
 > One straight line to the goal: that is Master. น้องศูนย์ draws endless wiggly ones, and sometimes loses elegantly. That's the fun.
 
-![Moving picture: one straight white line runs from the start to the goal, named Master. Around it many coloured, curling lines, named น้องศูนย์: most reach the goal, a few end on the way, lost, elegantly.](docs/images/lines.gif)
+![Moving picture without an end: light runs along one straight line from the start to the goal, named Master. Around it coloured lines keep setting out and curling, named น้องศูนย์: most reach the goal, a few end on the way, lost, elegantly.](docs/images/lines.gif)
 
 **Play him: [nongsoon.chayasin.com](https://nongsoon.chayasin.com)** (free, no account, from Thailand). To run him on your own computer: [install](#run-him-yourself).
 
