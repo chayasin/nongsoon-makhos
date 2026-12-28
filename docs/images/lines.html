@@ -41,8 +41,8 @@ function draw(t){C.setTransform(1,0,0,1,0,0);C.drawImage(still,0,0);C.setTransfo
   const v=wrap(t-j*P/8-1.4)/.7;if(v<1)come+=(1-v)*.6}
  const G=Math.min(1,come*.55);for(const[r,a]of[[112,.08],[94,.12],[78,.2]]){C.globalAlpha=a*(1+G*.8);C.fillStyle='#ffd66a';C.beginPath();C.arc(...Z,r+G*8,0,7);C.fill()}C.globalAlpha=1
  const ivory=['#fffdf6','#f0dfba','#cda566','#8a6330'];piece(A,46,ivory);piece(Z,58,ivory,1);label('start',A[0],A[1]+92,32,'#f3e3bd');label('the goal',Z[0],Z[1]+108,32,'#f3e3bd')
- C.fillStyle='#fffbe9';C.beginPath();C.roundRect(712,259,176,62,31);C.fill();C.font='40px Itim';C.textAlign='center';C.fillStyle='#3b2600';C.fillText('Master',800,304)
- label('น้องศูนย์',800,76,58,'#ffc531');for(const[x,y,a,k]of words){C.globalAlpha=a;label('lost, elegantly',x+26,y+9,30,k,'left');C.globalAlpha=1}
+ for(const[name,y]of[['nongsoon.master',A[1]],['nongsoon.trickster',50]]){C.font='34px Itim';C.textAlign='center';const w=C.measureText(name).width+52;C.fillStyle='#fffbe9';C.beginPath();C.roundRect(800-w/2,y-28,w,56,28);C.fill();C.fillStyle='#3b2600';C.fillText(name,800,y+11)}
+ for(const[x,y,a,k]of words){C.globalAlpha=a;label('lost, elegantly',x+26,y+9,30,k,'left');C.globalAlpha=1}
  C.setTransform(1,0,0,1,0,0)}
 const times=[];for(let i=0;i<P*20;i++)times.push([i/20,50])
 await make(C,c.width,c.height,times,draw,[1,4,7,10],9)
