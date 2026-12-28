@@ -1,7 +1,8 @@
 <!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:Itim;src:local(Itim);unicode-range:U+0E01-0E3A,U+0E3F-0E5B}@font-face{font-family:Itim;src:local(Itim);unicode-range:U+0020-007E}
-body{margin:0;background:transparent}svg{display:block}text{font-family:Itim}</style><div id="d"></div><script>
-// The trick of the README: three boards. Squares 1 to 32 from the top left, dark squares only.
+body{margin:0;background:transparent}svg{display:block}text{font-family:Itim}</style><canvas id="c"></canvas><script type="module">
+// The trick of the README, moving: four gifts, then five pieces in one move.
+import {make} from './gif.js'
 const S=62, B=S*8, xy=n=>{const r=(n-1>>2),c=(n-1&3)*2+(r%2?0:1);return[c*S+S/2,r*S+S/2]}
 const disc=(n,who,o={})=>{const[x,y]=xy(n),R=S*.39,a=who=='he'?['#fffaf0','#efdcb4','#b98f4e','#8a6330']:['#ef6a55','#b8261f','#7c1210','#4c0908']
  return `<g opacity="${o.fade||1}">${o.glow?`<circle cx="${x}" cy="${y}" r="${R*1.55}" fill="url(#halo)"/>`:''}
@@ -15,20 +16,9 @@ const board=(X,title,sub,inside)=>{let q='';for(let r=0;r<8;r++)for(let c=0;c<8;
  return `<g transform="translate(${X} 128)"><rect x="-20" y="-14" width="${B+40}" height="${B+40}" rx="16" fill="#000" opacity=".5" filter="url(#deep)"/>
  <rect x="-20" y="-20" width="${B+40}" height="${B+40}" rx="16" fill="url(#frame)"/><rect x="-20" y="-20" width="${B+40}" height="${B+40}" rx="16" filter="url(#wood)" opacity=".55"/><rect x="-19" y="-19" width="${B+38}" height="${B+38}" rx="15" fill="none" stroke="#e6b777" stroke-opacity=".45" stroke-width="1.5"/>
  <rect x="-3" y="-3" width="${B+6}" height="${B+6}" fill="#1a0f06"/>${q}<rect width="${B}" height="${B}" filter="url(#grain)" opacity=".16"/><rect width="${B}" height="${B}" fill="url(#light1)"/>
- ${inside}<text x="${B/2}" y="-66" text-anchor="middle" font-size="36" fill="#fff4dc">${title}</text><text x="${B/2}" y="-34" text-anchor="middle" font-size="21" fill="#d8c39a">${sub}</text></g>`}
-const his=(l,o)=>l.map(n=>disc(n,'he',o)).join(''),yours=(l,o)=>l.map(n=>disc(n,'you',o)).join('')
-const pts=[1,24,31,17,3,12].map(xy), path=pts.map((p,i)=>(i?'L':'M')+p).join(' ')
-const taken=[19,28,22,7,8]
-const one=his([32])+his([1],{king:1})+yours([7,8,11,12,13,25])+[17,18,27,20].map((n,i)=>disc(n,'he',{glow:1,no:i+1})).join('')
-const two=yours([25,19,27,22,7,8].filter(n=>n!=27&&n!=19&&n!=22&&n!=7&&n!=8))+his([28])
-const mid=yours([7,8,19,22,25,27])+his([28])
- +`<path d="${path}" fill="none" stroke="#3a2200" stroke-width="11" opacity=".45" stroke-linejoin="round" stroke-linecap="round"/><path d="${path}" fill="none" stroke="url(#gold2)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>`
- +his([1],{king:1,glow:1})
- +[19,27,22,7,8].map((n,i)=>{const[x,y]=xy(n);return`<circle cx="${x}" cy="${y}" r="14" fill="#ffc531" stroke="#5b3b05" stroke-width="1.5"/><text x="${x}" y="${y+7}" font-size="20" text-anchor="middle" fill="#3b2600">${i+1}</text>`}).join('')
-const end=yours([25])+his([28])+[19,27,22,7,8].map(n=>{const[x,y]=xy(n);return`<circle cx="${x}" cy="${y}" r="${S*.36}" fill="none" stroke="#fff2cf" stroke-width="2" stroke-dasharray="4 6" opacity=".55"/>`}).join('')+disc(12,'he',{king:1,glow:1})
-const G=66,W=B*3+G*2+100,H=B+190
-d.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>
-<radialGradient id="he" cx=".38" cy=".3"><stop offset="0" stop-color="#fffdf6"/><stop offset=".6" stop-color="#f2e2c0"/><stop offset="1" stop-color="#cfa869"/></radialGradient>
+ ${inside}</g>`}
+
+const W=980,H=600,OX=50,OY=44,defs=`<radialGradient id="he" cx=".38" cy=".3"><stop offset="0" stop-color="#fffdf6"/><stop offset=".6" stop-color="#f2e2c0"/><stop offset="1" stop-color="#cfa869"/></radialGradient>
 <radialGradient id="you" cx=".38" cy=".3"><stop offset="0" stop-color="#f27a62"/><stop offset=".55" stop-color="#c02a22"/><stop offset="1" stop-color="#7d1311"/></radialGradient>
 <radialGradient id="halo"><stop offset=".45" stop-color="#ffd35a" stop-opacity=".95"/><stop offset="1" stop-color="#ffc531" stop-opacity="0"/></radialGradient>
 <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe89a"/><stop offset="1" stop-color="#e09a12"/></linearGradient>
@@ -40,7 +30,34 @@ d.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
 <marker id="tip" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb520"/></marker>
 <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.4"/></filter><filter id="soft2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter><filter id="deep" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter>
 <filter id="wood"><feTurbulence type="fractalNoise" baseFrequency=".006 .13" numOctaves="4" seed="4"/><feColorMatrix values="0 0 0 0 .16  0 0 0 0 .07  0 0 0 0 .02  1.7 0 0 0 -.6"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".012 .35" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .06  0 0 0 0 .02  1.6 0 0 0 -.45"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs>
-<rect width="${W}" height="${H}" rx="26" fill="url(#room)"/>
-${board(50,'He gives four men','Every time, you have to take',one)}${board(50+B+G,'Now his king is free','Five pieces in one move',mid)}${board(50+2*(B+G),'And that is that','He wins',end)}</svg>`
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".012 .35" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .06  0 0 0 0 .02  1.6 0 0 0 -.45"/><feComposite in2="SourceGraphic" operator="in"/></filter>`
+const pic=async(inner,w,h,vb)=>{const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${vb}"><defs>${defs}</defs>${inner}</svg>`);await i.decode();return i}
+const back=await pic(`<rect width="${W}" height="${H}" rx="22" fill="url(#room)"/><g transform="translate(0 ${OY-128+8})">${board(OX,'','','')}</g>`,W,H,`0 0 ${W} ${H}`)
+const[qx,qy]=xy(1),sp=(who,o)=>pic(disc(1,who,o),S*2,S*2,`${qx-S} ${qy-S} ${S*2} ${S*2}`)
+const he=await sp('he',{}),glow=await sp('he',{glow:1}),king=await sp('he',{king:1}),kglow=await sp('he',{king:1,glow:1}),you=await sp('you',{})
+await document.fonts.load('40px Itim','aก');await document.fonts.ready
+c.width=W;c.height=H;const C=c.getContext('2d',{willReadFrequently:true}),ez=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)}
+const at=n=>{const[x,y]=xy(n);return[x+OX,y+OY+8]},mix=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u]
+const put=(i,[x,y],k=1)=>C.drawImage(i,x-S*k,y-S*k,S*2*k,S*2*k)
+// every step: start, length, who moves from where to where, over which piece
+const steps=[];let T=1.3;for(const[a,b,f,o,to]of[[18,15,13,17,22],[32,28,11,15,18],[27,23,18,23,27],[20,16,12,16,19]]){steps.push({s:T,d:.5,f:a,to:b});T+=.85;steps.push({s:T,d:.55,f,to,over:o});T+=1.05}
+const kingAt=T+=.5;[[1,24,19],[24,31,27],[31,17,22],[17,3,7],[3,12,8]].forEach(([f,to,over])=>{steps.push({s:T,d:.5,f,to,over,k:1});T+=.56});const END=T
+const slotG=i=>[668+i*66,250],slotT=i=>[668+i*60,402]
+function draw(t){C.drawImage(back,0,0);const men={};for(const n of[17,18,20,27,32])men[n]='he';men[1]='king';for(const n of[7,8,11,12,13,25])men[n]='you'
+ let given=0,taken=0,moving=null,fly=[],trail=[at(1)]
+ for(const p of steps){if(t<p.s)break;const u=(t-p.s)/p.d,who=men[p.f];
+  if(p.over){const v=(t-p.s-p.d*.5)/.5,target=p.k?slotT(taken):slotG(given);if(v>0){delete men[p.over];fly.push([p.k?you:he,at(p.over),target,v]);p.k?taken++:given++}}
+  if(u>=1){delete men[p.f];men[p.to]=who;if(p.k)trail.push(at(p.to))}else{delete men[p.f];moving=[who,mix(at(p.f),at(p.to),ez(u)),Math.sin(Math.PI*Math.min(1,u)),p];if(p.k)trail.push(moving[1])}}
+ if(t>=kingAt){C.lineJoin=C.lineCap='round';for(const[w,s,a]of[[10,'#3a2200',.4],[5.5,'#ffcf4d',1]]){C.globalAlpha=a;C.strokeStyle=s;C.lineWidth=w;C.beginPath();trail.forEach((p,i)=>i?C.lineTo(...p):C.moveTo(...p));C.stroke()}C.globalAlpha=1}
+ for(const n in men)put(men[n]=='you'?you:men[n]=='king'?(t>=kingAt-.5?kglow:king):he,at(+n))
+ for(let i=0;i<4;i++){ring(slotG(i))}for(let i=0;i<5;i++)ring(slotT(i))
+ for(const[i,a,b,v]of fly){const u=ez(v),p=mix(a,b,u);put(i,[p[0],p[1]-Math.sin(Math.PI*u)*40],1-.12*u)}
+ if(moving){const[w,[x,y],h]=moving;put(w=='you'?you:w=='king'?kglow:glow,[x,y-h*9],1+h*.1)}
+ const text=(s,y,z,col)=>{C.font=z+'px Itim';C.fillStyle=col;C.textAlign='left';C.fillText(s,640,y)}
+ const g=steps.filter((p,i)=>i<8&&i%2==0&&t>=p.s).length
+ const[a,b]=t<1.3?['Looks quiet?','The light side moves up']:t<kingAt-.5?['Gift '+g,'You have to take it']:t<END?['Now the king','Everything stands just right']:['Five in one move','He wins']
+ text(a,104,46,t>=END?'#ffc531':'#fff4dc');text(b,146,25,'#d8c39a');text('He gives',206,24,'#f0dfba');text('He takes',358,24,'#f39a86')}
+function ring([x,y]){C.strokeStyle='#ffffff30';C.lineWidth=2;C.setLineDash([4,6]);C.beginPath();C.arc(x,y,21,0,7);C.stroke();C.setLineDash([])}
+const times=[];for(let t=0;t<END+.7;t+=.05)times.push([t,50]);times.push([END+.75,3300])
+window.draw=draw;await make(C,W,H,times,draw,[0,3,6,kingAt,END-.8,END+1])
 </script>

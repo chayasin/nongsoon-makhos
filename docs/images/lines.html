@@ -1,40 +1,40 @@
 <!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:Itim;src:local(Itim);unicode-range:U+0E01-0E3A,U+0E3F-0E5B}@font-face{font-family:Itim;src:local(Itim);unicode-range:U+0020-007E}
-body{margin:0;background:transparent}canvas{display:block}</style><canvas id="c" width="3200" height="1240"></canvas><script>
-// One straight line to the goal, and endless wiggly ones. Same picture every time: the random numbers start from SEED.
-const SEED=21, C=c.getContext('2d'); C.scale(2,2); const W=1600,H=620, A=[210,310], Z=[1390,310]
+body{margin:0;background:transparent}canvas{display:block}</style><canvas id="c"></canvas><script type="module">
+// The two ways to the goal, moving: Master goes straight, the others wander, and some get lost.
+import {make} from './gif.js'
+const SEED=21,K=.7,W=1600,H=560,A=[210,290],Z=[1390,290];c.width=W*K;c.height=H*K;const C=c.getContext('2d',{willReadFrequently:true})
 let s=SEED; const rnd=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
-document.fonts.load('40px Itim','aก').then(()=>document.fonts.ready).then(()=>{
-C.beginPath();C.roundRect(0,0,W,H,26);C.clip()
-let g=C.createRadialGradient(W/2,H/2,40,W/2,H/2,900);g.addColorStop(0,'#24433b');g.addColorStop(1,'#0c1513');C.fillStyle=g;C.fillRect(0,0,W,H)
-for(let r=-1;r<9;r++)for(let k=0;k<21;k++)if((r+k)%2){C.fillStyle='#ffffff06';C.fillRect(k*80,r*80-10,80,80)}
+await document.fonts.load('40px Itim','aก');await document.fonts.ready
 const colours=['#ff8a5c','#ff6f91','#ffc15e','#7fd8be','#8fb8ff','#c79bff','#f7e08a','#5fd0e6']
-// a line: straight progress plus waves of its own, sometimes with a loop; end < 1 means it gets lost
 const ease=u=>{u=Math.max(0,Math.min(1,u));return u*u*u*(u*(6*u-15)+10)}
 function line(end,wild,to){const w=[...Array(5)].map((_,i)=>[(rnd()-.5)*wild/(i*.55+1),1+i*1.15+rnd()*1.3,rnd()*6.28]),m=.2+rnd()*.5,r=rnd()<.55?(24+rnd()*40)*(rnd()<.5?-1:1):0,b=.13+rnd()*.05,p=[]
  for(let i=0;i<=1400;i++){const t=i/1400*end,e=Math.sin(Math.PI*Math.min(1,t))**.8;let y=0;
   for(const[a,f,h]of w)y+=a*e*Math.sin(f*Math.PI*t+h);
   p.push([A[0]+(Z[0]-A[0])*t,y])}
  if(to!=null){const last=p[1400][1];p.forEach((q,i)=>q[1]+=(to-A[1]-last)*ease((i/1400-.3)/.7))}
- return p.map(([x,y],i)=>{const q=2*Math.PI*ease((i/1400-m)/b);return[x+Math.sin(q)*Math.abs(r)*1.15,A[1]+262*Math.tanh((y+(1-Math.cos(q))*r)/262)]})}
-function draw(p,col,w,al){C.lineCap=C.lineJoin='round';const path=()=>{C.beginPath();p.forEach(([x,y],i)=>i?C.lineTo(x,y):C.moveTo(x,y))}
- C.globalAlpha=al*.33;C.strokeStyle=col;C.lineWidth=w*4;C.filter='blur(7px)';path();C.stroke();C.filter='none';C.globalAlpha=al;C.lineWidth=w;path();C.stroke();C.globalAlpha=1}
-for(let i=0;i<34;i++)draw(line(1,300+rnd()*420),colours[i%8],1.3,.2)
-const ends=[]
-for(let i=0;i<9;i++)draw(line(1,300+rnd()*330),colours[i%8],3,.85)
-for(const[e,to]of[[.36,520],[.5,130],[.6,515],[.74,92],[.83,478]]){const k=colours[ends.length*3%8],p=line(e,300+rnd()*160,to);draw(p,k,3,.9);ends.push([p[1400],k])}
-for(const[[x,y],k]of ends){C.fillStyle=k;C.globalAlpha=.3;C.beginPath();C.arc(x,y,15,0,7);C.fill();C.globalAlpha=1;C.beginPath();C.arc(x,y,6.5,0,7);C.fill()}
-// Master
-C.shadowColor='#ffe9a8';C.shadowBlur=26;C.strokeStyle='#fffbe9';C.lineWidth=7;C.lineCap='round';C.beginPath();C.moveTo(...A);C.lineTo(Z[0]-20,Z[1]);C.stroke();C.stroke();C.shadowBlur=0
+ return p.map(([x,y],i)=>{const q=2*Math.PI*ease((i/1400-m)/b);return[x+Math.sin(q)*Math.abs(r)*1.15,A[1]+238*Math.tanh((y+(1-Math.cos(q))*r)/238)]})}
 function piece([x,y],R,cols,king){C.save();C.shadowColor='#000b';C.shadowBlur=22;C.shadowOffsetY=12;C.fillStyle=cols[3];C.beginPath();C.arc(x,y+7,R,0,7);C.fill();C.restore()
  let q=C.createRadialGradient(x-R*.3,y-R*.4,R*.1,x,y,R*1.05);q.addColorStop(0,cols[0]);q.addColorStop(.6,cols[1]);q.addColorStop(1,cols[2]);C.fillStyle=q;C.beginPath();C.arc(x,y,R,0,7);C.fill()
  C.strokeStyle=cols[3];C.globalAlpha=.55;C.lineWidth=3;C.beginPath();C.arc(x,y,R*.74,0,7);C.stroke();C.globalAlpha=1
  if(king){C.save();C.translate(x,y);C.scale(R/25,R/25);C.beginPath();[[-13,10],[-14,-7],[-7,1],[0,-12],[7,1],[14,-7],[13,10]].forEach((p,i)=>i?C.lineTo(...p):C.moveTo(...p));C.closePath();let v=C.createLinearGradient(0,-12,0,10);v.addColorStop(0,'#ffe48a');v.addColorStop(1,'#d98d0b');C.fillStyle=v;C.fill();C.strokeStyle='#744a05';C.lineWidth=1.3;C.lineJoin='round';C.stroke();C.restore()}}
-let h=C.createRadialGradient(...Z,20,...Z,150);h.addColorStop(0,'#ffd66acc');h.addColorStop(1,'#ffc53100');C.fillStyle=h;C.fillRect(Z[0]-150,Z[1]-150,300,300)
-const ivory=['#fffdf6','#f0dfba','#cda566','#8a6330'];piece(A,46,ivory);piece(Z,58,ivory,1)
 const label=(t,x,y,z,col,al='center')=>{C.font=z+'px Itim';C.textAlign=al;C.lineJoin='round';C.strokeStyle='#0d1715';C.lineWidth=9;C.strokeText(t,x,y);C.fillStyle=col;C.fillText(t,x,y)}
-label('the goal',Z[0],Z[1]+104,30,'#f3e3bd');label('start',A[0],A[1]+90,30,'#f3e3bd')
-C.fillStyle='#fffbe9';C.shadowColor='#0009';C.shadowBlur=16;C.beginPath();C.roundRect(716,280,168,60,30);C.fill();C.shadowBlur=0;C.font='38px Itim';C.textAlign='center';C.fillStyle='#3b2600';C.fillText('Master',800,323)
-label('น้องศูนย์',800,82,58,'#ffc531');label('lost, elegantly',ends[2][0][0]+26,ends[2][0][1]+9,27,ends[2][1],'left')
-document.title='done'})
+
+const all=[];for(let i=0;i<34;i++)all.push({p:line(1,300+rnd()*420),k:colours[i%8],w:1.5,a:.2})
+for(let i=0;i<9;i++)all.push({p:line(1,300+rnd()*330),k:colours[i%8],w:3.6,a:.88});let n=0
+for(const[e,to]of[[.36,490],[.5,120],[.6,482],[.74,90],[.83,450]])all.push({p:line(e,300+rnd()*160,to),k:colours[n++*3%8],w:3.6,a:.92,lost:1})
+for(const l of all){l.s=.5+rnd()*.5;l.d=(l.lost?2.4:3.1)+rnd()*1.5}
+const last=Math.max(...all.map(l=>l.s+l.d)),io=u=>{u=Math.max(0,Math.min(1,u));return u<.5?2*u*u:1-2*(1-u)**2}
+function draw(t){C.setTransform(K,0,0,K,0,0);C.fillStyle='#17302a';C.beginPath();C.roundRect(0,0,W,H,26);C.fill();C.fillStyle='#1c3831';for(let r=0;r<7;r++)for(let k=0;k<20;k++)if((r+k)%2&&!((r==0||r==6)&&(k==0||k==19)))C.fillRect(k*80,r*80,80,80)
+ C.lineCap=C.lineJoin='round'
+ for(const l of all){const u=io((t-l.s)/l.d);if(!u)continue;const m=Math.ceil(u*1400);C.beginPath();for(let i=0;i<=m;i+=i+4>m&&i<m?m-i:4)i?C.lineTo(...l.p[i]):C.moveTo(...l.p[i]);C.strokeStyle=l.k;if(l.w>2){C.globalAlpha=.16;C.lineWidth=l.w*3.6;C.stroke()}C.globalAlpha=l.a;C.lineWidth=l.w;C.stroke();C.globalAlpha=1
+  if(l.w>2&&(u<1||l.lost)){const[x,y]=l.p[m];C.fillStyle=l.k;if(u==1){const g=Math.min(1,(t-l.s-l.d)/.35);C.globalAlpha=.3;C.beginPath();C.arc(x,y,7+10*g,0,7);C.fill();C.globalAlpha=1}C.beginPath();C.arc(x,y,7,0,7);C.fill()}}
+ const m=io((t-.3)/.9);if(m){const x=A[0]+(Z[0]-A[0])*m;C.strokeStyle='#fffbe9';for(const[w,a]of[[22,.14],[14,.2],[7.5,1]]){C.globalAlpha=a;C.lineWidth=w;C.beginPath();C.moveTo(...A);C.lineTo(x,A[1]);C.stroke()}C.globalAlpha=1}
+ const g=Math.max(0,Math.min(1,(t-1.1)/.3));if(g)for(const[r,a]of[[112,.1],[94,.14],[78,.22]]){C.globalAlpha=a*g;C.fillStyle='#ffd66a';C.beginPath();C.arc(...Z,r,0,7);C.fill();C.globalAlpha=1}
+ const ivory=['#fffdf6','#f0dfba','#cda566','#8a6330'];piece(A,46,ivory);piece(Z,58,ivory,1);label('start',A[0],A[1]+92,32,'#f3e3bd');label('the goal',Z[0],Z[1]+108,32,'#f3e3bd')
+ if(m>=.62){C.fillStyle='#fffbe9';C.beginPath();C.roundRect(712,259,176,62,31);C.fill();C.font='40px Itim';C.textAlign='center';C.fillStyle='#3b2600';C.fillText('Master',800,304)}
+ if(t>1.6)label('น้องศูนย์',800,76,58,'#ffc531');const q=all.filter(l=>l.lost)[2];if(t>q.s+q.d+.2){const[x,y]=q.p[1400];label('lost, elegantly',x+26,y+9,30,q.k,'left')}
+ C.setTransform(1,0,0,1,0,0)}
+const times=[];for(let t=0;t<last+.6;t+=.06)times.push([t,60]);times.push([last+.7,3500])
+window.draw=draw;await make(C,c.width,c.height,times,draw,[.6,1.5,2.5,3.5,last+1])
 </script>
