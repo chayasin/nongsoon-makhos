@@ -1,0 +1,2 @@
+sound sacrifices found (ทิ้งร่ม, shot, big): [576, 2634, 467]
+49,696 different boards 2 to 6 half-moves earlier; by kind [12788, 31036, 5872]

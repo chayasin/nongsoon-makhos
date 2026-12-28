@@ -1,0 +1,2 @@
+player   300 nodes vs explorer : 47 games | player wins 4%, draws 2% (score 5% +/- 6%) | game still open in 34% of moves | 1.4 sacrifices
+player  3000 nodes vs explorer : 43 games | player wins 7%, draws 28% (score 21% +/- 9%) | game still open in 46% of moves | 1.9 sacrifices

@@ -1,0 +1,25 @@
+[package]
+name = "makhos-engine"
+version = "0.1.0"
+edition = "2021"
+
+# No dependencies, on purpose: nothing here can be poisoned by somebody else's package.
+[lib]
+crate-type = ["cdylib"]
+
+# The same engine as a program (src/native.rs):
+# cargo build --release --features native --bin makhos --target-dir target/native
+[features]
+native = []
+
+[[bin]]
+name = "makhos"
+path = "src/lib.rs"
+required-features = ["native"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,12 @@
+## 192 wide against net_v4
+equal nodes: new network 10000 nodes, opponent 10000: +638 =537 -433 | score 56.4% ± 1.7%
+equal time: new network 9283 nodes, opponent 10000: +634 =511 -463 | score 55.3% ± 1.7%
+speed: opponent 659,939 nodes/s, new network 612,655 nodes/s
+## 192 wide against 128 wide
+equal nodes: new network 10000 nodes, opponent 10000: +590 =492 -526 | score 52.0% ± 1.7%
+equal time: new network 9303 nodes, opponent 10000: +572 =504 -532 | score 51.2% ± 1.7%
+speed: opponent 653,220 nodes/s, new network 607,693 nodes/s
+## 128 wide against net_v4
+equal nodes: new network 10000 nodes, opponent 10000: +605 =509 -494 | score 53.5% ± 1.8%
+equal time: new network 10090 nodes, opponent 10000: +616 =471 -521 | score 53.0% ± 1.7%
+speed: opponent 657,859 nodes/s, new network 663,809 nodes/s

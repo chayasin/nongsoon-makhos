@@ -1,0 +1,9 @@
+443,059 to choose, 441,234 to judge
+old teacher                              outcome loss 0.3848 error 0.1041 target loss 0.3387
+new teacher                              outcome loss 0.3832 error 0.0980 target loss 0.3357
+half and half                            outcome loss 0.3805 error 0.0963 target loss 0.3344
+best fixed mix, 65% new                  outcome loss 0.3805 error 0.0958 target loss 0.3341
+by pieces {'0-6': 0.7, '7-8': 0.65, '9-10': 0.65, '11-12': 0.65, '13-16': 0.65} outcome loss 0.3805 error 0.0958 target loss 0.3341
+disagreement in winning chance: median 0.013, top 5% 0.132, top 1% 0.239
+208,222 different positions saved to search deeper; pieces: [    0     0     0     0     0     0 28257 25445 35022 25111 30717 18083
+ 20278  9218  9799  3304  2988]

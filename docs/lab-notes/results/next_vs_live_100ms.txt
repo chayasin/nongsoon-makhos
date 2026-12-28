@@ -1,0 +1,2 @@
+engine.alphabeta_next vs engine.alphabeta at 100 ms: +186 =124 -98 | score 60.8% ± 3.5%
+nodes per move [38086 37608] | mean depth [10.5  7.7]

@@ -1,0 +1,6 @@
+# ripgrep (and tools built on it) skips these: large raw results and old documents. To search them, name them: rg -uu X docs/archive
+docs/archive/
+docs/lab-notes/results/
+models/
+tests/*.json
+makhos/web/static/puzzles.json

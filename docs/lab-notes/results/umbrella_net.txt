@@ -1,0 +1,4 @@
+23444 games, 841764 positions; side to move recovered correctly in 99.97% of decided games
+share with a chance soon (mover, other): [0.0474 0.0442]
+mover: held-out AUC 0.793 (piece count alone 0.665); average 4.54%, in the top tenth 17.77%
+other: held-out AUC 0.788 (piece count alone 0.657); average 4.35%, in the top tenth 17.14%

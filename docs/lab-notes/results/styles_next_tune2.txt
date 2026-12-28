@@ -1,0 +1,16 @@
+trickster, 60 pairs, 10000 nodes, Master 1000, seed 5, real starts, changes to new: {} {}
+old: +83 =20 -17 | score 77.5% +/- 6.8% | before the result is proven, per game: 1.32 sacrifices, 0.36 +/- 0.10 big ones (win chance 10-90%: 0.15), games with a big one 32% | steering moves 0.00 | score given up 37
+    style  time per free move: CPU mean 0.049 s, 95% 0.094, most 0.125 | wall mean 0.050, 95% 0.093, most 0.144
+    Master time per free move: CPU mean 0.009 s, 95% 0.016, most 0.047 | wall mean 0.009, 95% 0.018, most 0.055
+new: +84 =26 -10 | score 80.8% +/- 6.1% | before the result is proven, per game: 1.22 sacrifices, 0.38 +/- 0.10 big ones (win chance 10-90%: 0.12), games with a big one 33% | steering moves 0.30 | score given up 48
+    style  time per free move: CPU mean 0.066 s, 95% 0.141, most 0.312 | wall mean 0.068, 95% 0.135, most 0.330
+    Master time per free move: CPU mean 0.008 s, 95% 0.016, most 0.047 | wall mean 0.009, 95% 0.017, most 0.059
+trickster, 60 pairs, 10000 nodes, Master 1000, seed 5, real starts, changes to new: {'steer': 0.1, 'steer_margin': 15} {'STEER_MOVES': 8, 'STEER_GAIN': 0.05}
+new: +86 =24 -10 | score 81.7% +/- 5.7% | before the result is proven, per game: 1.25 sacrifices, 0.39 +/- 0.10 big ones (win chance 10-90%: 0.12), games with a big one 35% | steering moves 0.53 | score given up 56
+    style  time per free move: CPU mean 0.081 s, 95% 0.188, most 0.453 | wall mean 0.084, 95% 0.185, most 0.524
+    Master time per free move: CPU mean 0.009 s, 95% 0.016, most 0.062 | wall mean 0.009, 95% 0.019, most 0.060
+trickster, 60 pairs, 10000 nodes, Master 1000, seed 5, real starts, changes to new: {'steer': 0.1, 'steer_margin': 15, 'level_drop': 0.12, 'max_drop': 0.4} {'STEER_MOVES': 8, 'STEER_GAIN': 0.05, 'REPLY_SCALE': 50}
+new: +85 =25 -10 | score 81.2% +/- 5.3% | before the result is proven, per game: 1.33 sacrifices, 0.42 +/- 0.12 big ones (win chance 10-90%: 0.13), games with a big one 35% | steering moves 0.61 | score given up 52
+    style  time per free move: CPU mean 0.078 s, 95% 0.172, most 0.422 | wall mean 0.080, 95% 0.176, most 0.446
+    Master time per free move: CPU mean 0.009 s, 95% 0.016, most 0.047 | wall mean 0.009, 95% 0.017, most 0.052
+finished

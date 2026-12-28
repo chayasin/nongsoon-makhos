@@ -1,0 +1,6 @@
+trickster: +26 =21 -33 | score 45.6% ± 5.8%
+    trickster per game: 1.27 sacrifices, 0.29 big ones (0.65 and 0.12 before the game is decided), 0.00 unusual moves, score 28 given up | games with a sacrifice 72%, with a big one 28% | 14.4 free moves, depth 12.0
+    master    per game: 1.02 sacrifices, 0.17 big ones (0.45 and 0.04 before the game is decided), 0.00 unusual moves, score 1 given up | games with a sacrifice 60%, with a big one 18% | 14.1 free moves, depth 11.9
+risky: +16 =26 -38 | score 36.2% ± 6.1%
+    risky     per game: 1.41 sacrifices, 0.40 big ones (0.91 and 0.26 before the game is decided), 3.59 unusual moves, score 46 given up | games with a sacrifice 74%, with a big one 32% | 16.6 free moves, depth 12.6
+    master    per game: 0.94 sacrifices, 0.15 big ones (0.50 and 0.05 before the game is decided), 0.00 unusual moves, score 1 given up | games with a sacrifice 61%, with a big one 15% | 16.4 free moves, depth 12.4

@@ -1,0 +1,89 @@
+821 openings, both colours; margins are 95%, and the openings are the independent units
+
+trickster
+    score                                   0.774 +/- 0.019
+    they win                                0.088 +/- 0.015
+    draws                                   0.275 +/- 0.024
+    tricks                                  0.252 +/- 0.026
+      real                                  0.147 +/- 0.020
+      deep trap                             0.009 +/- 0.004
+      plain gift                            0.069 +/- 0.013
+      bluff                                 0.028 +/- 0.008
+      rom                                   0.021 +/- 0.007
+      shot                                  0.191 +/- 0.022
+      sen                                   0.040 +/- 0.009
+      ร่ม that is no plain gift             0.013 +/- 0.006
+    สวยจัด there                            0.107 +/- 0.019
+    สวยจัด played                           0.080 +/- 0.016
+    สวยจัด judged, no bluff                 0.015 +/- 0.006
+    worth, without bluffs                   0.803 +/- 0.115
+    worth of real and deep                  0.635 +/- 0.109
+    spectacle (the old beauty)              0.921 +/- 0.120
+    close, share of their turns             0.668 +/- 0.011
+    changes of lead                         0.164 +/- 0.022
+    their mistakes, share of answers        0.108 +/- 0.005
+    their big mistakes, share               0.032 +/- 0.002
+    winning chance lost an answer           0.019 +/- 0.001
+    while open: their mistakes, share       0.144 +/- 0.007
+    while open: big mistakes, share         0.045 +/- 0.003
+    while open: chance lost an answer       0.026 +/- 0.001
+    while open: only one held, share        0.249 +/- 0.007
+    only one answer held, share             0.235 +/- 0.007
+    our turns before it is decided         14.403 +/- 0.304
+      with a beautiful trick there          0.230 +/- 0.029
+      and it is sound                       0.155 +/- 0.025
+      and he plays it                       0.128 +/- 0.023
+      sound but passed up                   0.027 +/- 0.008
+    the same when already won, sound        0.336 +/- 0.040
+      and he plays it when won              0.313 +/- 0.039
+    moves for a group                       0.000 +/- 0.000
+    masterpieces                            0.000 +/- 0.000
+    steered                                 1.685 +/- 0.067
+    moves for a structure                   0.000 +/- 0.000
+    price: chance given up a game           0.053 +/- 0.003
+    ms a move                              85.405 +/- 4.997
+
+trickster:groups=8
+    score                                   0.769 +/- 0.019   change -0.005 +/- 0.006
+    they win                                0.090 +/- 0.015   change +0.002 +/- 0.007
+    draws                                   0.281 +/- 0.024   change +0.006 +/- 0.010
+    tricks                                  0.248 +/- 0.026   change -0.004 +/- 0.011
+      real                                  0.147 +/- 0.021   change +0.001 +/- 0.009
+      deep trap                             0.009 +/- 0.005   change +0.001 +/- 0.003
+      plain gift                            0.065 +/- 0.013   change -0.004 +/- 0.006
+      bluff                                 0.027 +/- 0.008   change -0.001 +/- 0.003
+      rom                                   0.021 +/- 0.007   change +0.000 +/- 0.003
+      shot                                  0.188 +/- 0.022   change -0.003 +/- 0.010
+      sen                                   0.039 +/- 0.009   change -0.001 +/- 0.004
+      ร่ม that is no plain gift             0.013 +/- 0.005   change -0.001 +/- 0.003
+    สวยจัด there                            0.109 +/- 0.019   change +0.002 +/- 0.008
+    สวยจัด played                           0.078 +/- 0.015   change -0.002 +/- 0.007
+    สวยจัด judged, no bluff                 0.013 +/- 0.006   change -0.002 +/- 0.003
+    worth, without bluffs                   0.773 +/- 0.112   change -0.030 +/- 0.050
+    worth of real and deep                  0.629 +/- 0.108   change -0.006 +/- 0.050
+    spectacle (the old beauty)              0.878 +/- 0.116   change -0.044 +/- 0.049
+    close, share of their turns             0.671 +/- 0.011   change +0.003 +/- 0.005
+    changes of lead                         0.170 +/- 0.022   change +0.006 +/- 0.010
+    their mistakes, share of answers        0.108 +/- 0.005   change +0.000 +/- 0.001
+    their big mistakes, share               0.032 +/- 0.002   change +0.000 +/- 0.001
+    winning chance lost an answer           0.019 +/- 0.001   change +0.000 +/- 0.000
+    while open: their mistakes, share       0.143 +/- 0.007   change -0.001 +/- 0.002
+    while open: big mistakes, share         0.044 +/- 0.003   change -0.001 +/- 0.001
+    while open: chance lost an answer       0.026 +/- 0.001   change -0.000 +/- 0.000
+    while open: only one held, share        0.254 +/- 0.007   change +0.006 +/- 0.003
+    only one answer held, share             0.240 +/- 0.007   change +0.006 +/- 0.003
+    our turns before it is decided         14.529 +/- 0.301   change +0.126 +/- 0.131
+      with a beautiful trick there          0.224 +/- 0.029   change -0.005 +/- 0.013
+      and it is sound                       0.152 +/- 0.025   change -0.003 +/- 0.011
+      and he plays it                       0.122 +/- 0.023   change -0.006 +/- 0.010
+      sound but passed up                   0.030 +/- 0.009   change +0.003 +/- 0.005
+    the same when already won, sound        0.330 +/- 0.040   change -0.006 +/- 0.017
+      and he plays it when won              0.304 +/- 0.039   change -0.009 +/- 0.017
+    moves for a group                       0.131 +/- 0.019   change +0.131 +/- 0.019
+    masterpieces                            0.000 +/- 0.000   change +0.000 +/- 0.000
+    steered                                 1.700 +/- 0.067   change +0.015 +/- 0.030
+    moves for a structure                   0.000 +/- 0.000   change +0.000 +/- 0.000
+    price: chance given up a game           0.055 +/- 0.003   change +0.002 +/- 0.001
+    ms a move                              82.503 +/- 2.123   change -2.902 +/- 3.677
+trickster: 538 openings of 1642 games
+trickster:groups=8: 566 openings of 1642 games

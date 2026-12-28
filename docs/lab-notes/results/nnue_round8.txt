@@ -1,0 +1,57 @@
+77,078 games, 1,583,450 positions
+16,192,881 positions (807,389 held out) on cuda
+before: outcome loss 0.4787, error against search 0.1846
+epoch 5: outcome loss 0.4310, error against search 0.1541 (14s)
+epoch 10: outcome loss 0.4300, error against search 0.1524 (27s)
+epoch 15: outcome loss 0.4288, error against search 0.1505 (41s)
+epoch 20: outcome loss 0.4282, error against search 0.1497 (55s)
+epoch 25: outcome loss 0.4279, error against search 0.1491 (68s)
+epoch 30: outcome loss 0.4278, error against search 0.1489 (82s)
+## against net_v5, from openings
+equal nodes: new network 10000 nodes, opponent 10000: +307 =422 -879 | score 32.2% ± 1.7%
+equal time: new network 9854 nodes, opponent 10000: +338 =398 -872 | score 33.4% ± 1.8%
+speed: opponent 610,609 nodes/s, new network 601,728 nodes/s
+## against net_v5, from blind spots kept apart
+
+(remaining matches of this network stopped; refits of the same data follow)
+## with_new_seed1
+16,192,881 positions (807,389 held out) on cuda
+before: outcome loss 0.4787, error against search 0.1846
+epoch 5: outcome loss 0.4077, error against search 0.1378 (14s)
+epoch 10: outcome loss 0.4049, error against search 0.1344 (28s)
+epoch 15: outcome loss 0.4036, error against search 0.1298 (42s)
+epoch 20: outcome loss 0.4032, error against search 0.1279 (56s)
+epoch 25: outcome loss 0.4019, error against search 0.1264 (70s)
+epoch 30: outcome loss 0.4014, error against search 0.1261 (84s)
+## without_new_seed1
+14,609,431 positions (728,050 held out) on cuda
+before: outcome loss 0.4694, error against search 0.1784
+epoch 5: outcome loss 0.4010, error against search 0.1312 (13s)
+epoch 10: outcome loss 0.3984, error against search 0.1287 (25s)
+epoch 15: outcome loss 0.3972, error against search 0.1268 (37s)
+epoch 20: outcome loss 0.3967, error against search 0.1243 (50s)
+epoch 25: outcome loss 0.3956, error against search 0.1233 (62s)
+epoch 30: outcome loss 0.3954, error against search 0.1228 (74s)
+## with_new_seed2
+16,192,881 positions (807,389 held out) on cuda
+before: outcome loss 0.4787, error against search 0.1846
+epoch 5: outcome loss 0.4106, error against search 0.1419 (14s)
+epoch 10: outcome loss 0.4050, error against search 0.1334 (28s)
+epoch 15: outcome loss 0.4051, error against search 0.1304 (41s)
+epoch 20: outcome loss 0.4025, error against search 0.1285 (55s)
+epoch 25: outcome loss 0.4020, error against search 0.1269 (69s)
+epoch 30: outcome loss 0.4017, error against search 0.1266 (82s)
+
+[exited with code 0]
+## refit, from openings
+equal nodes: new network 10000 nodes, opponent 10000: +530 =540 -538 | score 49.8% ± 1.7%
+equal time: new network 9125 nodes, opponent 10000: +532 =538 -538 | score 49.8% ± 1.7%
+speed: opponent 581,676 nodes/s, new network 530,791 nodes/s
+## refit, second match from openings
+equal nodes: new network 10000 nodes, opponent 10000: +565 =557 -486 | score 52.5% ± 1.7%
+equal time: new network 9895 nodes, opponent 10000: +539 =523 -546 | score 49.8% ± 1.7%
+speed: opponent 605,886 nodes/s, new network 599,532 nodes/s
+## refit, from blind spots kept apart
+equal nodes: new network 10000 nodes, opponent 10000: +533 =538 -537 | score 49.9% ± 0.9%
+equal time: new network 9740 nodes, opponent 10000: +548 =514 -546 | score 50.1% ± 0.9%
+speed: opponent 597,044 nodes/s, new network 581,568 nodes/s

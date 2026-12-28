@@ -1,0 +1,2 @@
+engine.alphabeta_dev2 vs engine.alphabeta at 100 ms: +291 =174 -153 | score 61.2% ± 2.7%
+nodes per move [35208 35181] | mean depth [10.3  7.6]

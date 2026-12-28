@@ -1,0 +1,42 @@
+{"teacher": "models\\makhos_iter_172.pt", "boards": 3000000, "endgames": 2000000, "samples": 36000000, "batch": 2048, "endgame_share": 0.3333333333333333, "lr": 0.002, "channels": 64, "blocks": 6, "seed": 0, "out": "models\\makhos_res_0.pt", "control_out": "models\\makhos_res_0_control.pt", "compare": null, "device": "cuda", "torch": "2.14.1+cu126"}
+  3,000,000 distinct boards from 3,933,390 plies
+Data ready in 42s: 2,940,416 play boards, 59,584 held out, 2,000,000 exact endgames
+Training mlp {}
+    3.6M samples | policy 2.8875 value 0.2104 | 7s
+    7.2M samples | policy 1.3202 value 0.1434 | 13s
+   10.8M samples | policy 1.2111 value 0.1303 | 19s
+   14.4M samples | policy 1.1694 value 0.1240 | 25s
+   18.0M samples | policy 1.1418 value 0.1193 | 32s
+   21.6M samples | policy 1.1196 value 0.1153 | 39s
+   25.2M samples | policy 1.1015 value 0.1120 | 46s
+   28.8M samples | policy 1.0870 value 0.1094 | 51s
+   32.4M samples | policy 1.0775 value 0.1073 | 57s
+   36.0M samples | policy 1.0734 value 0.1065 | 62s
+Saved models\makhos_res_0_control.pt
+Training resnet {'channels': 64, 'blocks': 6}
+train\distill.py:158: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  schedule.step()
+    3.6M samples | policy 1.4203 value 0.1697 | 69s
+    7.2M samples | policy 1.0704 value 0.1120 | 139s
+   10.8M samples | policy 1.0272 value 0.1005 | 209s
+   14.4M samples | policy 1.0061 value 0.0947 | 278s
+   18.0M samples | policy 0.9903 value 0.0903 | 352s
+   21.6M samples | policy 0.9767 value 0.0864 | 427s
+   25.2M samples | policy 0.9650 value 0.0829 | 497s
+   28.8M samples | policy 0.9543 value 0.0799 | 570s
+   32.4M samples | policy 0.9464 value 0.0774 | 672s
+   36.0M samples | policy 0.9435 value 0.0762 | 753s
+Saved models\makhos_res_0.pt
+Held-out boards: 59,584; match starts: 2,000
+new: endgame {'result_accuracy': 0.9358, 'move_accuracy': 0.967}
+new: agreement with teacher {'same_move': 0.6939, 'policy_kl': 0.2137, 'value_error': 0.2202, 'value_correlation': 0.8916}
+new: speed {'gpu_boards_per_s': 118159, 'gpu_boards_per_s_fp16': 205147, 'cpu_ms_per_board': 1.006}
+control: endgame {'result_accuracy': 0.8647, 'move_accuracy': 0.9236}
+control: agreement with teacher {'same_move': 0.6643, 'policy_kl': 0.2538, 'value_error': 0.2348, 'value_correlation': 0.88}
+control: speed {'gpu_boards_per_s': 6390933, 'gpu_boards_per_s_fp16': 14741555, 'cpu_ms_per_board': 0.058}
+teacher: endgame {'result_accuracy': 0.6938, 'move_accuracy': 0.8369}
+teacher: speed {'gpu_boards_per_s': 5875164, 'gpu_boards_per_s_fp16': 15150843, 'cpu_ms_per_board': 0.055}
+match vs control, policy only: {'score': 0.4743, 'margin': 0.0116, 'win': 1531, 'draw': 732, 'loss': 1737, 'unfinished': 633}
+match vs control, one-move lookahead: {'score': 0.4424, 'margin': 0.0112, 'win': 1306, 'draw': 927, 'loss': 1767, 'unfinished': 822}
+match vs teacher, policy only: {'score': 0.541, 'margin': 0.0118, 'win': 1858, 'draw': 612, 'loss': 1530, 'unfinished': 507}
+match vs teacher, one-move lookahead: {'score': 0.7292, 'margin': 0.0114, 'win': 2769, 'draw': 296, 'loss': 935, 'unfinished': 196}

@@ -1,0 +1,4 @@
+{"label": true, "nodes": 5000, "minutes": 14.0, "workers": 3, "endgames": 2000000, "samples": 24000000, "batch": 2048, "lr": 0.002, "channels": 64, "blocks": 6, "seed": 0, "out": "models\\makhos_res_1.pt", "control_out": "models\\makhos_res_1_control.pt", "compare": null, "search_match": null, "pairs": 40, "sims": 40, "device": "cuda", "torch": "2.14.1+cu126"}
+156,048 boards, mean depth 4.8, 186 per second
+156,584 boards, mean depth 4.8, 186 per second
+155,364 boards, mean depth 4.8, 185 per second

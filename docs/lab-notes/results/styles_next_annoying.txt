@@ -1,0 +1,7 @@
+annoying, 50 pairs, 10000 nodes, Master 1000, engine.alphabeta_next, seed 900, real starts, changes to new: {} {}
+old: +61 =28 -11 | score 75.0% +/- 7.7% | before the result is proven, per game: 1.87 sacrifices, 0.20 +/- 0.10 big ones (win chance 10-90%: 0.07), games with a big one 17%, 0.32 +/- 0.10 umbrellas of 0.38 turns with one, big or umbrella 0.49 +/- 0.15 (games with one 39%) | steering moves 0.00 | score given up 50
+    style  time per free move: CPU mean 0.036 s, 95% 0.062, most 0.094 | wall mean 0.036, 95% 0.065, most 0.085
+    Master time per free move: CPU mean 0.005 s, 95% 0.016, most 0.031 | wall mean 0.005, 95% 0.010, most 0.034
+new: +70 =26 -4 | score 83.0% +/- 4.9% | before the result is proven, per game: 1.78 sacrifices, 0.29 +/- 0.11 big ones (win chance 10-90%: 0.14), games with a big one 25%, 0.36 +/- 0.11 umbrellas of 0.42 turns with one, big or umbrella 0.62 +/- 0.16 (games with one 43%) | steering moves 0.00 | score given up 59
+    style  time per free move: CPU mean 0.032 s, 95% 0.047, most 0.062 | wall mean 0.032, 95% 0.050, most 0.064
+    Master time per free move: CPU mean 0.005 s, 95% 0.016, most 0.031 | wall mean 0.005, 95% 0.010, most 0.035

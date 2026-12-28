@@ -1,0 +1,6 @@
+annoying: +18 =10 -32 | score 38.3% ± 7.3%
+    annoying  per game: 1.58 sacrifices, 0.25 big ones (1.17 and 0.17 before the game is decided), 0.00 unusual moves, score 31 given up | games with a sacrifice 82%, with a big one 20% | 17.3 free moves, depth 6.0
+    master    per game: 1.10 sacrifices, 0.28 big ones (0.52 and 0.03 before the game is decided), 0.00 unusual moves, score 0 given up | games with a sacrifice 70%, with a big one 27% | 17.0 free moves, depth 6.1
+trickster: +26 =8 -26 | score 50.0% ± 0.0%
+    trickster per game: 1.23 sacrifices, 0.35 big ones (0.72 and 0.22 before the game is decided), 0.00 unusual moves, score 27 given up | games with a sacrifice 75%, with a big one 30% | 17.3 free moves, depth 5.9
+    master    per game: 1.23 sacrifices, 0.25 big ones (0.58 and 0.05 before the game is decided), 0.00 unusual moves, score 0 given up | games with a sacrifice 70%, with a big one 22% | 17.3 free moves, depth 5.9

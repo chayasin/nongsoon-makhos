@@ -1,0 +1,4 @@
+makhos_iter_162.pt endgame: {'result_accuracy': 0.5475, 'move_accuracy': 0.82775}
+makhos_iter_171.pt endgame: {'result_accuracy': 0.6978333333333333, 'move_accuracy': 0.82825}
+opening: new model +47 =38 -15 | score 66.0% ± 8.0%
+middle game: new model +40 =33 -27 | score 56.5% ± 6.2%

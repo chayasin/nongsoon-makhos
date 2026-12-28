@@ -1,0 +1,5 @@
+# Round 9 games: played by the 512-wide network, 20,000 positions per move, starts with 10 to 13 pieces
+19,503 games, 364,046 positions
+17,019 games, 321,588 positions
+20,649 games, 389,148 positions
+24,016 games, 452,338 positions

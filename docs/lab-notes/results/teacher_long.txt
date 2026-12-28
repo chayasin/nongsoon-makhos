@@ -1,0 +1,13 @@
+16,879,748 positions, teacher with 1,401,386 weights
+10%, 0.9 passes: outcome loss 0.3989, error against search 0.1234, target loss 0.3530
+20%, 1.7 passes: outcome loss 0.3953, error against search 0.1149, target loss 0.3478
+30%, 2.6 passes: outcome loss 0.3917, error against search 0.1111, target loss 0.3453
+40%, 3.4 passes: outcome loss 0.3928, error against search 0.1136, target loss 0.3471
+50%, 4.3 passes: outcome loss 0.3874, error against search 0.1047, target loss 0.3413
+60%, 5.1 passes: outcome loss 0.3871, error against search 0.1016, target loss 0.3397
+70%, 6.0 passes: outcome loss 0.3852, error against search 0.0995, target loss 0.3383
+80%, 6.8 passes: outcome loss 0.3856, error against search 0.0985, target loss 0.3381
+90%, 7.7 passes: outcome loss 0.3858, error against search 0.0984, target loss 0.3380
+all held-out games: outcome loss 0.3846, error against search 0.0975, target loss 0.3375 (25,211 positions/s)
+
+[exited with code 0]

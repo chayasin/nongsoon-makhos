@@ -1,0 +1,2 @@
+engine.alphabeta_t5 vs engine.alphabeta at 50 ms: +834 =244 -802 | score 50.9% ± 0.4%
+nodes per move [18358 18171] | mean depth [14.  10.3]
