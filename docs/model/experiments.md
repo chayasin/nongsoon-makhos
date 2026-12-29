@@ -28,6 +28,8 @@ About 2,400 games are needed to see a difference of 2%. With 60 games the margin
 | 512 wide (`net_v6`) | 54.3% twice | [18](../lab-notes/18-bigger-network-and-teacher.md) |
 | 1,024 wide with 8 experts (`net_v7`) | 54.5% and 55.5% +/- 1.5% | [training](training.md#23-all-rounds) |
 | Judge the moves first, then choose the depth | 51.3% +/- 0.9% | [36](../lab-notes/36-smarter-search.md) |
+| Three in a row as inputs (not in use yet) | 53.7% +/- 0.8% and 51.9% +/- 0.6% at equal time | [64](../lab-notes/64-patterns-in-the-network.md) |
+| Shapes beside them (not in use yet) | 51.9% +/- 0.8% and 50.8% +/- 0.6% at equal time | [68](../lab-notes/68-the-board-as-shapes.md) |
 | Searching for beauty | 35% more beauty a game | [20](../lab-notes/20-cool-search.md) |
 | Six times the nodes when slightly worse | lost games 67 -> 57 of 95 | [16](../lab-notes/16-kinging-races.md) |
 

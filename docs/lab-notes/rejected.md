@@ -11,6 +11,11 @@ What did not get in, by how much, and why. ± is the 95% margin. 50% in a match 
 | Remembering network scores inside one search | 21% repeat, 0 to 4% faster | Looking up cost as much as it saved. (The Rust engine has a cheaper one that is in use) | [18](18-bigger-network-and-teacher.md) part 5 |
 | Large pages, other table sizes, groups of four in the table, other orders of moves | nothing reaches 5% at 50,000 positions | Not worth the code. For very long searches a bigger table does save 16 to 23% of the positions | [56](56-the-same-moves-faster.md) |
 | 12 instead of 10 engines at once | 3% more | Leaves nothing of the PC for other work | [56](56-the-same-moves-faster.md) |
+| **Finished rows for diagonals or pieces of them** in the first layer | 28 to 30 KB to read for each evaluation, now 29.5 | Fewer rows, but wider and from slower memory. Counted, not built | [65](65-a-large-network-faster.md) |
+| New minus old of a diagonal in one row | 17.5 KB instead of 29.5, but 233,332 different rows | A store of 1,024 rows holds half of what is asked for. Counted, not built | [65](65-a-large-network-faster.md) |
+| **Lazy evaluation**: far from the window the network is not asked | At equal time v7.1 49.74% ± 0.49 (2 men away) and 50.23% ± 0.50 (3 men); 2,048 wide 50.12% ± 0.45 and 50.37% ± 0.44 | 1.15 to 1.3 times as fast in games, but its wrong answers seem to eat most of that: 15% more positions alone bring 50.78% ± 0.44. On branch `lazy` | [65](65-a-large-network-faster.md) |
+| Another order of the neurons, so that zeros stand together | 6 to 8% less second layer, about 1% of all | Too little. Counted, not built | [65](65-a-large-network-faster.md) |
+| 64 kept positions instead of 32; all rows in two bytes; fetching the table only from depth 1 on | 1.009 ± 0.03 and about 0.96 with AVX2; 0.92; 0.951 ± 0.017 | No gain or slower | [65](65-a-large-network-faster.md) |
 
 ## Search
 
@@ -21,6 +26,7 @@ What did not get in, by how much, and why. ± is the 95% margin. 50% in a match 
 | Reductions that grow with depth; singular moves; killer moves; history of failures | 49.8 ± 1.3, 50.2 ± 1.3, 47.8 ± 2.1, 49.1 ± 2.0% | No gain | [36](36-smarter-search.md) |
 | Never reduce sacrifices in the search | 51.3% instead of 56.8% | Costs the whole gain of the reductions | [06](06-deep-search.md) |
 | MCTS with the first networks | 1.2% against alpha-beta | Far weaker | [06](06-deep-search.md) |
+| **Races to a king searched deeper**, seven ways; a line does not end before a new king | wrong moves in races at 50,000 positions: 1.47%, with them +0.07 to +0.90 points, none clearly better | Races are no harder than other positions (1.47 against 1.63%). No match played. On branch `races-switch` | [69](69-races.md) |
 
 ## Network and training
 
@@ -36,6 +42,10 @@ What did not get in, by how much, and why. ± is the 95% margin. 50% in a match 
 | Scores from the network on the graphics card | worse than a search of 1,000 positions | Too bad as a teacher | not public |
 | Best move saved to help a later search | +0.2% ± 0.5 positions | No gain for the search; saved for other programs | not public |
 | An opponent trained to beat Master, to find his weak points | 9 in 40 minutes; lost games of self-play 53 | The cheap way finds more | not public |
+| **Almost twice as many boards** from the same kind of games (92 to 169 million) | 1,024 wide 50.2% ± 0.5, 2,048 wide 49.6% ± 0.5 at equal positions | Better error, no better play. A third of the boards was too few, though: 47.6% | [68](68-the-board-as-shapes.md) |
+| Shapes (pieces that touch) *instead of* three in a row | 50.7% ± 0.5 (both sides), 50.6% ± 0.5 (each side) at equal positions, 8,192 rows | Nothing sure, and many rare boards are learned by heart. Beside three in a row they do help | [68](68-the-board-as-shapes.md) |
+| A tenth of the patterns left out at random in training; the average of the weights over the last fifth | squared error +0.4% ± 1.1; mostly 0 | No gain | [64](64-patterns-in-the-network.md) |
+| Stronger decay of the weights, 0.01 | squared error -4.0% ± 1.1, but 50.3% ± 0.5 at equal positions | Costs nothing, so it is kept, but it is no gain in play | [64](64-patterns-in-the-network.md) |
 
 ## Trickster and beauty
 

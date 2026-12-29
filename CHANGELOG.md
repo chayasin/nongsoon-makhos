@@ -35,7 +35,8 @@ On 28 December 2026 the history of this repository was started anew, to make it 
 
 ### Easier to study
 - **New structure:** one package, `makhos/`, with a folder each for the engine, play styles, training, measuring and the web app. The first approach is kept apart in `makhos/neural/`.
-- **[Study guide](docs/README.md)** with the engine, training, sacrifices, styles and all experiments in detail.
+- **[Study guide](docs/study-guide.md)**: eight steps from the first idea to today, with questions and answers. The [pages behind it](docs/README.md) have the engine, training, sacrifices, styles and all experiments in detail.
+- **Notes on the next network** ([64](docs/lab-notes/64-patterns-in-the-network.md) to [69](docs/lab-notes/69-races.md)): what it sees, how fast it is, what papers say, the board as shapes. Its code is not here yet.
 
 ### Web app
 - **Several people can play at once.** Before, all visitors shared one board.

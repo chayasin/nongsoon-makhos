@@ -125,6 +125,9 @@ The Rust engine runs in the browser, and as a faster program that also knows eve
 How the loops of the Python engine are written matters as much as the width: adding four rows per sweep and keeping the second layer as 16 rows made scoring 59% faster at the same scores,
 and only that made 512 wide affordable ([lab note 18](../lab-notes/18-bigger-network-and-teacher.md)). The network is worth far more than the time it costs. How it is trained: [next guide](training.md).
 
+**The next design, in work.** On top of the 128 facts the first layer also sees three neighbouring squares of a diagonal, and shapes: groups of pieces that touch. Its neurons are multiplied in pairs, and there is a third layer.
+Every part helped in matches, but together they are not yet the leap that the name v8 is kept for: [64](../lab-notes/64-patterns-in-the-network.md), [65](../lab-notes/65-a-large-network-faster.md), [68](../lab-notes/68-the-board-as-shapes.md).
+
 ## 1.4 Exercises
 
 1. Remove the reductions (`REDUCE_AFTER = 99`) in a copy of the engine and measure it with `makhos/measure/search.py`.

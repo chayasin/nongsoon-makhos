@@ -99,6 +99,7 @@ That page has all characters and หมากกล, puzzles of up to 7 sacrific
 
 | I want to | Page |
 |---|---|
+| understand all of it, step by step | [study guide](docs/study-guide.md) |
 | train a network and prove that it is better | [training](docs/model/training.md#25-do-it-yourself) |
 | build the fast engine, run the tests, measure a match | [workflow](docs/engineering/workflow.md) |
 | find the file that does X | [code map](docs/engineering/code-map.md), [architecture](docs/engineering/architecture.md) |

@@ -83,6 +83,8 @@ a lucky one will win sometimes, so the winner has to repeat it in a **second mat
 | 8, taught | - | labels from a big teacher network | 51.7% +/- 1.6% | 50.4% +/- 1.6% | rejected: too small a gain |
 | 13 | - | 1,024 wide with 8 experts (small output networks: four by the number of pieces, each with and without a king), taught by two teachers, true results for 6 pieces | 54.5% +/- 1.5% | 55.5% +/- 1.5% | `net_v7` |
 | 14 | - | the same without any test position in the data | 49.5% +/- 1.0% against 13 | - | as good; the honest one to compare with |
+| 16 | - | **v7.1**: the design of `net_v7`, 79.5 million different boards, three times the training | 52.7% +/- 0.5% | 51.5% +/- 0.6% | not in this repository yet |
+| v8 | - | new designs: three in a row, products, a third layer, shapes; against v7.1 | best so far 54.9% +/- 0.8% (random openings) | 52.3% +/- 0.7% (level openings) | in work ([64](../lab-notes/64-patterns-in-the-network.md), [68](../lab-notes/68-the-board-as-shapes.md)) |
 
 512 wide and taught: [lab note 18](../lab-notes/18-bigger-network-and-teacher.md). Round 13 and 14: the matches of 27 December.
 
@@ -154,7 +156,10 @@ The project began with a policy and value network trained by self-play with Mont
 **1.2% +/- 2.4%** from openings against the alpha-beta engine at similar time per move. Likely reasons: far too few games for one PC, a flat network that does not see the board's
 geometry, and a game of forced sequences, in which a fast exact search is hard to beat. The networks still have a use: Explorer asks one which moves are *usual*, in order to avoid them.
 
-## 2.7 Ideas nobody has tried here
+## 2.7 Ideas that are open
 
-- Features for tempo: who gets a king first, and by how many moves.
-- A different blend of the two teachers, or one that changes with the number of pieces.
+- Deeper scores for boards that are already there.
+- Learning also who gets a king soon and how many pieces are left.
+- A blend of the two teachers that changes with the number of pieces.
+
+Tried since this page was first written: features for tempo explain almost nothing new ([67](../lab-notes/67-another-description-of-a-position.md)), and a fixed blend of 0.5 or 0.85 instead of 0.7 made no difference.

@@ -1,5 +1,7 @@
 # Documents
 
+**New here? Start with the [study guide](study-guide.md):** eight steps from the first idea to today, with questions and answers.
+
 The same order as the [front page](../README.md).
 
 | Part | Pages |
@@ -9,4 +11,4 @@ The same order as the [front page](../README.md).
 | **3. The game app** | [the game](app/the-game.md): how he fits the player |
 | **4. Engineering** | [architecture](engineering/architecture.md): the parts and how they fit · [code map](engineering/code-map.md): one line for each file · [workflow](engineering/workflow.md): set up, test, measure, train |
 
-Beside them: the [lab notes](lab-notes/README.md), every experiment by topic, with a list of what was [tried and rejected](lab-notes/rejected.md); and `archive/`, how the project began. To learn how it works, read part 2 from left to right.
+Beside them: the [lab notes](lab-notes/README.md), every experiment by topic, with a list of what was [tried and rejected](lab-notes/rejected.md); and `archive/`, how the project began. To learn how it works, follow the [study guide](study-guide.md).
